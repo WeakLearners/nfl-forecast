@@ -185,11 +185,11 @@
     "vol": 12,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=163, merged: fall 5-10 + 10+)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 14,
-     "y": 142.3,
-     "t": "mid"
+     "rk": 6,
+     "y": 132.1,
+     "t": "tough"
     }
    },
    {
@@ -227,10 +227,10 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=163, merged: fall 5-10 + 10+)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -248,10 +248,10 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=163, merged: fall 5-10 + 10+)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -416,11 +416,11 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (45.1%, n=91)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 31,
-     "y": 68.4,
-     "t": "soft"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -458,11 +458,11 @@
     "vol": 19,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -542,11 +542,11 @@
     "vol": 35,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -584,10 +584,10 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=134)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -668,11 +668,11 @@
     "vol": 11,
     "label": "Watch",
     "outlook": "Watch (57.5%, n=73, merged: fall 2-5 + 5-10)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 15,
-     "y": 54.6,
-     "t": "mid"
+     "rk": 5,
+     "y": 48.4,
+     "t": "tough"
     }
    },
    {
@@ -689,11 +689,11 @@
     "vol": 27,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 21,
-     "y": 146.9,
-     "t": "mid"
+     "rk": 10,
+     "y": 135.7,
+     "t": "tough"
     }
    },
    {
@@ -710,11 +710,11 @@
     "vol": 21,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=134)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 6,
-     "y": 132.1,
-     "t": "tough"
+     "rk": 23,
+     "y": 151.4,
+     "t": "soft"
     }
    },
    {
@@ -731,11 +731,11 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (42.6%, n=61)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -773,11 +773,11 @@
     "vol": 19,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=134)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -794,10 +794,10 @@
     "vol": 20,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=50)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -815,11 +815,11 @@
     "vol": 10,
     "label": "Watch",
     "outlook": "Watch (42.6%, n=61)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -857,11 +857,11 @@
     "vol": 9,
     "label": "Watch",
     "outlook": "Watch (42.6%, n=61)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -899,10 +899,10 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (45.1%, n=91)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 16,
-     "y": 55.6,
+     "rk": 21,
+     "y": 57.0,
      "t": "mid"
     }
    },
@@ -941,11 +941,11 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -962,11 +962,11 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (45.1%, n=91)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 27,
-     "y": 62.8,
-     "t": "soft"
+     "rk": 7,
+     "y": 48.8,
+     "t": "tough"
     }
    },
    {
@@ -1004,11 +1004,11 @@
     "vol": 19,
     "label": "Watch",
     "outlook": "Watch (42.6%, n=61)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 6,
-     "y": 132.1,
-     "t": "tough"
+     "rk": 23,
+     "y": 151.4,
+     "t": "soft"
     }
    },
    {
@@ -1025,10 +1025,10 @@
     "vol": 11,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -1088,11 +1088,11 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=134)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 21,
-     "y": 146.9,
-     "t": "mid"
+     "rk": 10,
+     "y": 135.7,
+     "t": "tough"
     }
    },
    {
@@ -1109,10 +1109,10 @@
     "vol": 26,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -1151,11 +1151,11 @@
     "vol": 17,
     "label": "Watch",
     "outlook": "Watch (42.9%, n=219)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -1235,10 +1235,10 @@
     "vol": 9,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -1277,11 +1277,11 @@
     "vol": 29,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -1298,10 +1298,10 @@
     "vol": 9,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -1319,10 +1319,10 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 13,
-     "y": 142.3,
+     "rk": 18,
+     "y": 145.4,
      "t": "mid"
     }
    },
@@ -1361,10 +1361,10 @@
     "vol": 21,
     "label": "Watch",
     "outlook": "Watch (48.6%, n=105)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 12,
-     "y": 51.8,
+     "rk": 14,
+     "y": 53.8,
      "t": "mid"
     }
    },
@@ -1445,11 +1445,11 @@
     "vol": 20,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -1466,10 +1466,10 @@
     "vol": 23,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -1487,11 +1487,11 @@
     "vol": 26,
     "label": "Watch",
     "outlook": "Watch (48.6%, n=105)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 24,
-     "y": 58.5,
-     "t": "soft"
+     "rk": 6,
+     "y": 48.5,
+     "t": "tough"
     }
    },
    {
@@ -1508,10 +1508,10 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -1550,11 +1550,11 @@
     "vol": 23,
     "label": "Watch",
     "outlook": "Watch (48.6%, n=105)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 6,
-     "y": 48.5,
-     "t": "tough"
+     "rk": 13,
+     "y": 52.3,
+     "t": "mid"
     }
    },
    {
@@ -1571,10 +1571,10 @@
     "vol": 21,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -1592,11 +1592,11 @@
     "vol": 20,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -1634,11 +1634,11 @@
     "vol": 12,
     "label": "Watch",
     "outlook": "Watch (59.6%, n=52)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 8,
-     "y": 49.2,
-     "t": "tough"
+     "rk": 22,
+     "y": 57.2,
+     "t": "mid"
     }
    },
    {
@@ -1676,10 +1676,10 @@
     "vol": 11,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -1718,10 +1718,10 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -1739,10 +1739,10 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (59.6%, n=52)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 7,
-     "y": 48.8,
+     "rk": 10,
+     "y": 51.6,
      "t": "tough"
     }
    },
@@ -1781,10 +1781,10 @@
     "vol": 19,
     "label": "Watch",
     "outlook": "Watch (51.3%, n=76)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -1844,10 +1844,10 @@
     "vol": 11,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -1907,11 +1907,11 @@
     "vol": 26,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -1928,17 +1928,17 @@
     "vol": 17,
     "label": "Watch",
     "outlook": "Watch (48.6%, n=105)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 26,
-     "y": 62.5,
+     "rk": 24,
+     "y": 58.5,
      "t": "soft"
     }
    },
    {
     "entity": "00-0038997",
     "name": "Josh Downs",
-    "team": "IND",
+    "team": "KC",
     "pos": "WR",
     "last3": 18.15,
     "base": 20.67,
@@ -1949,10 +1949,10 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "vs MIA",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 9,
-     "y": 133.4,
+     "rk": 4,
+     "y": 123.5,
      "t": "tough"
     }
    },
@@ -2054,10 +2054,10 @@
     "vol": 16,
     "label": "Watch",
     "outlook": "Watch (54.9%, n=195)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -2096,10 +2096,10 @@
     "vol": 14,
     "label": "Watch",
     "outlook": "Watch (48.6%, n=105)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 19,
-     "y": 56.6,
+     "rk": 18,
+     "y": 56.2,
      "t": "mid"
     }
    },
@@ -2117,11 +2117,11 @@
     "vol": 10,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=215)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 14,
-     "y": 142.3,
-     "t": "mid"
+     "rk": 6,
+     "y": 132.1,
+     "t": "tough"
     }
    }
   ],
@@ -2140,11 +2140,11 @@
     "vol": 18,
     "label": "Likely to hold",
     "outlook": "Likely to hold (65.4%, n=104)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 11,
-     "y": 121.7,
-     "t": "mid"
+     "rk": 6,
+     "y": 114.9,
+     "t": "tough"
     }
    },
    {
@@ -2182,11 +2182,11 @@
     "vol": 60,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 31,
-     "y": 146.7,
-     "t": "soft"
+     "rk": 8,
+     "y": 116.2,
+     "t": "tough"
     }
    },
    {
@@ -2224,10 +2224,10 @@
     "vol": 52,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 26,
-     "y": 133.7,
+     "rk": 31,
+     "y": 146.7,
      "t": "soft"
     }
    },
@@ -2266,11 +2266,11 @@
     "vol": 39,
     "label": "Likely to hold",
     "outlook": "Likely to hold (65.4%, n=104)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 20,
-     "y": 128.0,
-     "t": "mid"
+     "rk": 23,
+     "y": 129.2,
+     "t": "soft"
     }
    },
    {
@@ -2287,11 +2287,11 @@
     "vol": 38,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -2434,11 +2434,11 @@
     "vol": 65,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 7,
-     "y": 115.2,
-     "t": "tough"
+     "rk": 28,
+     "y": 141.6,
+     "t": "soft"
     }
    },
    {
@@ -2455,10 +2455,10 @@
     "vol": 17,
     "label": "Likely to hold",
     "outlook": "Likely to hold (65.4%, n=104)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -2476,11 +2476,11 @@
     "vol": 30,
     "label": "Likely to hold",
     "outlook": "Likely to hold (64.1%, n=64, merged: fall 5-10 + 10+)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -2539,11 +2539,11 @@
     "vol": 40,
     "label": "Likely to hold",
     "outlook": "Likely to hold (65.4%, n=104)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -2560,11 +2560,11 @@
     "vol": 19,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 5,
-     "y": 114.5,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -2602,11 +2602,11 @@
     "vol": 22,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 20,
-     "y": 128.0,
-     "t": "mid"
+     "rk": 23,
+     "y": 129.2,
+     "t": "soft"
     }
    },
    {
@@ -2644,11 +2644,11 @@
     "vol": 34,
     "label": "Likely to hold",
     "outlook": "Likely to hold (64.1%, n=64, merged: fall 5-10 + 10+)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 31,
-     "y": 146.7,
-     "t": "soft"
+     "rk": 8,
+     "y": 116.2,
+     "t": "tough"
     }
    },
    {
@@ -2686,11 +2686,11 @@
     "vol": 46,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 8,
-     "y": 116.2,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -2770,11 +2770,11 @@
     "vol": 27,
     "label": "Watch",
     "outlook": "Watch (56.0%, n=209)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -2791,10 +2791,10 @@
     "vol": 72,
     "label": "Watch",
     "outlook": "Watch (49.3%, n=71)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 4,
-     "y": 113.7,
+     "rk": 1,
+     "y": 100.9,
      "t": "tough"
     }
    },
@@ -2917,9 +2917,9 @@
     "vol": 58,
     "label": "Watch",
     "outlook": "Watch (48.9%, n=90)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 15,
+     "rk": 14,
      "y": 124.4,
      "t": "mid"
     }
@@ -3001,11 +3001,11 @@
     "vol": 29,
     "label": "Likely to hold",
     "outlook": "Likely to hold (61.9%, n=84, merged: rise 5-10 + 10+)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 11,
-     "y": 121.7,
-     "t": "mid"
+     "rk": 6,
+     "y": 114.9,
+     "t": "tough"
     }
    },
    {
@@ -3022,10 +3022,10 @@
     "vol": 36,
     "label": "Likely to hold",
     "outlook": "Likely to hold (64.1%, n=64, merged: fall 5-10 + 10+)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -3043,11 +3043,11 @@
     "vol": 19,
     "label": "Watch",
     "outlook": "Watch (49.3%, n=71)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -3064,10 +3064,10 @@
     "vol": 26,
     "label": "Likely to hold",
     "outlook": "Likely to hold (61.9%, n=84, merged: rise 5-10 + 10+)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 26,
-     "y": 133.7,
+     "rk": 31,
+     "y": 146.7,
      "t": "soft"
     }
    },
@@ -3085,10 +3085,10 @@
     "vol": 22,
     "label": "Watch",
     "outlook": "Watch (49.3%, n=71)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -3106,11 +3106,11 @@
     "vol": 44,
     "label": "Likely to hold",
     "outlook": "Likely to hold (61.9%, n=84, merged: rise 5-10 + 10+)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 8,
-     "y": 116.2,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -3127,11 +3127,11 @@
     "vol": 31,
     "label": "Watch",
     "outlook": "Watch (41.3%, n=75)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 5,
-     "y": 114.5,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -3169,10 +3169,10 @@
     "vol": 15,
     "label": "Watch",
     "outlook": "Watch (41.3%, n=75)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 4,
-     "y": 113.7,
+     "rk": 1,
+     "y": 100.9,
      "t": "tough"
     }
    },
@@ -3232,11 +3232,11 @@
     "vol": 45,
     "label": "Watch",
     "outlook": "Watch (41.3%, n=75)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 25,
-     "y": 132.3,
-     "t": "soft"
+     "rk": 3,
+     "y": 109.3,
+     "t": "tough"
     }
    },
    {
@@ -3339,10 +3339,10 @@
     "vol": 86,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -3381,11 +3381,11 @@
     "vol": 163,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.7%, n=133)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -3423,11 +3423,11 @@
     "vol": 100,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.9%, n=117)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 11,
-     "y": 121.7,
-     "t": "mid"
+     "rk": 6,
+     "y": 114.9,
+     "t": "tough"
     }
    },
    {
@@ -3444,11 +3444,11 @@
     "vol": 132,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.7%, n=133)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 21,
-     "y": 146.9,
-     "t": "mid"
+     "rk": 10,
+     "y": 135.7,
+     "t": "tough"
     }
    },
    {
@@ -3465,10 +3465,10 @@
     "vol": 200,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -3486,11 +3486,11 @@
     "vol": 98,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 6,
-     "y": 132.1,
-     "t": "tough"
+     "rk": 23,
+     "y": 151.4,
+     "t": "soft"
     }
    },
    {
@@ -3591,11 +3591,11 @@
     "vol": 120,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -3675,10 +3675,10 @@
     "vol": 166,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.9%, n=62)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 23,
-     "y": 129.2,
+     "rk": 32,
+     "y": 148.9,
      "t": "soft"
     }
    },
@@ -3738,11 +3738,11 @@
     "vol": 138,
     "label": "Watch",
     "outlook": "Watch (53.3%, n=105)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 31,
-     "y": 68.4,
-     "t": "soft"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -3759,11 +3759,11 @@
     "vol": 104,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -3780,10 +3780,10 @@
     "vol": 105,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -3822,10 +3822,10 @@
     "vol": 80,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.0%, n=80)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 7,
-     "y": 48.8,
+     "rk": 10,
+     "y": 51.6,
      "t": "tough"
     }
    },
@@ -3843,11 +3843,11 @@
     "vol": 108,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.7%, n=133)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -3864,11 +3864,11 @@
     "vol": 233,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 7,
-     "y": 115.2,
-     "t": "tough"
+     "rk": 28,
+     "y": 141.6,
+     "t": "soft"
     }
    },
    {
@@ -3906,10 +3906,10 @@
     "vol": 233,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 26,
-     "y": 133.7,
+     "rk": 31,
+     "y": 146.7,
      "t": "soft"
     }
    },
@@ -3990,11 +3990,11 @@
     "vol": 237,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 31,
-     "y": 146.7,
-     "t": "soft"
+     "rk": 8,
+     "y": 116.2,
+     "t": "tough"
     }
    },
    {
@@ -4032,11 +4032,11 @@
     "vol": 287,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 21,
-     "y": 146.9,
-     "t": "mid"
+     "rk": 10,
+     "y": 135.7,
+     "t": "tough"
     }
    },
    {
@@ -4053,10 +4053,10 @@
     "vol": 202,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -4074,11 +4074,11 @@
     "vol": 141,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -4116,10 +4116,10 @@
     "vol": 83,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=113)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -4158,10 +4158,10 @@
     "vol": 211,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=113)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -4221,11 +4221,11 @@
     "vol": 167,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.5%, n=64, merged: fall 5-10 + 10+)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 31,
-     "y": 146.7,
-     "t": "soft"
+     "rk": 8,
+     "y": 116.2,
+     "t": "tough"
     }
    },
    {
@@ -4263,11 +4263,11 @@
     "vol": 240,
     "label": "Likely to hold",
     "outlook": "Likely to hold (72.1%, n=165)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 9,
-     "y": 51.6,
-     "t": "tough"
+     "rk": 25,
+     "y": 60.2,
+     "t": "soft"
     }
    },
    {
@@ -4284,11 +4284,11 @@
     "vol": 148,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -4305,11 +4305,11 @@
     "vol": 203,
     "label": "Likely to hold",
     "outlook": "Likely to hold (72.1%, n=165)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 31,
-     "y": 68.4,
-     "t": "soft"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -4326,10 +4326,10 @@
     "vol": 126,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.9%, n=117)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 23,
-     "y": 129.2,
+     "rk": 32,
+     "y": 148.9,
      "t": "soft"
     }
    },
@@ -4368,10 +4368,10 @@
     "vol": 93,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=113)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -4410,11 +4410,11 @@
     "vol": 113,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -4431,10 +4431,10 @@
     "vol": 157,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -4515,10 +4515,10 @@
     "vol": 255,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -4536,10 +4536,10 @@
     "vol": 96,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -4578,11 +4578,11 @@
     "vol": 198,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.9%, n=117)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 20,
-     "y": 128.0,
-     "t": "mid"
+     "rk": 23,
+     "y": 129.2,
+     "t": "soft"
     }
    },
    {
@@ -4662,10 +4662,10 @@
     "vol": 150,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -4704,11 +4704,11 @@
     "vol": 197,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -4725,10 +4725,10 @@
     "vol": 104,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.9%, n=62)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -4788,11 +4788,11 @@
     "vol": 180,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 21,
-     "y": 146.9,
-     "t": "mid"
+     "rk": 10,
+     "y": 135.7,
+     "t": "tough"
     }
    },
    {
@@ -4809,11 +4809,11 @@
     "vol": 194,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.7%, n=133)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 6,
-     "y": 132.1,
-     "t": "tough"
+     "rk": 23,
+     "y": 151.4,
+     "t": "soft"
     }
    },
    {
@@ -4872,11 +4872,11 @@
     "vol": 141,
     "label": "Watch",
     "outlook": "Watch (53.3%, n=105)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 23,
-     "y": 58.4,
-     "t": "soft"
+     "rk": 16,
+     "y": 55.6,
+     "t": "mid"
     }
    },
    {
@@ -4893,11 +4893,11 @@
     "vol": 110,
     "label": "Likely to hold",
     "outlook": "Likely to hold (72.1%, n=165)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 24,
-     "y": 58.5,
-     "t": "soft"
+     "rk": 6,
+     "y": 48.5,
+     "t": "tough"
     }
    },
    {
@@ -4956,11 +4956,11 @@
     "vol": 168,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.7%, n=133)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -4977,11 +4977,11 @@
     "vol": 114,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -4998,11 +4998,11 @@
     "vol": 225,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -5019,10 +5019,10 @@
     "vol": 138,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.5%, n=64, merged: fall 5-10 + 10+)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -5040,10 +5040,10 @@
     "vol": 220,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 13,
-     "y": 142.3,
+     "rk": 18,
+     "y": 145.4,
      "t": "mid"
     }
    },
@@ -5082,10 +5082,10 @@
     "vol": 167,
     "label": "Watch",
     "outlook": "Watch (53.3%, n=105)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 17,
-     "y": 56.2,
+     "rk": 20,
+     "y": 56.6,
      "t": "mid"
     }
    },
@@ -5103,11 +5103,11 @@
     "vol": 156,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.5%, n=64, merged: fall 5-10 + 10+)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 8,
-     "y": 116.2,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -5124,10 +5124,10 @@
     "vol": 198,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -5145,11 +5145,11 @@
     "vol": 131,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -5187,11 +5187,11 @@
     "vol": 215,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -5208,10 +5208,10 @@
     "vol": 83,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.9%, n=62)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 23,
-     "y": 129.2,
+     "rk": 32,
+     "y": 148.9,
      "t": "soft"
     }
    },
@@ -5271,9 +5271,9 @@
     "vol": 244,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 15,
+     "rk": 14,
      "y": 124.4,
      "t": "mid"
     }
@@ -5313,11 +5313,11 @@
     "vol": 207,
     "label": "Watch",
     "outlook": "Watch (50.8%, n=236)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -5355,11 +5355,11 @@
     "vol": 89,
     "label": "Watch",
     "outlook": "Watch (59.8%, n=209)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 20,
-     "y": 128.0,
-     "t": "mid"
+     "rk": 23,
+     "y": 129.2,
+     "t": "soft"
     }
    },
    {
@@ -5376,10 +5376,10 @@
     "vol": 191,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -5418,11 +5418,11 @@
     "vol": 192,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=113)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -5544,11 +5544,11 @@
     "vol": 89,
     "label": "Watch",
     "outlook": "Watch (53.3%, n=105)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 6,
-     "y": 48.5,
-     "t": "tough"
+     "rk": 13,
+     "y": 52.3,
+     "t": "mid"
     }
    },
    {
@@ -5565,10 +5565,10 @@
     "vol": 223,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -5607,10 +5607,10 @@
     "vol": 234,
     "label": "Likely to hold",
     "outlook": "Likely to hold (70.3%, n=357)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -5649,11 +5649,11 @@
     "vol": 207,
     "label": "Watch",
     "outlook": "Watch (53.3%, n=105)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 15,
-     "y": 54.6,
-     "t": "mid"
+     "rk": 5,
+     "y": 48.4,
+     "t": "tough"
     }
    },
    {
@@ -5691,11 +5691,11 @@
     "vol": 132,
     "label": "Watch",
     "outlook": "Watch (57.5%, n=228)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -5712,11 +5712,11 @@
     "vol": 151,
     "label": "Likely to hold",
     "outlook": "Likely to hold (62.5%, n=64, merged: fall 5-10 + 10+)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -5817,10 +5817,10 @@
     "vol": 180,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 13,
-     "y": 142.3,
+     "rk": 18,
+     "y": 145.4,
      "t": "mid"
     }
    },
@@ -5880,11 +5880,11 @@
     "vol": 115,
     "label": "Likely to hold",
     "outlook": "Likely to hold (63.5%, n=104, merged: fall 5-10 + 10+)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 21,
-     "y": 57.0,
-     "t": "mid"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -5964,10 +5964,10 @@
     "vol": 104,
     "label": "Watch",
     "outlook": "Watch (54.4%, n=103)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 16,
-     "y": 55.6,
+     "rk": 21,
+     "y": 57.0,
      "t": "mid"
     }
    },
@@ -5985,11 +5985,11 @@
     "vol": 157,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 9,
-     "y": 133.4,
-     "t": "tough"
+     "rk": 28,
+     "y": 156.2,
+     "t": "soft"
     }
    },
    {
@@ -6027,11 +6027,11 @@
     "vol": 169,
     "label": "Watch",
     "outlook": "Watch (57.5%, n=228)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -6153,11 +6153,11 @@
     "vol": 97,
     "label": "Watch",
     "outlook": "Watch (50.5%, n=103)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -6174,11 +6174,11 @@
     "vol": 220,
     "label": "Watch",
     "outlook": "Watch (50.5%, n=103)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 8,
-     "y": 116.2,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -6216,11 +6216,11 @@
     "vol": 143,
     "label": "Likely to hold",
     "outlook": "Likely to hold (63.0%, n=100, merged: rise 5-10 + 10+)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 24,
-     "y": 58.5,
-     "t": "soft"
+     "rk": 6,
+     "y": 48.5,
+     "t": "tough"
     }
    },
    {
@@ -6237,10 +6237,10 @@
     "vol": 92,
     "label": "Watch",
     "outlook": "Watch (55.6%, n=63)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -6279,11 +6279,11 @@
     "vol": 231,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 14,
-     "y": 142.3,
-     "t": "mid"
+     "rk": 6,
+     "y": 132.1,
+     "t": "tough"
     }
    },
    {
@@ -6342,11 +6342,11 @@
     "vol": 208,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -6405,10 +6405,10 @@
     "vol": 160,
     "label": "Watch",
     "outlook": "Watch (56.6%, n=129)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 19,
-     "y": 56.6,
+     "rk": 18,
+     "y": 56.2,
      "t": "mid"
     }
    },
@@ -6468,11 +6468,11 @@
     "vol": 160,
     "label": "Likely to hold",
     "outlook": "Likely to hold (63.5%, n=104, merged: fall 5-10 + 10+)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 8,
-     "y": 49.2,
-     "t": "tough"
+     "rk": 22,
+     "y": 57.2,
+     "t": "mid"
     }
    },
    {
@@ -6489,10 +6489,10 @@
     "vol": 133,
     "label": "Likely to hold",
     "outlook": "Likely to hold (61.7%, n=94, merged: rise 5-10 + 10+)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 26,
-     "y": 133.7,
+     "rk": 31,
+     "y": 146.7,
      "t": "soft"
     }
    },
@@ -6510,11 +6510,11 @@
     "vol": 249,
     "label": "Watch",
     "outlook": "Watch (54.4%, n=103)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 24,
-     "y": 58.5,
-     "t": "soft"
+     "rk": 6,
+     "y": 48.5,
+     "t": "tough"
     }
    },
    {
@@ -6552,10 +6552,10 @@
     "vol": 179,
     "label": "Watch",
     "outlook": "Watch (54.4%, n=103)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 26,
-     "y": 62.5,
+     "rk": 24,
+     "y": 58.5,
      "t": "soft"
     }
    },
@@ -6594,11 +6594,11 @@
     "vol": 206,
     "label": "Watch",
     "outlook": "Watch (50.5%, n=103)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 5,
-     "y": 114.5,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -6615,11 +6615,11 @@
     "vol": 144,
     "label": "Watch",
     "outlook": "Watch (55.6%, n=63)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -6636,11 +6636,11 @@
     "vol": 250,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -6657,10 +6657,10 @@
     "vol": 185,
     "label": "Watch",
     "outlook": "Watch (53.2%, n=158, merged: fall 5-10 + 10+)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -6720,11 +6720,11 @@
     "vol": 114,
     "label": "Watch",
     "outlook": "Watch (55.6%, n=63)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 7,
-     "y": 115.2,
-     "t": "tough"
+     "rk": 28,
+     "y": 141.6,
+     "t": "soft"
     }
    },
    {
@@ -6741,11 +6741,11 @@
     "vol": 219,
     "label": "Watch",
     "outlook": "Watch (54.4%, n=103)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 1,
-     "y": 42.6,
-     "t": "tough"
+     "rk": 11,
+     "y": 51.7,
+     "t": "mid"
     }
    },
    {
@@ -6825,9 +6825,9 @@
     "vol": 82,
     "label": "Watch",
     "outlook": "Watch (55.6%, n=63)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 15,
+     "rk": 14,
      "y": 124.4,
      "t": "mid"
     }
@@ -6909,11 +6909,11 @@
     "vol": 124,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -6930,10 +6930,10 @@
     "vol": 100,
     "label": "Watch",
     "outlook": "Watch (56.6%, n=129)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 17,
-     "y": 56.2,
+     "rk": 20,
+     "y": 56.6,
      "t": "mid"
     }
    },
@@ -6972,11 +6972,11 @@
     "vol": 280,
     "label": "Watch",
     "outlook": "Watch (56.6%, n=129)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 8,
-     "y": 49.2,
-     "t": "tough"
+     "rk": 22,
+     "y": 57.2,
+     "t": "mid"
     }
    },
    {
@@ -7014,10 +7014,10 @@
     "vol": 120,
     "label": "Watch",
     "outlook": "Watch (57.5%, n=228)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -7056,11 +7056,11 @@
     "vol": 184,
     "label": "Watch",
     "outlook": "Watch (55.6%, n=63)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 29,
-     "y": 142.2,
-     "t": "soft"
+     "rk": 20,
+     "y": 128.0,
+     "t": "mid"
     }
    },
    {
@@ -7077,10 +7077,10 @@
     "vol": 237,
     "label": "Watch",
     "outlook": "Watch (53.1%, n=147)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -7161,10 +7161,10 @@
     "vol": 258,
     "label": "Watch",
     "outlook": "Watch (56.6%, n=129)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 7,
-     "y": 48.8,
+     "rk": 10,
+     "y": 51.6,
      "t": "tough"
     }
    },
@@ -7182,10 +7182,10 @@
     "vol": 129,
     "label": "Watch",
     "outlook": "Watch (54.4%, n=103)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 19,
-     "y": 56.6,
+     "rk": 18,
+     "y": 56.2,
      "t": "mid"
     }
    },
@@ -7203,11 +7203,11 @@
     "vol": 166,
     "label": "Likely to fade",
     "outlook": "Likely to fade (38.5%, n=52, merged: rise 2-5 + 5-10)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 9,
-     "y": 51.6,
-     "t": "tough"
+     "rk": 25,
+     "y": 60.2,
+     "t": "soft"
     }
    },
    {
@@ -7329,10 +7329,10 @@
     "vol": 179,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -7350,10 +7350,10 @@
     "vol": 263,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -7371,10 +7371,10 @@
     "vol": 199,
     "label": "Watch",
     "outlook": "Watch (55.2%, n=58)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 16,
-     "y": 55.6,
+     "rk": 21,
+     "y": 57.0,
      "t": "mid"
     }
    },
@@ -7392,11 +7392,11 @@
     "vol": 142,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=78)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 21,
-     "y": 57.0,
-     "t": "mid"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -7434,11 +7434,11 @@
     "vol": 239,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -7497,11 +7497,11 @@
     "vol": 255,
     "label": "Watch",
     "outlook": "Watch (51.6%, n=155)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -7518,10 +7518,10 @@
     "vol": 78,
     "label": "Watch",
     "outlook": "Watch (51.6%, n=155)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -7539,11 +7539,11 @@
     "vol": 140,
     "label": "Watch",
     "outlook": "Watch (55.0%, n=60, merged: rise 2-5 + 5-10)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 11,
-     "y": 121.7,
-     "t": "mid"
+     "rk": 6,
+     "y": 114.9,
+     "t": "tough"
     }
    },
    {
@@ -7581,11 +7581,11 @@
     "vol": 158,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=78)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 15,
-     "y": 54.6,
-     "t": "mid"
+     "rk": 5,
+     "y": 48.4,
+     "t": "tough"
     }
    },
    {
@@ -7602,10 +7602,10 @@
     "vol": 169,
     "label": "Watch",
     "outlook": "Watch (55.2%, n=58)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 12,
-     "y": 51.8,
+     "rk": 14,
+     "y": 53.8,
      "t": "mid"
     }
    },
@@ -7644,10 +7644,10 @@
     "vol": 178,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=78)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 19,
-     "y": 56.6,
+     "rk": 18,
+     "y": 56.2,
      "t": "mid"
     }
    },
@@ -7665,11 +7665,11 @@
     "vol": 136,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=78)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 1,
-     "y": 42.6,
-     "t": "tough"
+     "rk": 11,
+     "y": 51.7,
+     "t": "mid"
     }
    },
    {
@@ -7686,11 +7686,11 @@
     "vol": 180,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 14,
-     "y": 142.3,
-     "t": "mid"
+     "rk": 6,
+     "y": 132.1,
+     "t": "tough"
     }
    },
    {
@@ -7749,11 +7749,11 @@
     "vol": 253,
     "label": "Watch",
     "outlook": "Watch (55.2%, n=58)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 6,
-     "y": 48.5,
-     "t": "tough"
+     "rk": 13,
+     "y": 52.3,
+     "t": "mid"
     }
    },
    {
@@ -7791,11 +7791,11 @@
     "vol": 213,
     "label": "Watch",
     "outlook": "Watch (51.6%, n=155)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -7812,10 +7812,10 @@
     "vol": 125,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -7938,10 +7938,10 @@
     "vol": 75,
     "label": "Watch",
     "outlook": "Watch (58.2%, n=67)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 30,
-     "y": 143.6,
+     "rk": 24,
+     "y": 131.4,
      "t": "soft"
     }
    },
@@ -8043,10 +8043,10 @@
     "vol": 189,
     "label": "Watch",
     "outlook": "Watch (51.6%, n=155)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -8064,10 +8064,10 @@
     "vol": 164,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -8085,11 +8085,11 @@
     "vol": 137,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=78)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 23,
-     "y": 58.4,
-     "t": "soft"
+     "rk": 16,
+     "y": 55.6,
+     "t": "mid"
     }
    },
    {
@@ -8106,11 +8106,11 @@
     "vol": 237,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 9,
-     "y": 133.4,
-     "t": "tough"
+     "rk": 28,
+     "y": 156.2,
+     "t": "soft"
     }
    },
    {
@@ -8127,11 +8127,11 @@
     "vol": 187,
     "label": "Watch",
     "outlook": "Watch (56.4%, n=78)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 21,
-     "y": 57.0,
-     "t": "mid"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -8211,11 +8211,11 @@
     "vol": 264,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.7%, n=132)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 6,
-     "y": 132.1,
-     "t": "tough"
+     "rk": 23,
+     "y": 151.4,
+     "t": "soft"
     }
    }
   ],
@@ -8255,10 +8255,10 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.0%, n=97)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 30,
-     "y": 143.6,
+     "rk": 24,
+     "y": 131.4,
      "t": "soft"
     }
    },
@@ -8339,11 +8339,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (49.7%, n=143, merged: fall 0.25-0.5 + 0.5-1 + 1+)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -8360,11 +8360,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.2%, n=130)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -8423,10 +8423,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.2%, n=130)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 23,
-     "y": 129.2,
+     "rk": 32,
+     "y": 148.9,
      "t": "soft"
     }
    },
@@ -8465,10 +8465,10 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.0%, n=97)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -8486,9 +8486,9 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.0%, n=97)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 15,
+     "rk": 14,
      "y": 124.4,
      "t": "mid"
     }
@@ -8612,11 +8612,11 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.0%, n=97)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 20,
-     "y": 128.0,
-     "t": "mid"
+     "rk": 23,
+     "y": 129.2,
+     "t": "soft"
     }
    },
    {
@@ -8633,10 +8633,10 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (64.2%, n=81, merged: fall 0.5-1 + 1+)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 26,
-     "y": 133.7,
+     "rk": 31,
+     "y": 146.7,
      "t": "soft"
     }
    },
@@ -8654,11 +8654,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (24.6%, n=57)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -8675,11 +8675,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.1%, n=62, merged: fall 0.5-1 + 1+)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 8,
-     "y": 49.2,
-     "t": "tough"
+     "rk": 22,
+     "y": 57.2,
+     "t": "mid"
     }
    },
    {
@@ -8696,10 +8696,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.1%, n=62, merged: fall 0.5-1 + 1+)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 17,
-     "y": 56.2,
+     "rk": 20,
+     "y": 56.6,
      "t": "mid"
     }
    },
@@ -8780,10 +8780,10 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (66.0%, n=97)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 4,
-     "y": 113.7,
+     "rk": 1,
+     "y": 100.9,
      "t": "tough"
     }
    },
@@ -8822,10 +8822,10 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (61.5%, n=52)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -8843,10 +8843,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (38.8%, n=67, merged: rise 0.5-1 + 1+)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -8906,11 +8906,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=140)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": {
-     "rk": 31,
-     "y": 176.7,
-     "t": "soft"
+     "rk": 15,
+     "y": 143.7,
+     "t": "mid"
     }
    },
    {
@@ -8927,11 +8927,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (51.4%, n=109)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -8990,11 +8990,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (51.4%, n=109)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 8,
-     "y": 116.2,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -9011,10 +9011,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (31.5%, n=124)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 28,
-     "y": 156.2,
+     "rk": 26,
+     "y": 155.0,
      "t": "soft"
     }
    },
@@ -9032,11 +9032,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (29.1%, n=79)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 9,
-     "y": 51.6,
-     "t": "tough"
+     "rk": 25,
+     "y": 60.2,
+     "t": "soft"
     }
    },
    {
@@ -9074,11 +9074,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (55.8%, n=129)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 25,
-     "y": 132.3,
-     "t": "soft"
+     "rk": 3,
+     "y": 109.3,
+     "t": "tough"
     }
    },
    {
@@ -9284,10 +9284,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (29.1%, n=79)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 19,
-     "y": 56.6,
+     "rk": 18,
+     "y": 56.2,
      "t": "mid"
     }
    },
@@ -9347,10 +9347,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (31.5%, n=124)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -9368,11 +9368,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (24.1%, n=112, merged: rise 0.25-0.5 + 0.5-1)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -9389,11 +9389,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=140)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -9431,10 +9431,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (31.5%, n=124)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -9557,11 +9557,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (55.8%, n=129)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 11,
-     "y": 121.7,
-     "t": "mid"
+     "rk": 6,
+     "y": 114.9,
+     "t": "tough"
     }
    },
    {
@@ -9578,11 +9578,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (55.8%, n=129)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 7,
-     "y": 115.2,
-     "t": "tough"
+     "rk": 28,
+     "y": 141.6,
+     "t": "soft"
     }
    },
    {
@@ -9620,11 +9620,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=140)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": {
-     "rk": 22,
-     "y": 149.2,
-     "t": "mid"
+     "rk": 25,
+     "y": 154.1,
+     "t": "soft"
     }
    },
    {
@@ -9683,11 +9683,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (24.1%, n=112, merged: rise 0.25-0.5 + 0.5-1)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 6,
-     "y": 132.1,
-     "t": "tough"
+     "rk": 23,
+     "y": 151.4,
+     "t": "soft"
     }
    },
    {
@@ -9725,11 +9725,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=86, merged: fall 0.25-0.5 + 0.5-1)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -9746,11 +9746,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (57.7%, n=52)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 31,
-     "y": 68.4,
-     "t": "soft"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -9767,11 +9767,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (55.8%, n=129)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 21,
-     "y": 128.2,
-     "t": "mid"
+     "rk": 10,
+     "y": 119.9,
+     "t": "tough"
     }
    },
    {
@@ -9893,10 +9893,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=140)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -9956,11 +9956,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (24.1%, n=112, merged: rise 0.25-0.5 + 0.5-1)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -9977,10 +9977,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (57.7%, n=52)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 7,
-     "y": 48.8,
+     "rk": 10,
+     "y": 51.6,
      "t": "tough"
     }
    },
@@ -10040,11 +10040,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": {
-     "rk": 9,
-     "y": 133.4,
-     "t": "tough"
+     "rk": 28,
+     "y": 156.2,
+     "t": "soft"
     }
    },
    {
@@ -10061,10 +10061,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 26,
-     "y": 62.5,
+     "rk": 24,
+     "y": 58.5,
      "t": "soft"
     }
    },
@@ -10103,10 +10103,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": {
-     "rk": 13,
-     "y": 142.3,
+     "rk": 18,
+     "y": 145.4,
      "t": "mid"
     }
    },
@@ -10208,11 +10208,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 15,
-     "y": 54.6,
-     "t": "mid"
+     "rk": 5,
+     "y": 48.4,
+     "t": "tough"
     }
    },
    {
@@ -10229,11 +10229,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -10271,11 +10271,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (54.2%, n=120)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 15,
-     "y": 54.6,
-     "t": "mid"
+     "rk": 5,
+     "y": 48.4,
+     "t": "tough"
     }
    },
    {
@@ -10313,11 +10313,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -10334,11 +10334,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -10355,11 +10355,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=116)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -10376,11 +10376,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (54.2%, n=120)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 27,
-     "y": 62.8,
-     "t": "soft"
+     "rk": 7,
+     "y": 48.8,
+     "t": "tough"
     }
    },
    {
@@ -10460,11 +10460,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 23,
-     "y": 58.4,
-     "t": "soft"
+     "rk": 16,
+     "y": 55.6,
+     "t": "mid"
     }
    },
    {
@@ -10481,11 +10481,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 23,
-     "y": 58.4,
-     "t": "soft"
+     "rk": 16,
+     "y": 55.6,
+     "t": "mid"
     }
    },
    {
@@ -10502,11 +10502,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=116)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 29,
-     "y": 142.2,
-     "t": "soft"
+     "rk": 20,
+     "y": 128.0,
+     "t": "mid"
     }
    },
    {
@@ -10544,10 +10544,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (41.9%, n=62, merged: rise 0.25-0.5 + 0.5-1)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 14,
-     "y": 124.4,
+     "rk": 19,
+     "y": 126.3,
      "t": "mid"
     }
    },
@@ -10586,11 +10586,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 27,
-     "y": 62.8,
-     "t": "soft"
+     "rk": 7,
+     "y": 48.8,
+     "t": "tough"
     }
    },
    {
@@ -10607,10 +10607,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -10628,11 +10628,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 27,
-     "y": 62.8,
-     "t": "soft"
+     "rk": 7,
+     "y": 48.8,
+     "t": "tough"
     }
    },
    {
@@ -10670,9 +10670,9 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=116)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 15,
+     "rk": 14,
      "y": 124.4,
      "t": "mid"
     }
@@ -10775,10 +10775,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -10796,10 +10796,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=86, merged: fall 0.25-0.5 + 0.5-1)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 26,
-     "y": 133.7,
+     "rk": 31,
+     "y": 146.7,
      "t": "soft"
     }
    },
@@ -10838,10 +10838,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -10859,17 +10859,17 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 21,
-     "y": 146.9,
-     "t": "mid"
+     "rk": 10,
+     "y": 135.7,
+     "t": "tough"
     }
    },
    {
     "entity": "00-0038997",
     "name": "Josh Downs",
-    "team": "IND",
+    "team": "KC",
     "pos": "WR",
     "last3": 0.33,
     "base": 0.0,
@@ -10880,10 +10880,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "vs MIA",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 9,
-     "y": 133.4,
+     "rk": 4,
+     "y": 123.5,
      "t": "tough"
     }
    },
@@ -10943,11 +10943,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 14,
-     "y": 142.3,
-     "t": "mid"
+     "rk": 6,
+     "y": 132.1,
+     "t": "tough"
     }
    },
    {
@@ -10964,10 +10964,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": {
-     "rk": 30,
-     "y": 166.9,
+     "rk": 29,
+     "y": 161.1,
      "t": "soft"
     }
    },
@@ -10985,10 +10985,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 24,
-     "y": 152.3,
+     "rk": 23,
+     "y": 151.4,
      "t": "soft"
     }
    },
@@ -11006,10 +11006,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": {
-     "rk": 20,
-     "y": 146.2,
+     "rk": 14,
+     "y": 142.3,
      "t": "mid"
     }
    },
@@ -11069,11 +11069,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -11090,11 +11090,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.6%, n=116)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 27,
-     "y": 134.7,
-     "t": "soft"
+     "rk": 17,
+     "y": 125.6,
+     "t": "mid"
     }
    },
    {
@@ -11132,11 +11132,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.6%, n=116)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 5,
-     "y": 114.5,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -11153,11 +11153,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 21,
-     "y": 57.0,
-     "t": "mid"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -11237,10 +11237,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.4%, n=116)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 30,
-     "y": 143.6,
+     "rk": 24,
+     "y": 131.4,
      "t": "soft"
     }
    },
@@ -11258,11 +11258,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 21,
-     "y": 57.0,
-     "t": "mid"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -11279,10 +11279,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -11342,10 +11342,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (35.2%, n=122)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 16,
-     "y": 55.6,
+     "rk": 21,
+     "y": 57.0,
      "t": "mid"
     }
    },
@@ -11363,11 +11363,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (41.9%, n=62, merged: rise 0.25-0.5 + 0.5-1)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 31,
-     "y": 146.7,
-     "t": "soft"
+     "rk": 8,
+     "y": 116.2,
+     "t": "tough"
     }
    },
    {
@@ -11384,11 +11384,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=86, merged: fall 0.25-0.5 + 0.5-1)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": {
-     "rk": 8,
-     "y": 116.2,
-     "t": "tough"
+     "rk": 16,
+     "y": 124.7,
+     "t": "mid"
     }
    },
    {
@@ -11468,10 +11468,10 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -11531,11 +11531,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": {
-     "rk": 32,
-     "y": 181.5,
-     "t": "soft"
+     "rk": 3,
+     "y": 120.4,
+     "t": "tough"
     }
    },
    {
@@ -11573,11 +11573,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (36.9%, n=222)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": {
-     "rk": 16,
-     "y": 144.1,
-     "t": "mid"
+     "rk": 4,
+     "y": 123.5,
+     "t": "tough"
     }
    },
    {
@@ -11594,10 +11594,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "at NYJ",
+    "next": "vs MIA",
     "dvp": {
-     "rk": 8,
-     "y": 132.5,
+     "rk": 9,
+     "y": 133.4,
      "t": "tough"
     }
    },
@@ -11615,11 +11615,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (54.2%, n=120)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": {
-     "rk": 31,
-     "y": 68.4,
-     "t": "soft"
+     "rk": 3,
+     "y": 47.1,
+     "t": "tough"
     }
    },
    {
@@ -11636,11 +11636,11 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (53.7%, n=54)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": {
-     "rk": 9,
-     "y": 51.6,
-     "t": "tough"
+     "rk": 25,
+     "y": 60.2,
+     "t": "soft"
     }
    },
    {
@@ -11657,10 +11657,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (58.3%, n=223)",
-    "next": "vs KC",
+    "next": "at MIN",
     "dvp": {
-     "rk": 5,
-     "y": 128.8,
+     "rk": 1,
+     "y": 115.5,
      "t": "tough"
     }
    },
@@ -11699,10 +11699,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (54.2%, n=120)",
-    "next": "at IND",
+    "next": "at BUF",
     "dvp": {
-     "rk": 16,
-     "y": 55.6,
+     "rk": 21,
+     "y": 57.0,
      "t": "mid"
     }
    },
@@ -11720,10 +11720,10 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (59.3%, n=86, merged: fall 0.25-0.5 + 0.5-1)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": {
-     "rk": 23,
-     "y": 129.2,
+     "rk": 32,
+     "y": 148.9,
      "t": "soft"
     }
    },
@@ -11741,11 +11741,11 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (27.0%, n=74)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": {
-     "rk": 1,
-     "y": 115.5,
-     "t": "tough"
+     "rk": 11,
+     "y": 137.7,
+     "t": "mid"
     }
    },
    {
@@ -11819,7 +11819,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (45.3%, n=53)",
-    "next": "vs NE",
+    "next": "vs TB",
     "dvp": null
    },
    {
@@ -11836,7 +11836,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (40.4%, n=109, merged: rise 6-10 + 10+)",
-    "next": "at GB",
+    "next": "at SF",
     "dvp": null
    },
    {
@@ -11904,7 +11904,7 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (63.2%, n=57)",
-    "next": "vs CAR",
+    "next": "at CHI",
     "dvp": null
    },
    {
@@ -11921,7 +11921,7 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (39.4%, n=66)",
-    "next": "at ATL",
+    "next": "vs ARI",
     "dvp": null
    },
    {
@@ -11938,7 +11938,7 @@
     "vol": 0,
     "label": "Likely to fade",
     "outlook": "Likely to fade (39.4%, n=66)",
-    "next": "at DET",
+    "next": "at LAC",
     "dvp": null
    },
    {
@@ -11972,7 +11972,7 @@
     "vol": 0,
     "label": "Likely to hold",
     "outlook": "Likely to hold (63.2%, n=57)",
-    "next": "vs JAX",
+    "next": "at DAL",
     "dvp": null
    },
    {
@@ -11989,7 +11989,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (45.6%, n=114, merged: rise 3-6 + 6-10)",
-    "next": "vs HOU",
+    "next": "vs LV",
     "dvp": null
    },
    {
@@ -12006,7 +12006,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.1%, n=68)",
-    "next": "vs MIA",
+    "next": "at HOU",
     "dvp": null
    },
    {
@@ -12040,7 +12040,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.1%, n=68)",
-    "next": "at CLE",
+    "next": "vs IND",
     "dvp": null
    },
    {
@@ -12057,7 +12057,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.1%, n=68)",
-    "next": "vs MIN",
+    "next": "at LA",
     "dvp": null
    },
    {
@@ -12091,7 +12091,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (45.6%, n=114, merged: rise 3-6 + 6-10)",
-    "next": "vs BUF",
+    "next": "at LAC",
     "dvp": null
    },
    {
@@ -12125,7 +12125,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (47.1%, n=68)",
-    "next": "at TEN",
+    "next": "at NYG",
     "dvp": null
    },
    {
@@ -12142,7 +12142,7 @@
     "vol": 0,
     "label": "Watch",
     "outlook": "Watch (45.6%, n=114, merged: rise 3-6 + 6-10)",
-    "next": "at NO",
+    "next": "vs BAL",
     "dvp": null
    },
    {
@@ -12189,7 +12189,7 @@
     "prev": 62,
     "move": 19,
     "games": 16,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Jaylen Waddle",
@@ -12209,7 +12209,7 @@
     "prev": 82,
     "move": 15,
     "games": 37,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Malik Washington",
@@ -12219,7 +12219,7 @@
     "prev": 41,
     "move": -14,
     "games": 39,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Van Jefferson",
@@ -12249,7 +12249,7 @@
     "prev": 88,
     "move": -11,
     "games": 8,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Audric Estime",
@@ -12259,7 +12259,7 @@
     "prev": 46,
     "move": 10,
     "games": 20,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "Josh Jacobs",
@@ -12269,7 +12269,7 @@
     "prev": 30,
     "move": -10,
     "games": 35,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Corey Kiner",
@@ -12279,7 +12279,7 @@
     "prev": 62,
     "move": 10,
     "games": 13,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Mike Washington Jr.",
@@ -12299,7 +12299,7 @@
     "prev": 32,
     "move": 10,
     "games": 17,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "Chris Godwin Jr.",
@@ -12319,7 +12319,7 @@
     "prev": 30,
     "move": -9,
     "games": 10,
-    "next": "at GB"
+    "next": "at SF"
    },
    {
     "name": "Kaelon Black",
@@ -12349,7 +12349,7 @@
     "prev": 20,
     "move": -9,
     "games": 40,
-    "next": "vs NE"
+    "next": "vs TB"
    },
    {
     "name": "DeMario Douglas",
@@ -12359,7 +12359,7 @@
     "prev": 50,
     "move": 9,
     "games": 41,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Rashod Bateman",
@@ -12389,7 +12389,7 @@
     "prev": 91,
     "move": -9,
     "games": 15,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "C.J. Stroud",
@@ -12399,7 +12399,7 @@
     "prev": 12,
     "move": 8,
     "games": 39,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Zach Charbonnet",
@@ -12419,7 +12419,7 @@
     "prev": 44,
     "move": 8,
     "games": 9,
-    "next": "vs HOU"
+    "next": "vs LV"
    },
    {
     "name": "Devaughn Vele",
@@ -12429,7 +12429,7 @@
     "prev": 38,
     "move": -8,
     "games": 30,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "DJ Moore",
@@ -12439,7 +12439,7 @@
     "prev": 53,
     "move": -8,
     "games": 40,
-    "next": "at NYJ"
+    "next": "vs MIA"
    },
    {
     "name": "Jordan Addison",
@@ -12449,7 +12449,7 @@
     "prev": 54,
     "move": -8,
     "games": 36,
-    "next": "at GB"
+    "next": "at SF"
    },
    {
     "name": "Pat Bryant",
@@ -12469,7 +12469,7 @@
     "prev": 40,
     "move": -7,
     "games": 27,
-    "next": "at TEN"
+    "next": "at NYG"
    },
    {
     "name": "Christian Watson",
@@ -12479,7 +12479,7 @@
     "prev": 16,
     "move": 7,
     "games": 33,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Zay Flowers",
@@ -12509,7 +12509,7 @@
     "prev": 40,
     "move": -7,
     "games": 29,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "Josh Downs",
@@ -12519,7 +12519,7 @@
     "prev": 46,
     "move": -7,
     "games": 39,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Efton Chism III",
@@ -12529,7 +12529,7 @@
     "prev": 92,
     "move": 7,
     "games": 16,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Marvin Harrison Jr.",
@@ -12539,7 +12539,7 @@
     "prev": 79,
     "move": -7,
     "games": 36,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Isaac TeSlaa",
@@ -12549,7 +12549,7 @@
     "prev": 85,
     "move": -7,
     "games": 21,
-    "next": "vs NE"
+    "next": "vs TB"
    },
    {
     "name": "Jalen Nailor",
@@ -12569,7 +12569,7 @@
     "prev": 94,
     "move": -7,
     "games": 7,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Woody Marks",
@@ -12579,7 +12579,7 @@
     "prev": 31,
     "move": 6,
     "games": 24,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Aaron Jones",
@@ -12589,7 +12589,7 @@
     "prev": 23,
     "move": -6,
     "games": 37,
-    "next": "at GB"
+    "next": "at SF"
    },
    {
     "name": "Saquon Barkley",
@@ -12619,7 +12619,7 @@
     "prev": 55,
     "move": 6,
     "games": 9,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Samaje Perine",
@@ -12649,7 +12649,7 @@
     "prev": 72,
     "move": 6,
     "games": 17,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Matthew Golden",
@@ -12659,7 +12659,7 @@
     "prev": 14,
     "move": 6,
     "games": 23,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Caleb Douglas",
@@ -12669,7 +12669,7 @@
     "prev": 48,
     "move": 6,
     "games": 5,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Mack Hollins",
@@ -12679,7 +12679,7 @@
     "prev": 43,
     "move": -6,
     "games": 36,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Germie Bernard",
@@ -12699,7 +12699,7 @@
     "prev": 63,
     "move": -6,
     "games": 33,
-    "next": "at NYJ"
+    "next": "vs MIA"
    },
    {
     "name": "Jahan Dotson",
@@ -12709,7 +12709,7 @@
     "prev": 72,
     "move": -6,
     "games": 38,
-    "next": "vs KC"
+    "next": "at MIN"
    },
    {
     "name": "Rashid Shaheed",
@@ -12729,7 +12729,7 @@
     "prev": 47,
     "move": 5,
     "games": 11,
-    "next": "vs HOU"
+    "next": "vs LV"
    },
    {
     "name": "Anthony Richardson",
@@ -12739,7 +12739,7 @@
     "prev": 46,
     "move": -5,
     "games": 14,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Mason Rudolph",
@@ -12789,7 +12789,7 @@
     "prev": 2,
     "move": -4,
     "games": 42,
-    "next": "vs NE"
+    "next": "vs TB"
    },
    {
     "name": "Tyson Bagent",
@@ -12809,7 +12809,7 @@
     "prev": 43,
     "move": -4,
     "games": 18,
-    "next": "vs KC"
+    "next": "at MIN"
    },
    {
     "name": "Jalon Daniels",
@@ -12829,7 +12829,7 @@
     "prev": 45,
     "move": -4,
     "games": 9,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Braelon Allen",
@@ -12839,7 +12839,7 @@
     "prev": 12,
     "move": -4,
     "games": 30,
-    "next": "vs BUF"
+    "next": "at LAC"
    },
    {
     "name": "Bhayshul Tuten",
@@ -12849,7 +12849,7 @@
     "prev": 18,
     "move": -4,
     "games": 23,
-    "next": "at TEN"
+    "next": "at NYG"
    },
    {
     "name": "Omarion Hampton",
@@ -12879,7 +12879,7 @@
     "prev": 65,
     "move": -4,
     "games": 19,
-    "next": "vs HOU"
+    "next": "vs LV"
    },
    {
     "name": "Roschon Johnson",
@@ -12899,7 +12899,7 @@
     "prev": 4,
     "move": -4,
     "games": 25,
-    "next": "vs HOU"
+    "next": "vs LV"
    },
    {
     "name": "Dalton Kincaid",
@@ -12909,7 +12909,7 @@
     "prev": 13,
     "move": -4,
     "games": 33,
-    "next": "at NYJ"
+    "next": "vs MIA"
    },
    {
     "name": "Denzel Boston",
@@ -12919,7 +12919,7 @@
     "prev": 35,
     "move": 4,
     "games": 9,
-    "next": "vs HOU"
+    "next": "vs LV"
    },
    {
     "name": "Xavier Worthy",
@@ -12929,7 +12929,7 @@
     "prev": 56,
     "move": 4,
     "games": 38,
-    "next": "at ATL"
+    "next": "vs ARI"
    },
    {
     "name": "Malachi Fields",
@@ -12959,7 +12959,7 @@
     "prev": 83,
     "move": -4,
     "games": 24,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "John Metchie III",
@@ -12969,7 +12969,7 @@
     "prev": 97,
     "move": 4,
     "games": 30,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "Kirk Cousins",
@@ -13019,7 +13019,7 @@
     "prev": 41,
     "move": -3,
     "games": 5,
-    "next": "at TEN"
+    "next": "at NYG"
    },
    {
     "name": "Chuba Hubbard",
@@ -13029,7 +13029,7 @@
     "prev": 11,
     "move": 3,
     "games": 38,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "Jonathan Taylor",
@@ -13039,7 +13039,7 @@
     "prev": 8,
     "move": -3,
     "games": 40,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Quinshon Judkins",
@@ -13049,7 +13049,7 @@
     "prev": 28,
     "move": -3,
     "games": 22,
-    "next": "vs HOU"
+    "next": "vs LV"
    },
    {
     "name": "Cade Otton",
@@ -13089,7 +13089,7 @@
     "prev": 35,
     "move": 3,
     "games": 8,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Evan Engram",
@@ -13139,7 +13139,7 @@
     "prev": 47,
     "move": 3,
     "games": 39,
-    "next": "at TEN"
+    "next": "at NYG"
    },
    {
     "name": "Khalil Shakir",
@@ -13149,7 +13149,7 @@
     "prev": 42,
     "move": -3,
     "games": 39,
-    "next": "at NYJ"
+    "next": "vs MIA"
    },
    {
     "name": "Ryan Flournoy",
@@ -13199,7 +13199,7 @@
     "prev": 13,
     "move": -2,
     "games": 40,
-    "next": "at NYJ"
+    "next": "vs MIA"
    },
    {
     "name": "Geno Smith",
@@ -13209,7 +13209,7 @@
     "prev": 16,
     "move": -2,
     "games": 41,
-    "next": "vs BUF"
+    "next": "at LAC"
    },
    {
     "name": "Tua Tagovailoa",
@@ -13219,7 +13219,7 @@
     "prev": 37,
     "move": 2,
     "games": 26,
-    "next": "vs KC"
+    "next": "at MIN"
    },
    {
     "name": "Baker Mayfield",
@@ -13249,7 +13249,7 @@
     "prev": 7,
     "move": -2,
     "games": 41,
-    "next": "vs JAX"
+    "next": "at DAL"
    },
    {
     "name": "Cam Skattebo",
@@ -13329,7 +13329,7 @@
     "prev": 58,
     "move": -2,
     "games": 36,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Najee Harris",
@@ -13369,7 +13369,7 @@
     "prev": 15,
     "move": 2,
     "games": 33,
-    "next": "at GB"
+    "next": "at SF"
    },
    {
     "name": "Chig Okonkwo",
@@ -13409,7 +13409,7 @@
     "prev": 22,
     "move": -2,
     "games": 40,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "Mason Taylor",
@@ -13419,7 +13419,7 @@
     "prev": 24,
     "move": -2,
     "games": 19,
-    "next": "vs BUF"
+    "next": "at LAC"
    },
    {
     "name": "Oronde Gadsden II",
@@ -13469,7 +13469,7 @@
     "prev": 11,
     "move": -2,
     "games": 38,
-    "next": "vs KC"
+    "next": "at MIN"
    },
    {
     "name": "Tetairoa McMillan",
@@ -13479,7 +13479,7 @@
     "prev": 13,
     "move": -2,
     "games": 25,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "A.J. Brown",
@@ -13489,7 +13489,7 @@
     "prev": 25,
     "move": 2,
     "games": 31,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Nico Collins",
@@ -13499,7 +13499,7 @@
     "prev": 26,
     "move": -2,
     "games": 33,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Adonai Mitchell",
@@ -13509,7 +13509,7 @@
     "prev": 31,
     "move": -2,
     "games": 38,
-    "next": "vs BUF"
+    "next": "at LAC"
    },
    {
     "name": "Tre Tucker",
@@ -13529,7 +13529,7 @@
     "prev": 49,
     "move": -2,
     "games": 33,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Tyquan Thornton",
@@ -13539,7 +13539,7 @@
     "prev": 52,
     "move": -2,
     "games": 20,
-    "next": "at ATL"
+    "next": "vs ARI"
    },
    {
     "name": "Antonio Williams",
@@ -13559,7 +13559,7 @@
     "prev": 70,
     "move": -2,
     "games": 38,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Jordan Love",
@@ -13569,7 +13569,7 @@
     "prev": 3,
     "move": 1,
     "games": 39,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Dak Prescott",
@@ -13589,7 +13589,7 @@
     "prev": 14,
     "move": 1,
     "games": 38,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "Tyler Shough",
@@ -13599,7 +13599,7 @@
     "prev": 15,
     "move": 1,
     "games": 19,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "Jacoby Brissett",
@@ -13649,7 +13649,7 @@
     "prev": 33,
     "move": -1,
     "games": 18,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Jameis Winston",
@@ -13679,7 +13679,7 @@
     "prev": 2,
     "move": 1,
     "games": 41,
-    "next": "at NYJ"
+    "next": "vs MIA"
    },
    {
     "name": "Jahmyr Gibbs",
@@ -13689,7 +13689,7 @@
     "prev": 1,
     "move": -1,
     "games": 42,
-    "next": "vs NE"
+    "next": "vs TB"
    },
    {
     "name": "Bucky Irving",
@@ -13739,7 +13739,7 @@
     "prev": 19,
     "move": 1,
     "games": 36,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Emanuel Wilson",
@@ -13759,7 +13759,7 @@
     "prev": 21,
     "move": 1,
     "games": 36,
-    "next": "vs BUF"
+    "next": "at LAC"
    },
    {
     "name": "Ollie Gordon II",
@@ -13769,7 +13769,7 @@
     "prev": 22,
     "move": 1,
     "games": 24,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Chase Brown",
@@ -13799,7 +13799,7 @@
     "prev": 29,
     "move": 1,
     "games": 35,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "Ashton Jeanty",
@@ -13829,7 +13829,7 @@
     "prev": 45,
     "move": -1,
     "games": 5,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Bam Knight",
@@ -13869,7 +13869,7 @@
     "prev": 63,
     "move": -1,
     "games": 19,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "Chris Brooks",
@@ -13879,7 +13879,7 @@
     "prev": 64,
     "move": -1,
     "games": 32,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "MarShawn Lloyd",
@@ -13889,7 +13889,7 @@
     "prev": 70,
     "move": -1,
     "games": 9,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Brock Bowers",
@@ -13939,7 +13939,7 @@
     "prev": 7,
     "move": 1,
     "games": 41,
-    "next": "at ATL"
+    "next": "vs ARI"
    },
    {
     "name": "Tyler Warren",
@@ -13949,7 +13949,7 @@
     "prev": 8,
     "move": 1,
     "games": 24,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Tucker Kraft",
@@ -13959,7 +13959,7 @@
     "prev": 10,
     "move": -1,
     "games": 34,
-    "next": "vs MIN"
+    "next": "at LA"
    },
    {
     "name": "Brenton Strange",
@@ -13969,7 +13969,7 @@
     "prev": 11,
     "move": -1,
     "games": 34,
-    "next": "at TEN"
+    "next": "at NYG"
    },
    {
     "name": "Dalton Schultz",
@@ -13979,7 +13979,7 @@
     "prev": 17,
     "move": -1,
     "games": 42,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Hunter Henry",
@@ -13989,7 +13989,7 @@
     "prev": 19,
     "move": -1,
     "games": 42,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Greg Dulcich",
@@ -13999,7 +13999,7 @@
     "prev": 20,
     "move": -1,
     "games": 20,
-    "next": "at IND"
+    "next": "at BUF"
    },
    {
     "name": "Pat Freiermuth",
@@ -14029,7 +14029,7 @@
     "prev": 30,
     "move": -1,
     "games": 23,
-    "next": "vs JAX"
+    "next": "at DAL"
    },
    {
     "name": "Colby Parkinson",
@@ -14059,7 +14059,7 @@
     "prev": 38,
     "move": 1,
     "games": 33,
-    "next": "at NO"
+    "next": "vs BAL"
    },
    {
     "name": "Terrance Ferguson",
@@ -14089,7 +14089,7 @@
     "prev": 3,
     "move": -1,
     "games": 42,
-    "next": "vs NE"
+    "next": "vs TB"
    },
    {
     "name": "Ja'Marr Chase",
@@ -14109,7 +14109,7 @@
     "prev": 7,
     "move": 1,
     "games": 32,
-    "next": "vs CAR"
+    "next": "at CHI"
    },
    {
     "name": "Garrett Wilson",
@@ -14119,7 +14119,7 @@
     "prev": 15,
     "move": 1,
     "games": 32,
-    "next": "vs BUF"
+    "next": "at LAC"
    },
    {
     "name": "Mike Evans",
@@ -14139,7 +14139,7 @@
     "prev": 21,
     "move": 1,
     "games": 41,
-    "next": "at GB"
+    "next": "at SF"
    },
    {
     "name": "Carnell Tate",
@@ -14149,7 +14149,7 @@
     "prev": 22,
     "move": 1,
     "games": 7,
-    "next": "vs JAX"
+    "next": "at DAL"
    },
    {
     "name": "DK Metcalf",
@@ -14179,7 +14179,7 @@
     "prev": 27,
     "move": 1,
     "games": 17,
-    "next": "at ATL"
+    "next": "vs ARI"
    },
    {
     "name": "Parker Washington",
@@ -14189,7 +14189,7 @@
     "prev": 28,
     "move": 1,
     "games": 38,
-    "next": "at TEN"
+    "next": "at NYG"
    },
    {
     "name": "Keenan Allen",
@@ -14199,7 +14199,7 @@
     "prev": 33,
     "move": -1,
     "games": 40,
-    "next": "vs MIA"
+    "next": "at HOU"
    },
    {
     "name": "Wan'Dale Robinson",
@@ -14209,7 +14209,7 @@
     "prev": 36,
     "move": -1,
     "games": 41,
-    "next": "vs JAX"
+    "next": "at DAL"
    },
    {
     "name": "Terry McLaurin",
@@ -14249,7 +14249,7 @@
     "prev": 61,
     "move": 1,
     "games": 35,
-    "next": "at DET"
+    "next": "at LAC"
    },
    {
     "name": "Deebo Samuel Sr.",
@@ -14279,7 +14279,7 @@
     "prev": 76,
     "move": 1,
     "games": 24,
-    "next": "at CLE"
+    "next": "vs IND"
    },
    {
     "name": "Roman Wilson",
@@ -14299,7 +14299,7 @@
     "prev": 78,
     "move": -1,
     "games": 24,
-    "next": "vs JAX"
+    "next": "at DAL"
    },
    {
     "name": "Cooper Kupp",
@@ -14349,7 +14349,7 @@
     "prev": 107,
     "move": 1,
     "games": 8,
-    "next": "vs CAR"
+    "next": "at CHI"
    }
   ],
   "dvp": {
