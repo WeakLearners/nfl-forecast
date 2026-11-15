@@ -84,7 +84,7 @@ class BiasTests(unittest.TestCase):
         # off here: this test checks the weekly bias only.
         with mock.patch.object(CAL, "bias_for", lambda s: 25.0 if s == "passing_yards" else 0.0), \
                 mock.patch.object(CAL, "rush_fix", lambda pos, st, mu: mu):
-            on =RP.build(2026, 7, teams, lines, rung_choice=True)[0]
+            on = RP.build(2026, 7, teams, lines, rung_choice=True)[0]
             off = RP.build(2026, 7, teams, lines)[0]
         self.assertTrue(all("mu_raw" not in r for r in off))
         qb = [(a, b) for a in on for b in off if a["p"] == b["p"] and a["s"] == b["s"] == "passing_yards"]
