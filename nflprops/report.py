@@ -7,6 +7,7 @@ hand. Everything visual lives in templates/report.html.
 import io, json, contextlib, pathlib, sys, urllib.request
 from statistics import NormalDist
 
+import urllib.error
 import pandas as pd
 import numpy as np
 
@@ -81,10 +82,35 @@ ALT = {"player_pass_yds_alternate": "passing_yards",
 BASE = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl"
 
 
+def schedule_events():
+    """Fallback event list from the schedules table when the odds API refuses.
+    Same columns as the API list. Ids start with `sched:`, so no odds call
+    can match them. Lines never gate the report (decision: every game)."""
+    from .db import connect, team_abbr_map
+    name = {v: k for k, v in team_abbr_map().items()}
+    with connect() as con:
+        s = pd.read_sql_query(
+            "SELECT game_id, gameday, gametime, away_team, home_team FROM schedules "
+            "WHERE gameday >= date('now', '-1 day') AND gametime IS NOT NULL", con)
+    rows = []
+    for r in s.itertuples():
+        if r.away_team not in name or r.home_team not in name:
+            continue
+        et = pd.Timestamp(f"{r.gameday} {r.gametime}", tz="America/New_York")
+        rows.append({"id": f"sched:{r.game_id}", "commence_time": et.tz_convert("UTC").isoformat(),
+                     "home_team": name[r.home_team], "away_team": name[r.away_team]})
+    return pd.DataFrame(rows)
+
+
 def upcoming_events():
-    """Pre-game events on the board, with kickoff in ET. Free call."""
+    """Pre-game events on the board, with kickoff in ET. Free call.
+    When the odds API fails (HTTP error, dead key), use the schedules table."""
     k = require("ODDS_API_KEY")
-    ev = pd.DataFrame(credits.events_json(f"{BASE}/events?apiKey={k}"))
+    try:
+        ev = pd.DataFrame(credits.events_json(f"{BASE}/events?apiKey={k}"))
+    except (urllib.error.URLError, OSError) as ex:
+        print(f"  ! odds API event list failed ({ex}); using the schedules table")
+        ev = schedule_events()
     if ev.empty:
         return ev
     ev["ct"] = pd.to_datetime(ev.commence_time, utc=True)

@@ -81,6 +81,20 @@ class GuardTests(Base):
         self.assertEqual((d, rem), (None, 0))
         self.assertEqual(CR.remaining(), 0)
 
+    def test_deactivated_key_does_not_raise(self):
+        with mock.patch("urllib.request.urlopen",
+                        side_effect=http_error(401, '{"error_code":"DEACTIVATED_KEY"}')):
+            d, rem = CR.fetch("http://x", "lines e1", 4)
+        self.assertEqual((d, rem), (None, 0))
+
+    def test_upcoming_events_uses_schedules_when_api_fails(self):
+        from nflprops import report as RP
+        with mock.patch.object(RP, "require", return_value="k"), \
+             mock.patch.object(RP.credits, "events_json",
+                               side_effect=http_error(401, "DEACTIVATED_KEY")):
+            ev = RP.upcoming_events()
+        self.assertTrue(ev.empty or ev.id.str.startswith("sched:").all())
+
     def test_other_http_error_still_raises(self):
         with mock.patch("urllib.request.urlopen",
                         side_effect=http_error(401, '{"error_code":"INVALID_KEY"}')):

@@ -9,8 +9,8 @@ Rules in this file:
   response and keeps the last value in data/credits.json.
 - When the last known value is below FLOOR, `fetch` makes no call. It returns
   None and the caller builds the model-only report.
-- When the API says the credits are used up (HTTP 401 OUT_OF_USAGE_CREDITS or
-  429), `fetch` records 0 remaining and returns None. It never raises for that.
+- When the API says the credits are used up (HTTP 401 OUT_OF_USAGE_CREDITS,
+  401 DEACTIVATED_KEY or 429), `fetch` records 0 remaining and returns None. It never raises for that.
 - The free event call also records x-requests-remaining, so a new cycle
   clears an old low value on the next pass.
 - Every paid call, skip and credit-out writes one row to data/credit_log.csv.
@@ -88,7 +88,10 @@ def _exhausted(err):
     if err.code == 429:
         return True
     try:
-        return "OUT_OF_USAGE_CREDITS" in err.read().decode("utf-8", "replace")
+        body = err.read().decode("utf-8", "replace")
+        # A deactivated key (cancelled plan, failed payment) is treated like
+        # used-up credits: record 0, never raise, build the model-only report.
+        return "OUT_OF_USAGE_CREDITS" in body or "DEACTIVATED_KEY" in body
     except Exception:  # noqa: BLE001
         return False
 
