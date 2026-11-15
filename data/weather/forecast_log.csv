@@ -344,3 +344,4 @@ game_id,pulled_at,temp_k,wind_k,gust_k,precip_k,prob_k,humidity_k,source
 2026_10_LA_ARI,2026-11-15 20:11Z,74.3,1.1,2.5,0.0,0.0,41.0,open-meteo
 2026_10_PIT_CIN,2026-11-15 21:11Z,41.5,3.3,10.5,0.0,0.0,76.0,open-meteo
 2026_10_SF_DAL,2026-11-15 21:11Z,47.2,6.3,9.6,0.0,9.0,95.0,open-meteo
+2026_10_PIT_CIN,2026-11-15 22:11Z,39.5,2.6,8.3,0.0,0.0,81.0,open-meteo
