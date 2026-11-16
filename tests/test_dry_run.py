@@ -39,6 +39,7 @@ class DryRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
+             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
              mock.patch("nflprops.slack.post", return_value="ok") as post:
             run_reports.main()
         return tmp, calls, post

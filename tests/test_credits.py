@@ -88,12 +88,31 @@ class GuardTests(Base):
         self.assertEqual((d, rem), (None, 0))
 
     def test_upcoming_events_uses_schedules_when_api_fails(self):
-        from nflprops import report as RP
-        with mock.patch.object(RP, "require", return_value="k"), \
+        """A refused event call falls back to the schedules table. The test uses a
+        temp SQLite file with one future 09:30 ET game: no real data/ folder, no network."""
+        import sqlite3
+        from nflprops import db as DB, report as RP
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        game_day = (pd.Timestamp.now(tz="America/New_York") + pd.Timedelta(days=3)).strftime("%Y-%m-%d")
+        con = sqlite3.connect(tmp / "t.db")
+        con.execute("CREATE TABLE schedules (game_id TEXT, gameday TEXT, gametime TEXT, "
+                    "away_team TEXT, home_team TEXT)")
+        con.execute("INSERT INTO schedules VALUES ('g1', ?, '09:30', 'AW', 'HM')", (game_day,))
+        con.commit()
+        con.close()
+        with mock.patch.object(DB, "DB_PATH", tmp / "t.db"), \
+             mock.patch.object(DB, "DATA_DIR", tmp), \
+             mock.patch.object(DB, "team_abbr_map",
+                               return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch.object(RP, "require", return_value="k"), \
              mock.patch.object(RP.credits, "events_json",
                                side_effect=http_error(401, "DEACTIVATED_KEY")):
             ev = RP.upcoming_events()
-        self.assertTrue(ev.empty or ev.id.str.startswith("sched:").all())
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(ev.id.iloc[0], "sched:g1")
+        self.assertEqual(ev.ct.iloc[0].strftime("%H:%MZ"),
+                         pd.Timestamp(f"{game_day} 09:30", tz="America/New_York")
+                         .tz_convert("UTC").strftime("%H:%MZ"))
 
     def test_other_http_error_still_raises(self):
         with mock.patch("urllib.request.urlopen",
