@@ -186,6 +186,33 @@ class AutoRunTests(unittest.TestCase):
             run_reports.main()
             self.assertEqual(fetch.call_count, 1)
 
+    def test_sched_nolines_game_counts_as_nolines_under_its_real_id(self):
+        """Defect 3: a `sched:` nolines game is not refetched when the real id appears."""
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        kick = pd.Timestamp.now(tz="UTC") + pd.Timedelta(hours=2)
+
+        def evs(i):
+            e = pd.DataFrame([{"id": i, "away_team": "Away Team", "home_team": "Home Team", "ct": kick}])
+            e["et"] = e.ct.dt.tz_convert(ET)
+            return e
+        short = pd.DataFrame()
+        with mock.patch.object(run_reports, "STATE", tmp / "state.json"), \
+             mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
+             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
+             mock.patch.object(RP, "event_lines", return_value=(pd.DataFrame(), "100")) as fetch, \
+             mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
+             mock.patch.object(RP, "render", return_value="<html></html>"), \
+             mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
+             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflprops.slack.post", return_value="ok"):
+            with mock.patch.object(RP, "upcoming_events", return_value=evs("sched:g1")):
+                run_reports.main()
+            self.assertEqual(fetch.call_count, 1)
+            with mock.patch.object(RP, "upcoming_events", return_value=evs("realid")):
+                run_reports.main()
+            self.assertEqual(fetch.call_count, 1)
+
     def test_moved_kickoff_does_not_repost(self):
         tmp = pathlib.Path(tempfile.mkdtemp())
         kick = pd.Timestamp.now(tz="UTC") + pd.Timedelta(hours=2)

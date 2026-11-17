@@ -114,6 +114,48 @@ class GuardTests(Base):
                          pd.Timestamp(f"{game_day} 09:30", tz="America/New_York")
                          .tz_convert("UTC").strftime("%H:%MZ"))
 
+    def _sched_db(self, tmp):
+        import sqlite3
+        game_day = (pd.Timestamp.now(tz="America/New_York") + pd.Timedelta(days=3)).strftime("%Y-%m-%d")
+        con = sqlite3.connect(tmp / "t.db")
+        con.execute("CREATE TABLE schedules (game_id TEXT, gameday TEXT, gametime TEXT, "
+                    "away_team TEXT, home_team TEXT)")
+        con.execute("INSERT INTO schedules VALUES ('g1', ?, '09:30', 'AW', 'HM')", (game_day,))
+        con.commit()
+        con.close()
+
+    def test_dead_key_with_stale_saved_list_uses_schedules(self):
+        """Defect 1: refused call, saved list has no future game -> schedules rows."""
+        from nflprops import db as DB, report as RP
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self._sched_db(tmp)
+        stale = [{"id": "old", "commence_time": "2020-01-01T00:00:00Z",
+                  "home_team": "Home Team", "away_team": "Away Team"}]
+        (tmp / "events_cache.json").write_text(json.dumps(stale))
+        with mock.patch.object(CR, "EVENTS_CACHE", tmp / "events_cache.json"), \
+             mock.patch.object(CR, "STATE", tmp / "state.json"), \
+             mock.patch.object(DB, "DB_PATH", tmp / "t.db"), \
+             mock.patch.object(DB, "DATA_DIR", tmp), \
+             mock.patch.object(DB, "team_abbr_map",
+                               return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch.object(RP, "require", return_value="k"), \
+             mock.patch("urllib.request.urlopen",
+                        side_effect=http_error(401, '{"error_code":"DEACTIVATED_KEY"}')):
+            ev = RP.upcoming_events()
+        self.assertEqual(list(ev.id), ["sched:g1"])
+        self.assertIn("saved event list", RP.fallback_reason)
+
+    def test_sched_id_makes_no_http_call(self):
+        """Defect 2: a schedules-table id never reaches the paid lines call."""
+        from nflprops import report as RP
+        with mock.patch("urllib.request.urlopen") as u, \
+             mock.patch.object(CR, "LOG", pathlib.Path(tempfile.mkdtemp()) / "c.csv"), \
+             mock.patch.object(CR, "STATE", pathlib.Path(tempfile.mkdtemp()) / "s.json"):
+            RP.fallback_reason = "odds API event list failed (HTTP 500)"
+            lines, rem = RP.event_lines("sched:g1")
+        u.assert_not_called()
+        self.assertTrue(lines.empty)
+
     def test_other_http_error_still_raises(self):
         with mock.patch("urllib.request.urlopen",
                         side_effect=http_error(401, '{"error_code":"INVALID_KEY"}')):

@@ -70,9 +70,28 @@ def step_failed(a, h, why):
     return None
 
 
+def game_key(season, week, a, h):
+    """Same game, same key, whichever id the event list gave it."""
+    return f"{season}:{week}:{a}@{h}"
+
+
+def prev_game(st, event_id, tk):
+    """The saved item for a game. Found by id, or by teams and week when the
+    id changed (a `sched:` id from the schedules table, then the API id)."""
+    g = st["games"].get(event_id)
+    if g:
+        return g
+    return next((v for v in st["games"].values() if v.get("tk") == tk), {})
+
+
 def build_game(RP, e, season, week, a, h, n_picks, dry, lines=None, rem=None, banner=None):
     """Build and write one game's report. Returns (item, rem) or (None, rem).
     item holds the Slack text so a later run can post it without refetching."""
+    if str(e.id).startswith("sched:") and not banner:
+        # Built from the schedules table: say so on the page.
+        why = RP.fallback_reason or "the odds API event list failed"
+        banner = ('<div style="background:#fff3cd;color:#664d03;padding:10px 16px;font:14px sans-serif">'
+                  f"Schedule fallback: {why}. No book lines were fetched for this game.</div>")
     if lines is None:
         save = {} if dry else dict(season=season, week=week, teams=[a, h])
         lines, rem = RP.event_lines(e.id, **save)
@@ -212,18 +231,19 @@ def auto(N_PICKS, DRY):
         if not sw:
             print(f"  ! cannot place {e.away_team} @ {e.home_team}"); continue
         meta[e.id] = (a, h, *sw)
+        tk = game_key(sw[0], sw[1], a, h)
         # A projection-only report (no lines yet) is rebuilt on a later pass,
         # once FanDuel posts lines. Each try costs credits, so a game is tried
         # again only when its kickoff is within 3 h and the last try was 2 h
         # or more ago (nflprops/credits.py retry_due). Any other built game
         # is handled.
-        prev = st["games"].get(e.id, {})
+        prev = prev_game(st, e.id, tk)
         if prev.get("nolines"):
             if CR.retry_due(prev.get("tried_at"), e.ct, pd.Timestamp.now(tz="UTC")):
                 continue
             handled.add(e.id)
             continue
-        if RP.report_path(sw[0], sw[1], a, h).exists() or e.id in st["games"]:
+        if RP.report_path(sw[0], sw[1], a, h).exists() or prev:
             handled.add(e.id)
 
     pids = st.setdefault("posted_ids", {})
@@ -244,6 +264,7 @@ def auto(N_PICKS, DRY):
             a, h, season, week = meta[e.id]
             item, rem = build_game(RP, e, season, week, a, h, N_PICKS, DRY)
             if item:
+                item["tk"] = game_key(season, week, a, h)
                 if item.get("nolines"):
                     item["tried_at"] = now.isoformat()
                 st["games"][e.id] = item

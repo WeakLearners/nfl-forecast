@@ -120,15 +120,22 @@ def fetch(url, label, n_markets, timeout=30):
     return d, rem
 
 
+# Where the last event list came from: "api" or "cache" (key refused).
+events_source = "api"
+
+
 def events_json(url, timeout=30):
     """The free event list. Records remaining. Falls back to the last good
     list when the key has no credits, so a sitting still gets its report."""
+    global events_source
+    events_source = "api"
     try:
         with urllib.request.urlopen(url, timeout=timeout) as r:
             d = json.load(r)
             rem = _num(r.headers.get("x-requests-remaining"))
     except urllib.error.HTTPError as e:
         if _exhausted(e) and EVENTS_CACHE.exists():
+            events_source = "cache"
             _save_remaining(0)
             print("  ! credit guard: event list refused, using the saved list")
             return json.loads(EVENTS_CACHE.read_text())

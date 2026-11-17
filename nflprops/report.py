@@ -102,14 +102,28 @@ def schedule_events():
     return pd.DataFrame(rows)
 
 
+# Why the last event list came from the schedules table ("" when it did not).
+fallback_reason = ""
+
+
 def upcoming_events():
     """Pre-game events on the board, with kickoff in ET. Free call.
-    When the odds API fails (HTTP error, dead key), use the schedules table."""
+    When the odds API fails (HTTP error, dead key), use the schedules table.
+    A saved event list with no future game counts as a failure too."""
+    global fallback_reason
+    fallback_reason = ""
     k = require("ODDS_API_KEY")
     try:
         ev = pd.DataFrame(credits.events_json(f"{BASE}/events?apiKey={k}"))
+        if credits.events_source == "cache" and (
+                ev.empty or not (pd.to_datetime(ev.commence_time, utc=True)
+                                 > pd.Timestamp.now(tz="UTC")).any()):
+            fallback_reason = "event call refused and the saved event list has no future game"
+            print(f"  ! {fallback_reason}; using the schedules table")
+            ev = schedule_events()
     except (urllib.error.URLError, OSError) as ex:
-        print(f"  ! odds API event list failed ({ex}); using the schedules table")
+        fallback_reason = f"odds API event list failed ({ex})"
+        print(f"  ! {fallback_reason}; using the schedules table")
         ev = schedule_events()
     if ev.empty:
         return ev
@@ -126,6 +140,12 @@ def event_lines(event_id, target=DEFAULT_TARGET, season=None, week=None, teams=N
     is saved to data/boards/ unmodified before any filtering -- zero extra
     API calls, since this response was already fetched.
     """
+    if str(event_id).startswith("sched:"):
+        # A schedules-table id is not an Odds API id: a paid call would fail.
+        note = f"schedule fallback id, no lines call ({fallback_reason or 'event list failed'})"
+        credits.log("skip", f"lines {event_id}", 0, credits.remaining(), note)
+        print(f"  ! {event_id}: {note}")
+        return pd.DataFrame(), credits.remaining()
     k = require("ODDS_API_KEY")
     u = (f"{BASE}/events/{event_id}/odds?apiKey={k}&bookmakers=fanduel"
          f"&markets={','.join(ALT)}&oddsFormat=american")
