@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stub for the push guard (public repos). Logic: see commit-msg. Reads the ref lines on stdin.
+G="$(git config --get qa.mainGuard 2>/dev/null)"
+[ -n "$G" ] && [ -x "$G" ] && exec "$G" pre-push "$@"
+exit 0
