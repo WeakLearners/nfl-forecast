@@ -74,6 +74,23 @@ class EveryGameReport(unittest.TestCase):
             self.assertIn("STEP FAILED", post.call_args.kwargs["text"])
             self.assertIn("WAS@NYG", post.call_args.kwargs["text"])
 
+    def test_fallback_banner_shows_angle_bracket_error(self):
+        """QA 6ee81f5f00: a URLError reason like <urlopen error timed out> must be visible text."""
+        fe = types.SimpleNamespace(id="sched:g1", away_team="Away Team", home_team="Home Team",
+                                   et=pd.Timestamp("2026-11-12 20:15", tz="America/New_York"))
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        out = tmp / "r.html"
+        why = "odds API event list failed (<urlopen error timed out>)"
+        with mock.patch.object(RP, "build", return_value=([{"x": 1}], _empty_short(), [])), \
+             mock.patch.object(RP, "render", return_value='<html><div class="wrap"></div></html>'), \
+             mock.patch.object(RP, "report_path", return_value=out), \
+             mock.patch.object(RP, "fallback_reason", why, create=True):
+            run_reports.build_game(RP, fe, 2026, 10, "WAS", "NYG", 6, False,
+                                   lines=pd.DataFrame(), rem="1")
+        html = out.read_text()
+        self.assertIn("&lt;urlopen error timed out&gt;", html)
+        self.assertNotIn("<urlopen", html)
+
 
 if __name__ == "__main__":
     unittest.main()

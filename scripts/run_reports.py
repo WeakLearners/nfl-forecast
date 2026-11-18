@@ -18,6 +18,7 @@ Note: a scheduled job cannot publish to claude.ai. The HTML is written to disk;
 publishing it as an artifact is a manual step.
 """
 import sys, pathlib, json
+from html import escape as html_escape
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
 from nflprops import credits as CR
@@ -91,7 +92,7 @@ def build_game(RP, e, season, week, a, h, n_picks, dry, lines=None, rem=None, ba
         # Built from the schedules table: say so on the page.
         why = RP.fallback_reason or "the odds API event list failed"
         banner = ('<div style="background:#fff3cd;color:#664d03;padding:10px 16px;font:14px sans-serif">'
-                  f"Schedule fallback: {why}. No book lines were fetched for this game.</div>")
+                  f"Schedule fallback: {html_escape(why)}. No book lines were fetched for this game.</div>")
     if lines is None:
         save = {} if dry else dict(season=season, week=week, teams=[a, h])
         lines, rem = RP.event_lines(e.id, **save)
