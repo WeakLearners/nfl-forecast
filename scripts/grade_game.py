@@ -21,7 +21,7 @@ from nflprops.config import CURRENT_SEASON
 from nflprops.db import connect
 from nflprops.odds import name_key
 
-VAULT = pathlib.Path("/Users/Sean/second-brain/projects/nfl-props/grades")
+VAULT = pathlib.Path("/Users/Sean/second-brain/projects/nfl-forecast/grades")
 BLOWOUT = 17          # margin at which game script, not the model, owns the result
 
 # A write-up is finished only once snap counts exist for its game. Until then it
