@@ -62,7 +62,9 @@ from sklearn.linear_model import Ridge, RidgeCV
 LATEST_COMPLETE_SEASON = 2025
 TRAIN_SEASONS = list(range(2019, LATEST_COMPLETE_SEASON + 1))
 
-OUT_DIR = Path.home() / "Code/nfl-props/data/shipping"
+# Relative to this checkout, so a worktree run writes into the worktree and never into the live
+# checkout (the old fixed path wrote to ~/Code/nfl-props whichever copy ran the script).
+OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "shipping"
 OUT_DIR.mkdir(exist_ok=True)
 
 # (stat, target column, screen) -- direct final-stat route, and the two
@@ -70,6 +72,18 @@ OUT_DIR.mkdir(exist_ok=True)
 # screen/target pairing can never drift from the validated protocol.
 WANT = {"targets", "carries", "receiving_yards", "rushing_yards", "passing_yards"}
 STATS = [(stat, tcol, screen) for _layer, stat, tcol, screen, _cnt in SPECS if stat in WANT]
+
+# Completions (2026-11-19, data science report B5): LightGBM, the same recipe as passing_yards
+# (decision #40: regression_l1, rung3_lightgbm.PARAMS, passing columns, qual_attempts screen).
+# The label is not in training_rows, so it is read from player_games (read-only).
+# It replaces the attempts x rate baseline. It is served only when completions.pkl exists.
+COMPLETIONS = ("completions", "y_completions", "qual_attempts")
+# Same features, screen and train years as passing_yards, but the squared-error objective and the data science test's
+# fixed settings (report B5). On 2026 weeks 1-10 it beat regression_l1 with rung3_lightgbm.PARAMS on both row sets:
+# all rostered QBs (n=330) MAE 5.083 against 5.236, and the card rows (n=257) 5.029 against 5.122. Baseline: 5.555 and 5.193.
+COMPLETIONS_PARAMS = dict(objective="l2", n_estimators=400, learning_rate=0.03, num_leaves=15, min_child_samples=40,
+                          subsample=0.8, subsample_freq=1, colsample_bytree=0.7, reg_lambda=5.0, verbose=-1, n_jobs=4)
+LIGHTGBM_STATS = {"passing_yards", "completions"}
 
 # Receptions (decision #38): scripts/vol_receptions_compare.py walk-forward
 # tested ridge-direct-on-receptions against targets x catch_rate_career on
@@ -116,6 +130,41 @@ def fit_ship_lightgbm(Xtr, ytr):
     m = lgb.LGBMRegressor(objective="regression_l1", **LGBM_PARAMS)
     m.fit(Xtr.to_numpy(float), ytr)
     return {"model": m}
+
+
+def load_completions_label(df):
+    """Add y_completions (training_rows has no completions label) from player_games, read-only."""
+    import sqlite3
+    con = sqlite3.connect(f"file:{OUT_DIR.parent / 'nflprops.db'}?mode=ro", uri=True)
+    try:
+        pg = pd.read_sql("select player_id, game_id, completions as y_completions from player_games", con)
+    finally:
+        con.close()
+    return df.merge(pg, on=["player_id", "game_id"], how="left")
+
+
+def ship_completions():
+    """Fit and ship completions.pkl only. The other artifacts and their metadata keys stay as they are."""
+    stat, tcol, screen = COMPLETIONS
+    df = add_derived(load())
+    df = df[df.season.between(2019, 2025)].reset_index(drop=True)  # 2026 never enters
+    df = load_completions_label(df)
+    X, _ = build_design(df.drop(columns=[tcol]), include_passing=True)
+    X = X.astype(float)
+    tr = df.season.isin(TRAIN_SEASONS).to_numpy() & df[screen].to_numpy() & df[tcol].notna().to_numpy()
+    Xtr, ytr = X[tr], df.loc[tr, tcol].to_numpy(float)
+    fit = {"model": lgb.LGBMRegressor(**COMPLETIONS_PARAMS).fit(Xtr.to_numpy(float), ytr)}
+    path = OUT_DIR / f"{stat}.pkl"
+    joblib.dump({"model": fit["model"], "columns": list(X.columns), "screen": screen,
+                 "model_type": "lightgbm"}, path)
+    mae = float(np.abs(ytr - fit["model"].predict(Xtr.to_numpy(float))).mean())
+    meta_path = OUT_DIR / "vol_metadata.json"
+    meta = json.loads(meta_path.read_text())
+    meta["stats"][stat] = {"n_train_rows": int(tr.sum()), "alpha": None, "train_mae_insample": round(mae, 4),
+                           "artifact": str(path), "model_type": "lightgbm",
+                           "added": "2026-11-19, replaces the attempts x rate baseline"}
+    meta_path.write_text(json.dumps(meta, indent=2))
+    print(f"{stat:<17} n={int(tr.sum()):,}  lightgbm  in-sample MAE={mae:.4f}  -> {path}")
 
 
 def main():
@@ -200,7 +249,12 @@ def main():
     meta_path.write_text(json.dumps(meta, indent=2))
     print(f"\nwritten -> {meta_path}")
     print(f"trained through {LATEST_COMPLETE_SEASON}; 2026 holdout untouched")
+    ship_completions()
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--completions" in sys.argv:
+        ship_completions()
+    else:
+        main()

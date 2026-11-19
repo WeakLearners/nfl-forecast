@@ -21,7 +21,7 @@ from . import credits
 from .db import connect
 from .rating import chip_lookup as rating_chips
 from .badges import card_line, get_badges, player_badges
-from . import calibration as CAL
+from . import calibration as CAL, floors as FL
 
 # scripts/vol_predict.py is not part of the nflprops package (it lives beside
 # it, not inside it) -- same sys.path shim the scripts use.
@@ -242,13 +242,13 @@ def build(season, week, teams, lines, n_picks=6, rung_choice=None):
     rank = {r.player_key: int(r["rank"]) for _, r in pool.iterrows()}
 
     # The projection: Phase 3's volume/yardage models (decisions #31, #38, #39, #40) for every
-    # stat but completions, which uses the attempts x rate baseline from spread.py. One model
+    # stat. Completions has its own trained model since 2026-11-19 (the attempts x rate baseline from spread.py is the fallback). One model
     # for all stats since 2026-10-27; the old projection (project.py) is retired from this path.
     p3 = phase3_vol(season, week)
     if p3.empty:
         raise RuntimeError("phase3_vol returned no rows (artifacts missing?); refusing to build a report without a projection")
     pr = pr.merge(p3, on="player_id", how="left")
-    for _c in ("p3_receiving_yards", "p3_rushing_yards", "p3_receptions", "p3_passing_yards"):
+    for _c in ("p3_receiving_yards", "p3_rushing_yards", "p3_receptions", "p3_passing_yards", "p3_completions"):
         if _c not in pr.columns:
             pr[_c] = np.nan
 
@@ -270,7 +270,9 @@ def build(season, week, teams, lines, n_picks=6, rung_choice=None):
     pr["raw_def"] = pr.apply(raw_mult, axis=1)
     # raw_def is context only: no opponent multiplier is applied to the new model's number.
     pr["applied"] = False
-    pr["new_proj"] = [base if st == "completions" else (r[f"p3_{st}"] if f"p3_{st}" in r.index else np.nan)
+    # Completions: the trained model when its artifact is present, else the attempts x rate baseline.
+    pr["new_proj"] = [(r["p3_completions"] if "p3_completions" in r.index and pd.notna(r["p3_completions"]) else base)
+                      if st == "completions" else (r[f"p3_{st}"] if f"p3_{st}" in r.index else np.nan)
                       for (_, r), st, base in zip(pr.iterrows(), pr.stat, pr.base_mu)]
     # How far the weather inputs moved each projection: the model with its weather columns minus the
     # same model with them missing. Display only; mu already includes the weather.
@@ -278,7 +280,7 @@ def build(season, week, teams, lines, n_picks=6, rung_choice=None):
         _off = phase3_vol(season, week, weather="off")
         pr = pr.merge(_off.rename(columns={c: c + "_off" for c in _off.columns if c != "player_id"}),
                       on="player_id", how="left")
-        pr["wxd"] = [0.0 if st == "completions" or pd.isna(r.get(f"p3_{st}_off")) or pd.isna(r.get(f"p3_{st}"))
+        pr["wxd"] = [0.0 if pd.isna(r.get(f"p3_{st}_off")) or pd.isna(r.get(f"p3_{st}"))
                      else float(r[f"p3_{st}"] - r[f"p3_{st}_off"])
                      for (_, r), st in zip(pr.iterrows(), pr.stat)]
     except Exception:  # noqa: BLE001
@@ -301,6 +303,12 @@ def build(season, week, teams, lines, n_picks=6, rung_choice=None):
     pr["sd_win"] = pr.sd * pr.stat.map(ES.sd_scale_display())
     pr["lo"] = (pr.proj - pr.sd_win).clip(lower=0)
     pr["hi"] = pr.proj + pr.sd_win
+    # The floor (nflprops/floors.py): the amount reached 3 games in 4. Shown as the headline; fl is None for "no floor".
+    pr["fl"] = np.nan
+    for _st in pr.stat.unique():
+        _g = pr[pr.stat == _st]
+        _q = _g[f"q25_{_st}"] if f"q25_{_st}" in pr.columns else None
+        pr.loc[_g.index, "fl"] = FL.floor_values(_st, _g.proj, _g.sd_adj, _q)
 
     if not lines.empty:
         cols = ["player_key", "stat", "line", "price"] + (["ladder"] if "ladder" in lines.columns else [])
@@ -397,6 +405,7 @@ def build(season, week, teams, lines, n_picks=6, rung_choice=None):
             "tm": r.team, "vs": r.opponent, "s": r.stat,
             "mu": round(float(r.proj), 1),
             **({"mu_raw": round(float(r.mu_raw), 1)} if use_rung else {}), "sd": round(float(r.sd_adj), 1),
+            "fl": FL.shown(r.fl),
             "lo": round(float(r.lo), 1), "hi": round(float(r.hi), 1), "w": 50, "wxd": round(float(r.wxd), 1),
             "dr": (card_line(bdata, r.opponent, r.position, r.stat)
                    if season == bdata["season"] and week == bdata["slate_week"] else None),

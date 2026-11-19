@@ -139,6 +139,106 @@ def accuracy(season, week):
                                   adj=("err_adj", "mean"), bias=("b", "first"))
 
 
+def completions_rows(season, weeks):
+    """Completions on the same rows, two ways: the old attempts x rate baseline (spread.py base_mu) and the
+    trained model (vol_predict p3_completions). Rows are the completions cards of finished games with an actual."""
+    import numpy as np
+    from nflprops import model_quality as MQ, spread as SP
+    from vol_predict import phase3_vol
+    out = []
+    for w in weeks:
+        mq = MQ.collect(season, [w])
+        if mq.empty:
+            continue
+        pool = {name_key(p) for p in mq[mq.stat == "completions"].player}
+        act = G.actuals(season, w)
+        if act.empty or not pool:
+            continue
+        by = act.set_index("key")
+        sl = SP.slate_rows(season, w)
+        sl = sl[sl.stat == "completions"]
+        p3 = phase3_vol(season, w)
+        p3 = p3.set_index("player_id") if "p3_completions" in p3.columns and not p3.empty else None
+        for r in sl.itertuples():
+            k = name_key(r.player)
+            if k not in pool or k not in by.index:
+                continue
+            a = by.loc[k, "completions"]
+            a = a.iloc[0] if isinstance(a, pd.Series) else a
+            new = p3["p3_completions"].get(r.player_id, np.nan) if p3 is not None and r.player_id in p3.index else np.nan
+            if pd.isna(a) or pd.isna(new):
+                continue
+            out.append({"week": w, "player": r.player, "old": float(r.base_mu), "new": float(new), "actual": float(a)})
+    return pd.DataFrame(out)
+
+
+def completions_section(season, week, weeks):
+    """Completions mean: old baseline against the trained model, same rows, with n (2026-11-19 story)."""
+    d = completions_rows(season, [w for w in weeks if w <= week])
+    L = ["## Completions: old baseline against the trained model\n",
+         "Same rows, same actuals. Old is attempts x rate (the baseline). New is the trained LightGBM model, "
+         "which is the mean on the card since 2026-11-19. Cards before that date carry the old number.\n"]
+    if d.empty:
+        return "\n".join(L + ["No completions rows to compare.\n"])
+    L.append("| Span | n | MAE old | MAE new | Change |")
+    L.append("|---|---|---|---|---|")
+    for lab, sub in ((f"Week {week}", d[d.week == week]), ("Season to date", d)):
+        if sub.empty:
+            continue
+        mo, mn = (sub.old - sub.actual).abs().mean(), (sub.new - sub.actual).abs().mean()
+        L.append(f"| {lab} | {len(sub)} | {mo:.3f} | {mn:.3f} | {100 * (mn - mo) / mo:+.1f}% |")
+    L.append("")
+    return "\n".join(L)
+
+
+def floor_section(season, week, df):
+    """The floor, graded (design spec section 6). df is the graded frame (week, stat, mu, sd, q25, actual).
+    Each week is scored with the floor as it would have been built with the earlier weeks only. Old is the Normal
+    floor (mu - 0.674 sd). New is the method that ships for the stat (data/floor_params.json)."""
+    import numpy as np
+    from nflprops import floors as FL
+    L = ["## Floor (reached at least 3 games in 4)\n",
+         "Shown floor = the rounded floor, 1 or more. Reached = actual at least the floor. A floor of 0 is \"no floor\". "
+         "It is not counted as a hit. Old = Normal mu - 0.674 sd. New = the method that ships for the stat. "
+         "Lower pinball loss is better. A star marks a count under 30.\n"]
+    if df is None or df.empty or "q25" not in df.columns:
+        return "\n".join(L + ["No graded rows for the floor yet.\n"])
+    methods = {s_: v.get("method", "a") for s_, v in FL.load_params().get("stats", {}).items()}
+    d = FL.forward_floors(df[df.week <= week], methods)
+    label = G.STAT_LABEL
+    order = sorted(FL.STATS, key=lambda s_: label.get(s_, s_))
+    L.append("| Stat | Rows | Floors shown | Hit rate | No floor | Loss old | Loss new | Change |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for stat in order:
+        g = d[d.stat == stat]
+        if g.empty:
+            continue
+        o, n = FL.score(g, g.f_old), FL.score(g, g.f_new)
+        star = "*" if n["n_shown"] < 30 else ""
+        ch = 100 * (n["pinball"] - o["pinball"]) / o["pinball"] if o["pinball"] else float("nan")
+        L.append(f"| {label.get(stat, stat)} | {n['n']} | {n['n_shown']}{star} | {_f(n['hit_shown'], 1, True)} | "
+                 f"{_f(n['share_none'], 1, True)} | {o['pinball']:.3f} | {n['pinball']:.3f} | {ch:+.1f}% |")
+    L.append("")
+    wks = sorted(d.week.unique())[-4:]
+    L.append("### Hit rate on shown floors, last 4 weeks\n")
+    L.append("| Stat | " + " | ".join(f"Wk {w}" for w in wks) + " | 4 weeks |")
+    L.append("|---|" + "---|" * (len(wks) + 1))
+    for stat in order:
+        g = d[d.stat == stat]
+        if g.empty:
+            continue
+        cells = []
+        for w in wks:
+            sc = FL.score(g[g.week == w], g[g.week == w].f_new) if (g.week == w).any() else None
+            cells.append("n/a" if not sc or sc["n_shown"] == 0 else f"{sc['hit_shown'] * 100:.1f}% ({sc['n_shown']}{'*' if sc['n_shown'] < 30 else ''})")
+        g4 = g[g.week.isin(wks)]
+        s4 = FL.score(g4, g4.f_new)
+        cells.append("n/a" if s4["n_shown"] == 0 else f"{s4['hit_shown'] * 100:.1f}% ({s4['n_shown']})")
+        L.append(f"| {label.get(stat, stat)} | " + " | ".join(cells) + " |")
+    L.append("\nOne week moves about 2 points by chance. Do not read one week as a trend.\n")
+    return "\n".join(L)
+
+
 def finished_weeks(season):
     with connect() as con:
         w = pd.read_sql_query(
@@ -418,6 +518,18 @@ if __name__ == "__main__":
     from nflprops import model_quality as MQ
     mq = MQ.collect(season, [w for w in weeks if w <= week])
     out = render(season, week, df, accuracy(season, week), season_df, mq)
+    extra = completions_section(season, week, weeks)
+    try:
+        from nflprops import floors as FL
+        gdf = pd.read_csv(FL.GRADED_PATH) if FL.GRADED_PATH.exists() else None
+        if gdf is None or gdf.empty or gdf.week.max() < week:
+            import fit_floor as FF   # the graded frame is stale or missing: rebuild it
+            gdf = FF.graded(season, weeks)
+        extra += "\n" + floor_section(season, week, gdf)
+    except Exception as e:  # noqa: BLE001 -- a floor failure must not stop the week write-up
+        extra += f"\n## Floor (reached at least 3 games in 4)\n\nNot graded this week: {e}\n"
+    mark = "# Against the line\n"
+    out = out.replace(mark, extra + "\n" + mark, 1) if mark in out else out + "\n" + extra
     out += "\n" + rung_section(df, season_df)
     out += "\n" + adjustment_section(write=not a.no_write)
     if not a.no_write:

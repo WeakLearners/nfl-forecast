@@ -52,6 +52,14 @@
       "n_train_rows": 17746,
       "method": "targets.pkl prediction x catch_rate_career (decision #38, no separate artifact)",
       "catch_rate_career_fill_if_missing": 0.6713
+    },
+    "completions": {
+      "n_train_rows": 4501,
+      "alpha": null,
+      "train_mae_insample": 3.8059,
+      "artifact": "/Users/Sean/Code/.auto/nfl-props-session/data/shipping/completions.pkl",
+      "model_type": "lightgbm",
+      "added": "2026-11-19, replaces the attempts x rate baseline"
     }
   }
 }

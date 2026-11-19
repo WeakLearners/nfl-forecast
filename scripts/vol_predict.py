@@ -39,6 +39,9 @@ from rung2_ridge import build_design  # noqa: E402
 
 SHIPPING = ROOT / "data" / "shipping"
 STATS = ["targets", "carries", "receiving_yards", "rushing_yards", "passing_yards"]
+# Served when its artifact exists (2026-11-19). Without it, p3_completions is NaN and the report falls back
+# to the attempts x rate baseline, so a checkout that lacks completions.pkl still builds reports.
+OPTIONAL_STATS = ["completions"]
 
 
 def phase3_vol(season, week, weather="cache"):
@@ -49,14 +52,14 @@ def phase3_vol(season, week, weather="cache"):
     missing = [s for s, p in paths.items() if not p.exists()]
     if missing:
         print(f"  ! data/shipping/{{{','.join(missing)}}}.pkl not found -- skipping phase3 vol numbers")
-        return pd.DataFrame(columns=["player_id"] + [f"p3_{s}" for s in STATS] + ["p3_receptions"])
+        return pd.DataFrame(columns=["player_id"] + [f"p3_{s}" for s in STATS + OPTIONAL_STATS] + ["p3_receptions"])
 
     pf = pregame_features(season, week)
     if weather:
         from nflprops.weather import apply_to_features
         pf = apply_to_features(pf, weather)
     if pf.empty:
-        return pd.DataFrame(columns=["player_id"] + [f"p3_{s}" for s in STATS] + ["p3_receptions"])
+        return pd.DataFrame(columns=["player_id"] + [f"p3_{s}" for s in STATS + OPTIONAL_STATS] + ["p3_receptions"])
     # include_passing=True so the passing_yards artifact's own columns (which
     # DO include PASSING_COLS) get real pregame values on reindex below,
     # rather than the 0.0 fill_value a missing column would get. Every other
@@ -67,6 +70,11 @@ def phase3_vol(season, week, weather="cache"):
     X = X.astype(float)
 
     out = pf[["player_id"]].copy()
+    for stat in OPTIONAL_STATS:
+        if (SHIPPING / f"{stat}.pkl").exists():
+            paths[stat] = SHIPPING / f"{stat}.pkl"
+        else:
+            out[f"p3_{stat}"] = np.nan
     for stat, path in paths.items():
         art = joblib.load(path)
         Xs = X.reindex(columns=art["columns"], fill_value=0.0)
@@ -91,6 +99,13 @@ def phase3_vol(season, week, weather="cache"):
     if meta_path.exists():
         meta = json.loads(meta_path.read_text())
         fill = meta.get("stats", {}).get("receptions", {}).get("catch_rate_career_fill_if_missing", fill)
+    # Floor 2 (2026-11-19): the direct 25th-percentile model, one column per stat. NaN when the file is absent.
+    fq = SHIPPING / "floor_q25.pkl"
+    if fq.exists():
+        art = joblib.load(fq)
+        Xq = X.reindex(columns=art["columns"], fill_value=0.0).replace([np.inf, -np.inf], np.nan).to_numpy(float)
+        for stat, m in art["models"].items():
+            out[f"q25_{stat}"] = np.clip(m.predict(Xq), 0, None)
     cr = pf["catch_rate_career"].reindex(out.index).fillna(fill).clip(0, 1).to_numpy(float)
     out["p3_receptions"] = np.clip(out["p3_targets"], 0, None) * cr
     return out

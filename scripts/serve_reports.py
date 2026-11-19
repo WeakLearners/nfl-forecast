@@ -2236,12 +2236,17 @@ CARD_JS = """<script>
       function cap(t,els){ var d=document.createElement("div"); d.className="hero-c"; els.forEach(function(e){d.appendChild(e);}); var sm=document.createElement("small"); sm.textContent=t; d.appendChild(sm); return d; }
       fr.textContent="";
       function dash(){ var e=document.createElement("span"); e.className="fig-none"; e.textContent="\u2014"; return e; }
-      fr.appendChild(cap("Projection",[fg||dash()]));
+      var fl=c.dataset.floor;   // "1" floor shown, "0" no floor, absent on a report built before floors
+      var hc=cap(fl===undefined?"Projection":"Floor",[fg||dash()]);
+      if(fl!==undefined){ hc.title="He reaches this at least 3 games in 4"; if(fl==="0") hc.querySelector("small").style.visibility="hidden"; }
+      fr.appendChild(hc);
       fr.appendChild(cap("Actual",rest.length?rest:[dash()]));
       fr.appendChild(cap("Line",[ln||dash()]));
     }
     // Footer: model, book and opponent rank on one line. Full text goes to the hover.
     var cmp=c.querySelector(".cmp"), foot=document.createElement("div"); foot.className="pc-foot";
+    var wxm=c.querySelector(".wxm");   // the weather mark moves to the footer on floor cards (no room on the window line)
+    if(wxm&&c.dataset.floor!==undefined) foot.appendChild(wxm);
     if(cmp) foot.appendChild(cmp);
     if(mt){ if(mm){ mt.title=mtx.trim(); mt.textContent=mm[1]+" "+mm[2]+" vs "+mm[3]; } foot.appendChild(mt); }
     c.appendChild(foot);

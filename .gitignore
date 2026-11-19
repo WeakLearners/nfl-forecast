@@ -47,3 +47,4 @@ static/logos/
 data/credits.json
 data/credit_log.csv
 data/events_cache.json
+data/floor_graded.csv

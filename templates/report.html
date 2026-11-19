@@ -408,9 +408,10 @@
     <span class="key"><span class="swatch" style="background:var(--den)"></span><span id="teamA"></span></span>
     <span class="key"><span class="swatch" style="background:var(--kc)"></span><span id="teamB"></span></span>
     <span class="key"><span class="swatch band-key"></span>50% window &mdash; lands inside about half the time</span>
-    <span class="key"><span class="swatch" style="background:none;border-top:2px dashed var(--ink-3);height:0"></span>the card's expected number (team colour)</span>
+    <span class="key"><span class="swatch" style="background:none;border-top:2px dashed var(--ink-3);height:0"></span>the center: the model's middle number</span>
+    <span class="key" data-inspect-id="legend-floor">Floor: he reaches it at least 3 games in 4. Shown when it is 1 or more.</span>
     <span class="key"><span class="swatch" style="background:none;border-left:2px solid var(--ink);width:0;height:14px"></span>the number FanDuel is pricing</span>
-    <span class="key" data-inspect-id="legend-actual"><span class="swatch" style="background:none;border-left:2px solid var(--good);width:0;height:14px"></span>what he actually did &mdash; <em class="lg-good">green</em> cleared the number, <em class="lg-bad">red</em> did not, grey means none was offered</span>
+    <span class="key" data-inspect-id="legend-actual"><span class="swatch" style="background:none;border-left:2px solid var(--good);width:0;height:14px"></span>what he actually did &mdash; <em class="lg-good">green</em> reached the floor (the line, where a card has no floor), <em class="lg-bad">red</em> did not, grey means none was offered</span>
   </div>
 
   <section class="picks" data-inspect-id="picks-section">
@@ -424,7 +425,7 @@
       <p class="pk-empty-s" id="pk-empty-s"></p>
       <ul class="pk-why" id="pk-why" data-inspect-id="picks-empty-reasons"></ul>
     </div>
-    <div class="pk-head" data-inspect-id="picklist-head"><span>Name</span><span class="h-info">Info</span><span class="h-models">Models</span><span>Confidence</span></div>
+    <div class="pk-head" data-inspect-id="picklist-head"><span>Name</span><span class="h-info">Info</span><span class="h-models" id="h-models">Models</span><span>Confidence</span></div>
     <ol id="picklist" data-inspect-id="picklist"></ol>
     <div class="picks-foot" data-inspect-id="picks-foot">
       <div><span class="pf-k">Straight <span id="nlegs"></span>-leg payout</span><span class="pf-v" id="pay" data-inspect-id="payout-value"></span></div>
@@ -435,10 +436,10 @@
 
   <div class="fbar" id="fbar" data-inspect-id="filter-bar">
     <button type="button" class="chip" id="f-starred" aria-pressed="false" data-inspect-id="filter-starred">&#9733; Starred only</button>
-    <div class="fgrp" data-inspect-id="filter-range-model" title="The big number on the card: projected yards or catches."><span class="fgrp-k">Projection</span>
-      <input type="number" class="frng" id="f-model-min" data-inspect-id="filter-model-min" placeholder="e.g. 50" step="any" aria-label="Projection minimum">
+    <div class="fgrp" data-inspect-id="filter-range-model" title="The center on the card: the model's middle number."><span class="fgrp-k">Center</span>
+      <input type="number" class="frng" id="f-model-min" data-inspect-id="filter-model-min" placeholder="e.g. 50" step="any" aria-label="Center minimum">
       <span class="fdash">&ndash;</span>
-      <input type="number" class="frng" id="f-model-max" data-inspect-id="filter-model-max" placeholder="e.g. 250" step="any" aria-label="Projection maximum"></div>
+      <input type="number" class="frng" id="f-model-max" data-inspect-id="filter-model-max" placeholder="e.g. 250" step="any" aria-label="Center maximum"></div>
     <div class="fgrp" data-inspect-id="filter-range-book" title="The chance the book's price implies (vig included)."><span class="fgrp-k">Book %</span>
       <input type="number" class="frng" id="f-bookpct-min" data-inspect-id="filter-book-min" placeholder="e.g. 55" step="1" min="0" max="100" aria-label="Book percent minimum">
       <span class="fdash">&ndash;</span>
@@ -456,7 +457,7 @@
   <details data-inspect-id="table-details">
     <summary data-inspect-id="table-summary">All figures as a table</summary>
     <div class="tablewrap"><table id="tbl" data-inspect-id="full-table">
-      <thead><tr><th>Player</th><th>Role</th><th>Stat</th><th>Expected</th>
+      <thead><tr><th>Player</th><th>Role</th><th>Stat</th><th>Floor</th><th>Center</th>
         <th>−1 sd</th><th>+1 sd</th><th>Spread</th><th>Matchup</th></tr></thead>
       <tbody></tbody>
     </table></div>
@@ -553,10 +554,14 @@ function result(d, id){
   // Green and red are a verdict, and a verdict needs something to have been
   // bet. With no number offered the figure is still worth showing -- it just
   // gets the neutral pill, because nothing was won or lost on it.
-  const cls = d.line == null ? "none" : (a > d.line ? "hit" : "miss");
+  // A card built with a floor (Sean, 2026-11-19) is judged against the floor: green when actual is at least
+  // the floor. A card with no floor, and an old card, keeps the line rule.
+  const byFloor = ("fl" in d) && d.fl != null && d.fl >= 1;
+  const cls = byFloor ? (a >= d.fl ? "hit" : "miss") : d.line == null ? "none" : (a > d.line ? "hit" : "miss");
   // Colour on its own is not readable to everyone, so the words go in the
   // hover text and in what a screen reader announces.
-  const said = fmt(a) + (d.line == null ? ", no number was offered"
+  const said = fmt(a) + (byFloor ? (a >= d.fl ? ", reached the floor of " : ", under the floor of ") + d.fl
+    : d.line == null ? ", no number was offered"
     : (a > d.line ? ", beat the line of " : ", under the line of ") + d.line);
   return '<span class="res-mark '+cls+'" data-inspect-id="'+(id||"card-result")+'"'
     + ' title="actual '+said+'" aria-label="actual '+said+'">'+fmt(a)+'</span>';
@@ -654,6 +659,9 @@ STATS.forEach(([key,label,unit])=>{
     card.className = d.pick ? "card pick" : "card";
     card.dataset.inspectId="player-card";
     card.dataset.mu=fmt(d.mu); card.dataset.eng=d.pe; if(d.mp!=null) card.dataset.mpct=String(Math.round(d.mp*100)); if(d.bp!=null) card.dataset.bpct=String(Math.round(d.bp*100)); if(d.line!=null) card.dataset.line=d.line; card.dataset.team=d.tm; card.dataset.pos=d.role.replace(/[0-9]+$/,""); card.dataset.stat=d.s;
+    // Floor state, set only on a report built with floors. A report without the key keeps the old layout.
+    const hasFl=("fl" in d), flOn=hasFl&&d.fl!=null&&d.fl>=1;
+    if(hasFl) card.dataset.floor=flOn?"1":"0";
     // One badge per game: the player may have several stat cards, only the first wears it.
     const isScorer = TD && d.p === TD.player;
     const isTD = isScorer && !tdShown;
@@ -686,9 +694,14 @@ STATS.forEach(([key,label,unit])=>{
         +'<div class="card-id" data-inspect-id="card-identity">'
           +'<span class="name" data-inspect-id="card-player-name">'+trendMk(d,"card-badge")+d.p+'</span>'
           +mk('<span class="role '+(d.tm===META.teamA?'a':'b')+'" data-inspect-id="card-role-badge">'+d.role+'</span>',d,"card-rank-chip","card-badge")+'</div>'
-        +'<div class="fig-row"><span class="fig" data-inspect-id="card-expected">'
-          +fmt(d.mu)+'</span>'+result(d)+'</div>'
-        +'<div class="rng" data-inspect-id="card-range">'+fmt(d.lo)+' – '+fmt(d.hi)+wxMark(d)+'</div></div>'
+        +'<div class="fig-row">'+(hasFl
+          ?(flOn?'<span class="fig" data-inspect-id="card-floor">'+fmt(d.fl)+'</span>'
+                 :'<span class="fig fig-none fig-nofloor" data-inspect-id="card-floor">No floor</span>')
+          :'<span class="fig" data-inspect-id="card-expected">'+fmt(d.mu)+'</span>')+result(d)+'</div>'
+        +(hasFl
+          ?'<div class="rng rng-c" data-inspect-id="card-range"><span class="rk">Center</span><span class="rv" data-inspect-id="card-center">'+fmt(d.mu)
+            +'</span><span class="rk">50% window</span><span class="rv">'+fmt(d.lo)+'\u2013'+fmt(d.hi)+'</span></div>'+wxMark(d)
+          :'<div class="rng" data-inspect-id="card-range">'+fmt(d.lo)+' – '+fmt(d.hi)+wxMark(d)+'</div>')+'</div>'
       +'<div class="card-flags" data-inspect-id="card-flags">'+history(d)
         +(d.pick?'<span class="pick-badge" data-inspect-id="card-pick-badge">pick '+d.pick+'</span>':'')
         +(isTD?'<span class="td-badge" data-inspect-id="card-td-badge"'
@@ -696,7 +709,7 @@ STATS.forEach(([key,label,unit])=>{
           +'<span class="td-phase3" data-inspect-id="card-td-prob">'+Math.round(TD.conf*100)+'%</span>':'')
         +'</div></div>'
       +'<svg data-inspect-id="card-curve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+d.p+' '+label
-      +': expected '+fmt(d.mu)+', 50% window '+fmt(d.lo)+' to '+fmt(d.hi)+'">'
+      +': '+(hasFl?(flOn?'floor '+fmt(d.fl):'no floor')+', center '+fmt(d.mu):'expected '+fmt(d.mu))+', 50% window '+fmt(d.lo)+' to '+fmt(d.hi)+'">'
       +'<path d="'+c.band+'" fill="'+fill+'"></path>'
       +'<path class="curve" d="'+c.path+'" stroke="'+col+'"></path>'
       +'<line class="meanline" x1="'+c.X(d.mu).toFixed(1)+'" y1="'+(H-10)+'" x2="'
@@ -829,6 +842,7 @@ function pickSlotMk(d){
 const STAT_ABBR={passing_yards:"pass yds",rushing_yards:"rush yds",receiving_yards:"rec yds",receptions:"rec",completions:"comp"};
 
 const pl=document.getElementById("picklist");
+if(DATA.some(d=>("fl" in d))){ const hm=document.getElementById("h-models"); if(hm&&hm.firstElementChild===null) hm.textContent="Floor \u00b7 center"; }
 DATA.filter(d=>d.pick).sort((a,b)=>a.pick-b.pick).forEach(d=>{
   const li=document.createElement("li");
   li.dataset.inspectId="pick-row";
@@ -837,7 +851,11 @@ DATA.filter(d=>d.pick).sort((a,b)=>a.pick-b.pick).forEach(d=>{
     +'</span>'
     +'<span class="pk-bet" data-inspect-id="pick-bet">'+(STAT_ABBR[d.s]||d.s.replace(/_/g," "))+' over <b>'+d.line+'</b></span>'
     +pickSlotMk(d)
-    +'<span class="pk-mcell"><span class="pk-models" data-inspect-id="pick-models"><b style="color:'+col+'">'+fmt(d.mu)+'</b></span>'
+    +'<span class="pk-mcell"><span class="pk-models'+(("fl" in d)?' pk-fl':'')+'" data-inspect-id="pick-models">'
+      +(("fl" in d)
+        ?(d.fl!=null&&d.fl>=1?'<b class="pk-flv">'+fmt(d.fl)+'</b>':'<b class="pk-flv none">No floor</b>')
+          +'<span class="pk-ctr"><i>center</i> '+fmt(d.mu)+'</span>'
+        :'<b style="color:'+col+'">'+fmt(d.mu)+'</b>')+'</span>'
       +pickResult(d)+'</span>'
     +'<span class="pk-c"><span class="pk-px">'+(d.price>0?"+":"")+d.price+'</span>'
     +'<span class="pk-conf" style="color:'+col+'">'+Math.round(Math.min(d.mp,d.bp)*100)+'%</span></span>';
@@ -951,7 +969,7 @@ DATA.slice().sort((a,b)=>{
   tr.dataset.inspectId="table-row";
   const m=d.dr?d.vs+" "+d.dr.rk+ord(d.dr.rk)+" of 32":d.def==null?"—":d.def.toFixed(2)+(d.app?"":" (context only)");
   tr.innerHTML="<td>"+trendMk(d,"table-badge")+d.p+"</td><td>"+d.tm+mk('<span class="dp">'+d.role+'</span>',d,"table-rank-chip","table-badge")+"</td><td>"
-    +d.s.replace(/_/g," ")+"</td><td class='num'>"+fmt(d.mu)+"</td><td class='num'>"
+    +d.s.replace(/_/g," ")+"</td>"+(("fl" in d)?(d.fl!=null&&d.fl>=1?"<td class='num'>"+fmt(d.fl)+"</td>":"<td class='num nofl'>No floor</td>"):"<td class='num'>\u2014</td>")+"<td class='num'>"+fmt(d.mu)+"</td><td class='num'>"
     +fmt(d.lo)+"</td><td class='num'>"+fmt(d.hi)+"</td><td class='num'>±"
     +fmt(d.sd)+"</td><td class='num'>"+m+"</td>";
   tb.appendChild(tr);
