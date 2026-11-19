@@ -525,12 +525,32 @@
           }
         },
         {
+          "id": "card-floor",
+          "label": "Card floor",
+          "kind": "value",
+          "description": "The headline number on a report built with floors: the whole-number floor (d.fl), reached at least 3 games in 4. A card with no floor shows the words No floor. Old reports show card-expected instead.",
+          "locate": {
+            "path": "templates/report.html",
+            "grep": "grep -n -F -- 'data-inspect-id=\"card-floor\"' templates/report.html"
+          }
+        },
+        {
+          "id": "card-center",
+          "label": "Card center",
+          "kind": "value",
+          "description": "The model's middle number (d.mu) on the window line of a floor card, labelled Center.",
+          "locate": {
+            "path": "templates/report.html",
+            "grep": "grep -n -F -- 'data-inspect-id=\"card-center\"' templates/report.html"
+          }
+        },
+        {
           "id": "card-expected",
           "label": "Card expected value",
           "kind": "value",
           "description": "The big number: the card's projection mu (d.mu). The engine behind it is internal (d.pe) and is not printed.",
           "locate": {
-            "path": "templates/report.html:689",
+            "path": "templates/report.html",
             "grep": "grep -n -F -- 'data-inspect-id=\"card-expected\"' templates/report.html"
           }
         },
