@@ -563,10 +563,10 @@ html body .wrap[data-page="report"] .one-grid .card > svg{grid-column:1/-1; orde
 html body .wrap[data-page="report"] .one-grid .rng{grid-column:1/-1; order:4; margin:0}
 html body .wrap[data-page="report"] .one-grid .rng:not(.rng-c)::before{content:"50% window "; color:var(--ink-3)}  /* old reports; floor reports carry the label in the markup */
 html body .wrap[data-page="report"] .one-grid .rng-c{gap:var(--s2)}
-html body .wrap[data-page="report"] .one-grid .rng-c .rk{font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-3)}
+html body .wrap[data-page="report"] .one-grid .rng-c .rng-k{font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-3)}
 html body .wrap[data-page="report"] .one-grid .rng-c .rv{font:400 var(--t-data)/var(--lh-data) var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink-2)}
-html body .wrap[data-page="report"] .one-grid .rng-c .rv + .rk{margin-left:var(--s2)}  /* s2 + s2 = the s4 gap between the two pairs */
-html body .wrap[data-page="report"] .one-grid .fig-nofloor{font-family:var(--f-body); font-size:var(--t-data); font-weight:400}
+html body .wrap[data-page="report"] .one-grid .rng-c .rv + .rng-k{margin-left:var(--s2)}  /* s2 + s2 = the s4 gap between the two pairs */
+html body .wrap[data-page="report"] .one-grid .fig-nofloor{font-family:var(--f-body); font-size:var(--t-data); font-weight:400; white-space:nowrap}
 html body .wrap[data-page="report"] .one-grid .pc-foot .wxm{margin-left:0}
 html body .wrap[data-page="report"] .pk-fl .pk-flv{display:inline-block; width:56px; text-align:right; margin-left:0; font:600 var(--t-data)/var(--lh-data) var(--f-mono); color:var(--ink) !important}
 html body .wrap[data-page="report"] .pk-fl .pk-flv.none{font-family:var(--f-body); font-weight:400; color:var(--ink-3) !important}

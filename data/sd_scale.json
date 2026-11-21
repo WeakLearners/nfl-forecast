@@ -1,24 +1,24 @@
 {
- "fitted_through_week": 9,
+ "fitted_through_week": 10,
  "season": 2026,
  "n": {
   "completions": 257,
-  "passing_yards": 234,
-  "receiving_yards": 1247,
-  "receptions": 1247,
-  "rushing_yards": 642
+  "passing_yards": 259,
+  "receiving_yards": 1392,
+  "receptions": 1392,
+  "rushing_yards": 715
  },
  "completions": 1.012,
- "passing_yards": 0.999,
- "receiving_yards": 1.058,
- "receptions": 1.051,
+ "passing_yards": 1.003,
+ "receiving_yards": 1.072,
+ "receptions": 1.066,
  "rushing_yards": 1.047,
  "p50": {
   "completions": 0.681,
-  "passing_yards": 0.66,
-  "receiving_yards": 0.687,
-  "receptions": 0.724,
-  "rushing_yards": 0.73
+  "passing_yards": 0.683,
+  "receiving_yards": 0.702,
+  "receptions": 0.737,
+  "rushing_yards": 0.734
  },
  "completions_refit": {
   "through_week": 10,

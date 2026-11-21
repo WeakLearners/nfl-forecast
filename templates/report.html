@@ -699,8 +699,8 @@ STATS.forEach(([key,label,unit])=>{
                  :'<span class="fig fig-none fig-nofloor" data-inspect-id="card-floor">No floor</span>')
           :'<span class="fig" data-inspect-id="card-expected">'+fmt(d.mu)+'</span>')+result(d)+'</div>'
         +(hasFl
-          ?'<div class="rng rng-c" data-inspect-id="card-range"><span class="rk">Center</span><span class="rv" data-inspect-id="card-center">'+fmt(d.mu)
-            +'</span><span class="rk">50% window</span><span class="rv">'+fmt(d.lo)+'\u2013'+fmt(d.hi)+'</span></div>'+wxMark(d)
+          ?'<div class="rng rng-c" data-inspect-id="card-range"><span class="rng-k">Center</span><span class="rv" data-inspect-id="card-center">'+fmt(d.mu)
+            +'</span><span class="rng-k">50% window</span><span class="rv">'+fmt(d.lo)+'\u2013'+fmt(d.hi)+'</span></div>'+wxMark(d)
           :'<div class="rng" data-inspect-id="card-range">'+fmt(d.lo)+' – '+fmt(d.hi)+wxMark(d)+'</div>')+'</div>'
       +'<div class="card-flags" data-inspect-id="card-flags">'+history(d)
         +(d.pick?'<span class="pick-badge" data-inspect-id="card-pick-badge">pick '+d.pick+'</span>':'')
