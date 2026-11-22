@@ -79,6 +79,28 @@ def save_board(season, week, teams, payload) -> None:
     except Exception as e:
         print(f"  ! could not save raw board ({season} W{week} {'-'.join(teams)}): {e}")
 
+def latest_board(season, week, teams, max_age_min=120, now=None):
+    """The newest saved board for one game, or None. A board older than
+    `max_age_min` minutes is too old to reuse. Used so that a game with a
+    fresh board is not paid for a second time (2026-11-22: two games were
+    fetched twice on 11-15 because a hand run saved boards and the
+    scheduled run did not look at them). Never raises."""
+    import json as _json
+    from datetime import datetime, timezone
+    try:
+        now = now or datetime.now(timezone.utc)
+        stem = f"{season}_w{week}_{'-'.join(teams)}_"
+        best = None
+        for f in (DATA_DIR / "boards").glob(stem + "*.json"):
+            ts = datetime.strptime(f.stem[len(stem):], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
+            age = (now - ts).total_seconds() / 60
+            if 0 <= age <= max_age_min and (best is None or ts > best[0]):
+                best = (ts, f)
+        return _json.loads(best[1].read_text()) if best else None
+    except Exception:  # noqa: BLE001 -- a bad file means "no board": fetch as before
+        return None
+
+
 # Window coverage targets, the one place to change them (Sean, 2026-11-02: a tight window that holds
 # about this often beats a wide one that holds 95%). A window is mu +/- scale*sd. Each scale is refit
 # weekly from out-of-sample misses so the share of results inside it sits at the target.

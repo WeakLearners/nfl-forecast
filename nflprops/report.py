@@ -15,7 +15,7 @@ from . import reliability as R
 from .base import SPECS, DEF_WEIGHT
 from . import engine_source as ES, spread as SP
 from .features import defense_vs_position
-from .config import require, ROOT, save_board
+from .config import require, ROOT, save_board, latest_board
 from .odds import name_key
 from . import credits
 from .db import connect
@@ -146,6 +146,16 @@ def event_lines(event_id, target=DEFAULT_TARGET, season=None, week=None, teams=N
         credits.log("skip", f"lines {event_id}", 0, credits.remaining(), note)
         print(f"  ! {event_id}: {note}")
         return pd.DataFrame(), credits.remaining()
+    if season is not None and week is not None and teams is not None:
+        saved = latest_board(season, week, teams)
+        if saved is not None:
+            lines = parse_lines(saved, target)
+            if not lines.empty:
+                # A board with lines, fetched less than 2 h ago, is not paid for twice.
+                credits.log("skip", f"lines {event_id}", 0, credits.remaining(),
+                            "saved board under 2 h old, reused")
+                print(f"  reuse saved board: {'-'.join(teams)} (no credits spent)")
+                return lines, credits.remaining()
     k = require("ODDS_API_KEY")
     u = (f"{BASE}/events/{event_id}/odds?apiKey={k}&bookmakers=fanduel"
          f"&markets={','.join(ALT)}&oddsFormat=american")
