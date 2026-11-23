@@ -1665,7 +1665,7 @@
           "id": "explore-kind",
           "label": "Picks select",
           "kind": "input",
-          "description": "Scopes the whole page: all legs with a book line (default; picked or not, graded by the same rule), the shortlist subset the model actually picked, or anytime-TD picks. TD picks are never pooled with the others - a different model, one per game. Pending counts are per option. Persists in localStorage 'nflforecast-explore'.",
+          "description": "Scopes the whole page: all legs with a book line (default; picked or not, graded by the same rule), the shortlist subset the model actually picked, or anytime-TD picks. TD picks are never pooled with the others - a different model, one per game. Pending counts are per option. Persists in localStorage 'nflprops-explore'.",
           "locate": {
             "path": "templates/explore.html:214",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-kind\"' templates/explore.html"
@@ -1675,7 +1675,7 @@
           "id": "explore-group-by",
           "label": "Group by select",
           "kind": "input",
-          "description": "Chooses the category the graded legs are cut by: stat, position, depth role, week, kickoff window, price band, model confidence band, model vs book, opponent defense (model-used) (the report's def multiplier: 1.0 = league average for that position; only covers passing yards, completions and rushing yards -- rushing at half weight -- since DEF_WEIGHT is 0 for receiving yards and receptions, and those legs are left out of this grouping), shortlist rank, team, opponent, player. The choice persists in localStorage 'nflforecast-explore'.",
+          "description": "Chooses the category the graded legs are cut by: stat, position, depth role, week, kickoff window, price band, model confidence band, model vs book, opponent defense (model-used) (the report's def multiplier: 1.0 = league average for that position; only covers passing yards, completions and rushing yards -- rushing at half weight -- since DEF_WEIGHT is 0 for receiving yards and receptions, and those legs are left out of this grouping), shortlist rank, team, opponent, player. The choice persists in localStorage 'nflprops-explore'.",
           "locate": {
             "path": "templates/explore.html:222",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-group-by\"' templates/explore.html"
@@ -1715,7 +1715,7 @@
           "id": "explore-chips",
           "label": "Filter chips",
           "kind": "list",
-          "description": "One chip per chosen value, plus Clear all. Same category = OR, different categories = AND. A chip that matches no legs stays and shows (0). The x on a chip removes it. Persists in localStorage 'nflforecast-explore'.",
+          "description": "One chip per chosen value, plus Clear all. Same category = OR, different categories = AND. A chip that matches no legs stays and shows (0). The x on a chip removes it. Persists in localStorage 'nflprops-explore'.",
           "locate": {
             "path": "templates/explore.html:235",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-chips\"' templates/explore.html"
@@ -1825,7 +1825,7 @@
           "id": "explore-groups",
           "label": "Grouped table",
           "kind": "table",
-          "description": "One row per group: legs, hits, hit rate with a bar (tick = needed), needed, $100 each. Built at runtime. Every header is a sort button (see explore-sort-header) -- 1st click sorts the rows descending by that column's raw number (A-Z for the label column), 2nd click ascending, 3rd click back to the category's own default order; nulls (a group with no priced legs, shown as — for Needed/$100 each) always sort last. Re-sorting collapses any expanded group. The active sort resets when Group by or Picks changes and otherwise persists in localStorage 'nflforecast-explore'.",
+          "description": "One row per group: legs, hits, hit rate with a bar (tick = needed), needed, $100 each. Built at runtime. Every header is a sort button (see explore-sort-header) -- 1st click sorts the rows descending by that column's raw number (A-Z for the label column), 2nd click ascending, 3rd click back to the category's own default order; nulls (a group with no priced legs, shown as — for Needed/$100 each) always sort last. Re-sorting collapses any expanded group. The active sort resets when Group by or Picks changes and otherwise persists in localStorage 'nflprops-explore'.",
           "locate": {
             "path": "templates/explore.html:761",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-groups\"' templates/explore.html"

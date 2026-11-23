@@ -42,7 +42,7 @@ INSPECTOR = os.path.join(BASE, "scripts", "inspector-kit.js")
 INSPECTOR_INIT = """
 window.InspectorKit.create({
   mapUrl: "/_frontend-map.json",
-  storageKey: "nflforecast.inspector.on",
+  storageKey: "nflprops.inspector.on",
   repo: "the nfl-props repo",
   button: document.querySelector(".sn-right") || "float",
   tickets: { url: "https://seans-mac-mini.tail4b4f99.ts.net:8793/api/tickets", app: "nfl-props" },
@@ -1575,7 +1575,7 @@ THEME = """<script>
 (function () {
   var r = document.documentElement;
   function stored() {
-    try { return localStorage.getItem("nflforecast-theme"); } catch (e) { return null; }
+    try { return localStorage.getItem("nflprops-theme"); } catch (e) { return null; }
   }
   var t = stored();
   if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
@@ -1601,8 +1601,8 @@ THEME = """<script>
       if (next) r.setAttribute("data-theme", next);
       else r.removeAttribute("data-theme");
       try {
-        if (next) localStorage.setItem("nflforecast-theme", next);
-        else localStorage.removeItem("nflforecast-theme");
+        if (next) localStorage.setItem("nflprops-theme", next);
+        else localStorage.removeItem("nflprops-theme");
       } catch (e) { /* the page still works, the choice just will not stick */ }
       paint(b);
     });
