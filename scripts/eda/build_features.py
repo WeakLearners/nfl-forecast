@@ -17,7 +17,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent.parent))
 import numpy as np
 import pandas as pd
-from nflprops.db import connect
+from nflforecast.db import connect
 
 DECAY = 0.85
 PRIOR_SEASON_W = 0.55

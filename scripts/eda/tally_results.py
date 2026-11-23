@@ -39,7 +39,7 @@ from scipy.stats import rankdata
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from nflforecast.config import ROOT  # noqa: E402
-from nflprops.db import DB_PATH  # noqa: E402
+from nflforecast.db import DB_PATH  # noqa: E402
 from nflforecast.odds import name_key  # noqa: E402
 
 REPORTS = ROOT / "reports"

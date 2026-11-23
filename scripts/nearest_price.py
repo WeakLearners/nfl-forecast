@@ -15,7 +15,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd, numpy as np
 from nflforecast import histodds as H, rank as K, reliability as R
-from nflprops.db import connect
+from nflforecast.db import connect
 from nflforecast.odds import name_key
 
 SNAP = "2026-09-13T16:45:00Z"

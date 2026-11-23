@@ -4,7 +4,7 @@ is the failure mode most likely to survive into a live report."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
-from nflprops.db import connect
+from nflforecast.db import connect
 from nflforecast.config import CURRENT_SEASON
 
 CHECKS = []

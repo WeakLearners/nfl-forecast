@@ -123,7 +123,7 @@ class AutoRunTests(unittest.TestCase):
         report_file = tmp / "r.html"
         with mock.patch.object(run_reports, "STATE", tmp / "state.json"), \
              mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
-             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch("nflforecast.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
              mock.patch.object(RP, "upcoming_events", return_value=ev), \
              mock.patch.object(RP, "event_lines", return_value=(lines, "100")) as fetch, \
@@ -151,7 +151,7 @@ class AutoRunTests(unittest.TestCase):
              mock.patch.object(run_reports, "write_td_markers") as td, \
              mock.patch("nflforecast.odds.event_props") as props, \
              mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
-             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch("nflforecast.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
              mock.patch.object(RP, "upcoming_events", return_value=ev), \
              mock.patch.object(RP, "event_lines", return_value=(lines, "100")), \
@@ -172,7 +172,7 @@ class AutoRunTests(unittest.TestCase):
         short = pd.DataFrame()
         with mock.patch.object(run_reports, "STATE", tmp / "state.json"), \
              mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
-             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch("nflforecast.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
              mock.patch.object(RP, "upcoming_events", return_value=ev), \
              mock.patch.object(RP, "event_lines", return_value=(pd.DataFrame(), "100")) as fetch, \
@@ -198,7 +198,7 @@ class AutoRunTests(unittest.TestCase):
         short = pd.DataFrame()
         with mock.patch.object(run_reports, "STATE", tmp / "state.json"), \
              mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
-             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch("nflforecast.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
              mock.patch.object(RP, "event_lines", return_value=(pd.DataFrame(), "100")) as fetch, \
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
@@ -225,7 +225,7 @@ class AutoRunTests(unittest.TestCase):
         state = tmp / "state.json"
         with mock.patch.object(run_reports, "STATE", state), \
              mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
-             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch("nflforecast.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
              mock.patch.object(RP, "upcoming_events", side_effect=[board(kick), board(kick + pd.Timedelta(minutes=5))]), \
              mock.patch.object(RP, "event_lines", return_value=(lines, "100")), \

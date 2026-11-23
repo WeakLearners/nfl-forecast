@@ -213,7 +213,7 @@ def write_td_markers(season, week, run=None):
 def auto(N_PICKS, DRY):
     """One scheduled pass. Quiet (and free) when nothing is due."""
     from nflforecast import report as RP, schedule as SC
-    from nflprops.db import connect, team_abbr_map
+    from nflforecast.db import connect, team_abbr_map
     from nflforecast.slack import post
 
     ev = RP.upcoming_events()
@@ -314,7 +314,7 @@ def backfill(event_id, asof, N_PICKS):
     import types, urllib.request
     from nflforecast import report as RP
     from nflforecast.config import require, save_board
-    from nflprops.db import connect, team_abbr_map
+    from nflforecast.db import connect, team_abbr_map
     k = require("ODDS_API_KEY")
     u = (f"https://api.the-odds-api.com/v4/historical/sports/americanfootball_nfl/events/{event_id}/odds"
          f"?apiKey={k}&date={asof}&bookmakers=fanduel&markets={','.join(RP.ALT)}&oddsFormat=american")
@@ -345,7 +345,7 @@ def backfill_board(path, N_PICKS):
     Slack post. The banner says the data now includes the game itself."""
     import types
     from nflforecast import report as RP
-    from nflprops.db import connect, team_abbr_map
+    from nflforecast.db import connect, team_abbr_map
     p = pathlib.Path(path)
     d = json.loads(p.read_text())
     ct = pd.Timestamp(d["commence_time"])
@@ -370,7 +370,7 @@ def backfill_board(path, N_PICKS):
 
 def main():
     from nflforecast import report as RP
-    from nflprops.db import connect, team_abbr_map
+    from nflforecast.db import connect, team_abbr_map
     from nflforecast.slack import post
 
     SLATE = (sys.argv[1] if len(sys.argv) > 1 else "sunday").lower()

@@ -745,7 +745,7 @@ STATS.forEach(([key,label,unit])=>{
 (function(){
   const bar=document.getElementById("fbar"), reset=document.getElementById("freset"), count=document.getElementById("fcount");
   const cards=[...sections.querySelectorAll(".card")];
-  const KEY="nflforecast-filter:"+location.pathname;
+  const KEY="nflprops-filter:"+location.pathname;
   const GROUPS=[["team","Team"],["pos","Position"],["stat","Market"]];
   const label=v=>String(v).replace(/_/g," ");
   const sel={team:new Set(),pos:new Set(),stat:new Set()};

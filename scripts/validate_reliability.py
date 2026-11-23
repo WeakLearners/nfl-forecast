@@ -14,7 +14,7 @@ import pandas as pd, numpy as np
 from nflforecast import histodds as H, reliability as R
 from nflforecast.config import require
 from nflforecast.odds import name_key
-from nflprops.db import connect
+from nflforecast.db import connect
 
 CREDIT_CAP = 1500
 LO, HI = -320, -180

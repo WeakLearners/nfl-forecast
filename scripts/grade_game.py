@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 import pandas as pd
 
 from nflforecast.config import CURRENT_SEASON
-from nflprops.db import connect
+from nflforecast.db import connect
 from nflforecast.odds import name_key
 
 VAULT = pathlib.Path("/Users/Sean/second-brain/projects/nfl-forecast/grades")

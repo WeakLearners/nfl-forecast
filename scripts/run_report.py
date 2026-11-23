@@ -26,7 +26,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
 from nflforecast import rank as K
 from nflforecast.config import require
-from nflprops.db import connect
+from nflforecast.db import connect
 from nflforecast.slack import post, section, header, divider
 
 SLATE = (sys.argv[1] if len(sys.argv) > 1 else "sunday").lower()

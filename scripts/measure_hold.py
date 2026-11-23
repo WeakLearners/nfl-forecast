@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import pandas as pd
 
-from nflprops.db import connect
+from nflforecast.db import connect
 from nflforecast.odds import MARKETS, name_key
 from nflforecast.histodds import ALT_MARKETS, HIST
 

@@ -4,7 +4,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
 from nflforecast import trends as T
-from nflprops.db import connect
+from nflforecast.db import connect
 from nflforecast.shares import player_game_shares
 
 pg = player_game_shares(2020)

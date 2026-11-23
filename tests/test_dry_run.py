@@ -33,7 +33,7 @@ class DryRunTests(unittest.TestCase):
         with mock.patch.object(sys, "argv", ["run_reports.py"] + argv), \
              mock.patch.object(run_reports, "current_week", return_value=(2026, 4)), \
              mock.patch.object(run_reports, "pick_games", return_value=ev), \
-             mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
+             mock.patch("nflforecast.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(RP, "upcoming_events", return_value=ev), \
              mock.patch.object(RP, "event_lines", side_effect=fake_lines), \
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \

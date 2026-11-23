@@ -35,12 +35,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path.home() / "Code/nfl-forecast"
+ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from nflforecast.base import _roster  # noqa: E402  -- the one place "who's on the field" is decided
 
-LIVE_DB = ROOT / "data/nflprops.db"
-FEATURES_DB = ROOT / "data/features.db"
+LIVE_DB = Path.home() / "Code/nfl-forecast/data/nflprops.db"  # live database, not the worktree copy
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
 
 WINDOWS = [1, 4, 8]
 

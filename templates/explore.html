@@ -808,7 +808,7 @@
   // cost the page, it just forgets.
   function save() {
     try {
-      localStorage.setItem("nflforecast-explore", JSON.stringify({
+      localStorage.setItem("nflprops-explore", JSON.stringify({
         k: kind.value, by: by.value, ch: chips.map(function (c) { return [c.d, c.v]; }),
         sc: sortState ? sortState.col : null, sd: sortState ? sortState.dir : null,
         t: topbox.open, tt: teamsTopBox.open, tb: teamsBottomBox.open,
@@ -816,7 +816,7 @@
     } catch (e) {}
   }
   var st = null;
-  try { st = JSON.parse(localStorage.getItem("nflforecast-explore") || "null"); } catch (e) {}
+  try { st = JSON.parse(localStorage.getItem("nflprops-explore") || "null"); } catch (e) {}
   if (st && (st.k === "td" || st.k === "short" || st.k === "all")) kind.value = st.k;
   scope();
   try {

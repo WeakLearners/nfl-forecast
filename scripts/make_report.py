@@ -23,7 +23,7 @@ def arg(f, d):
 
 def main():
     from nflforecast import report as RP
-    from nflprops.db import team_abbr_map
+    from nflforecast.db import team_abbr_map
 
     n_picks, target, dry = arg("--picks", 6), arg("--target", -300), "--dry" in sys.argv
     if len(TEAMS) != 2:
