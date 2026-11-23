@@ -11,7 +11,7 @@
      Every thirty minutes this asks the odds API for the event list (free),
      finds sittings that kick off within 3 hours, and builds only the games
      that have no report yet. One Slack post per sitting. Idle runs cost
-     no credits. The logic is in nflprops/schedule.py. -->
+     no credits. The logic is in nflforecast/schedule.py. -->
 <dict>
   <key>Label</key><string>com.nflforecast.auto</string>
   <key>ProgramArguments</key>
