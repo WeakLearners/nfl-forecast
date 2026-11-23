@@ -14,8 +14,8 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 PKG = "nflforecast"
-# old module use; a data-file string such as "nflprops.db" is allowed
-OLD = re.compile(r"(from|import) +nflprops|-m +nflprops|[\"']nflprops\.(?!db[\"'])")
+# old module use; stored names such as "nflprops.db" and "nflprops.inspector.on" are allowed
+OLD = re.compile(r'(from|import) +nflprops|-m +nflprops|["\']nflprops\.(?!db["\']|inspector\.on)')
 
 
 class ImportsResolve(unittest.TestCase):
