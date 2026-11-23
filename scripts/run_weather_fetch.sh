@@ -10,13 +10,13 @@
 # is a no-op by design, which is why hourly is safe and cheap.
 
 set -u
-ROOT="$HOME/Code/nfl-props"
+ROOT="$HOME/Code/nfl-forecast"
 PY="$ROOT/.venv/bin/python"
 LOG="$ROOT/logs/weather-fetch.log"
 
 echo "=== $(date -u '+%Y-%m-%d %H:%M:%S') UTC ===" >> "$LOG"
 "$PY" "$ROOT/scripts/build_game_spine.py" >> "$LOG" 2>&1 || echo "SPINE REBUILD FAILED" >> "$LOG"
-# One weather source since 2026-11-02: the Open-Meteo cache (nflprops/weather.py). The old
+# One weather source since 2026-11-02: the Open-Meteo cache (nflforecast/weather.py). The old
 # fetch_weather.py forecast step is retired. Every hour: forecasts for games within 6 hours.
 # Thursday 12:00, Saturday 12:00 and Sunday 08:00 (local): a full pull for the coming week.
 "$PY" "$ROOT/scripts/fetch_game_weather.py" --near >> "$LOG" 2>&1 || echo "NEAR FETCH FAILED" >> "$LOG"

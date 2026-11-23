@@ -23,8 +23,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-LIVE_DB = Path.home() / "Code/nfl-props/data/nflprops.db"
-FEATURES_DB = Path.home() / "Code/nfl-props/data/features.db"
+LIVE_DB = Path.home() / "Code/nfl-forecast/data/nflprops.db"
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
 
 ET = ZoneInfo("America/New_York")
 UTC = ZoneInfo("UTC")

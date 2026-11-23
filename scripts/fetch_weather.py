@@ -39,7 +39,7 @@ from pathlib import Path
 
 import requests
 
-FEATURES_DB = Path.home() / "Code/nfl-props/data/features.db"
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"

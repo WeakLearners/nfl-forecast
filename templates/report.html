@@ -502,13 +502,13 @@ const STATS = [
 ];
 const W=250,H=78,PAD=6;
 const norm=(x,mu,sd)=>Math.exp(-0.5*Math.pow((x-mu)/sd,2));
-// Name markers. Server twin: nflprops/badges.py markers_html(). Same order, same classes.
+// Name markers. Server twin: nflforecast/badges.py markers_html(). Same order, same classes.
 const escA=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const ord=n=>{const t=n%100;return t>=11&&t<=13?"th":({1:"st",2:"nd",3:"rd"})[n%10]||"th"};
 // d.bd holds trend and matchup badges. The card shows all of them under the name.
 // Position rank by recent production. Not the depth chart. id = inspect id of this use.
 const rkChip=(d,id)=>d.rk?'<span class="rk" data-inspect-id="'+id+'" title="'+escA(d.rkt)+'">'+escA(d.rk)+'</span>':'';
-// Badges (nflprops/badges.py): d.bd is a list of [class, text, title]. re keeps one kind only.
+// Badges (nflforecast/badges.py): d.bd is a list of [class, text, title]. re keeps one kind only.
 const bdBadges=(d,id,re)=>(d.bd||[]).filter(b=>!re||re.test(b[0])).map(b=>'<span class="'+b[0]+'" data-inspect-id="'+id+'" title="'+escA(b[2])+'">'+b[1]+'</span>').join('');
 // Trend arrows go left of the name (trendMk). mk() leaves them out.
 const TRENDRE=/\bbd-(up|down)\b/;
@@ -745,7 +745,7 @@ STATS.forEach(([key,label,unit])=>{
 (function(){
   const bar=document.getElementById("fbar"), reset=document.getElementById("freset"), count=document.getElementById("fcount");
   const cards=[...sections.querySelectorAll(".card")];
-  const KEY="nflprops-filter:"+location.pathname;
+  const KEY="nflforecast-filter:"+location.pathname;
   const GROUPS=[["team","Team"],["pos","Position"],["stat","Market"]];
   const label=v=>String(v).replace(/_/g," ");
   const sel={team:new Set(),pos:new Set(),stat:new Set()};

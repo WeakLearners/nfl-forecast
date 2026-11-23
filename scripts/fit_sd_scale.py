@@ -3,7 +3,7 @@
 
 The Phase 3 artifacts are trained through 2025, so every 2026 week is out of sample.
 For each finished 2026 week, on the player-stats that have a card in the published reports: new mu (Phase 3, including the completions model since 2026-11-19) against the actual, divided by the new-path sd (spread.py, no 1.10).
-scale = the WINDOW_RECORD (68.3%, nflprops/config.py) percentile of |actual - mu| / sd, so that mu +/- scale*sd covers
+scale = the WINDOW_RECORD (68.3%, nflforecast/config.py) percentile of |actual - mu| / sd, so that mu +/- scale*sd covers
 68.3% of the games. Writes data/sd_scale.json. Does not touch calibration.json.
 
 usage: fit_sd_scale.py [--season 2026] [--dry] [--only completions]
@@ -20,9 +20,9 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from nflprops import engine_source as ES, spread as SP  # noqa: E402
-from nflprops.config import CURRENT_SEASON, WINDOW_RECORD, WINDOW_DISPLAY  # noqa: E402
-from nflprops.odds import name_key  # noqa: E402
+from nflforecast import engine_source as ES, spread as SP  # noqa: E402
+from nflforecast.config import CURRENT_SEASON, WINDOW_RECORD, WINDOW_DISPLAY  # noqa: E402
+from nflforecast.odds import name_key  # noqa: E402
 import grade_game as G  # noqa: E402
 import grade_week as W  # noqa: E402
 from vol_predict import phase3_vol  # noqa: E402
@@ -67,8 +67,8 @@ if __name__ == "__main__":
         df.to_pickle(a.save)
     # Fit on the rows that get a card (the report's player pool), not on every rostered player.
     # On the whole roster the cards' coverage came out 63% for receiving yards at the 68% scale.
-    from nflprops import model_quality as MQ
-    from nflprops import rescored as RS
+    from nflforecast import model_quality as MQ
+    from nflforecast import rescored as RS
     pub = MQ.collect(a.season, weeks)[["week", "player", "stat"]].drop_duplicates()
     df = RS.join_on_name(df, pub, "inner", "fit pool vs published cards")
     df["u"] = (df.actual - df.mu_new).abs() / df.sd_new

@@ -35,9 +35,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path.home() / "Code/nfl-props"
+ROOT = Path.home() / "Code/nfl-forecast"
 sys.path.insert(0, str(ROOT))
-from nflprops.base import _roster  # noqa: E402  -- the one place "who's on the field" is decided
+from nflforecast.base import _roster  # noqa: E402  -- the one place "who's on the field" is decided
 
 LIVE_DB = ROOT / "data/nflprops.db"
 FEATURES_DB = ROOT / "data/features.db"
@@ -635,7 +635,7 @@ def pregame_features(season, week):
     values for that same week, column by column.
 
     UNIVERSE. Who gets a stub row is the roster, not a guess -- reuses
-    nflprops.project._roster(season, week), the same active/absent split
+    nflforecast.project._roster(season, week), the same active/absent split
     tdmodel.py already serves from. Absent players (Out/Doubtful/inactive)
     get no row: nobody bets what a player who won't take the field does.
 
@@ -647,7 +647,7 @@ def pregame_features(season, week):
     pg, snaps, injuries, schedules, xwalk, depth, stadiums, weather, spine = load()
 
     # Strictly before (season, week) -- the same convention _history() and
-    # every feature query in nflprops/features.py already use. This is not
+    # every feature query in nflforecast/features.py already use. This is not
     # only about a genuinely future week: calling this function on a PAST
     # week (the skew check does exactly that) would otherwise find pg
     # already holding that week's real, played rows, and appending a stub

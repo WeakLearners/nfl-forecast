@@ -21,7 +21,7 @@ import sys, pathlib, json
 from html import escape as html_escape
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
-from nflprops import credits as CR
+from nflforecast import credits as CR
 
 
 def current_week(connect):
@@ -64,7 +64,7 @@ def step_failed(a, h, why):
     print(f"!!! {msg}")
     sys.stderr.write(f"!!! {msg}\n")
     try:
-        from nflprops.slack import post
+        from nflforecast.slack import post
         post(text=f":rotating_light: nfl-props {msg}")
     except Exception as ex:  # noqa: BLE001
         sys.stderr.write(f"!!! Slack alert for {a}@{h} also failed: {ex}\n")
@@ -137,7 +137,7 @@ def build_game(RP, e, season, week, a, h, n_picks, dry, lines=None, rem=None, ba
 
 def digest_blocks(items, title, rem):
     """The Slack digest for a set of built games (same layout as always)."""
-    from nflprops.slack import section, header, divider
+    from nflforecast.slack import section, header, divider
     blocks = [header(title)]
     for it in items:
         if not it["n"]:
@@ -212,9 +212,9 @@ def write_td_markers(season, week, run=None):
 
 def auto(N_PICKS, DRY):
     """One scheduled pass. Quiet (and free) when nothing is due."""
-    from nflprops import report as RP, schedule as SC
+    from nflforecast import report as RP, schedule as SC
     from nflprops.db import connect, team_abbr_map
-    from nflprops.slack import post
+    from nflforecast.slack import post
 
     ev = RP.upcoming_events()
     if ev.empty:
@@ -236,7 +236,7 @@ def auto(N_PICKS, DRY):
         # A projection-only report (no lines yet) is rebuilt on a later pass,
         # once FanDuel posts lines. Each try costs credits, so a game is tried
         # again only when its kickoff is within 3 h and the last try was 2 h
-        # or more ago (nflprops/credits.py retry_due). Any other built game
+        # or more ago (nflforecast/credits.py retry_due). Any other built game
         # is handled.
         prev = prev_game(st, e.id, tk)
         if prev.get("nolines"):
@@ -299,12 +299,12 @@ def auto(N_PICKS, DRY):
             save_state(st)
         # The anytime-TD marker step was removed 2026-11-13 (Sean). Nothing in
         # this pass fetches anytime-TD odds. The alt-line fetch is the only
-        # Odds API spend left, and it goes through nflprops/credits.py.
+        # Odds API spend left, and it goes through nflforecast/credits.py.
         used, by = CR.totals()
         print(f"credits: sitting {key} used {by.get(key, 0)}, cycle total {used}, "
               f"remaining {CR.remaining()}")
     if wrote and not DRY:
-        from nflprops.rating import write_rankings
+        from nflforecast.rating import write_rankings
         print(f"rankings -> {write_rankings().name}")
 
 
@@ -312,8 +312,8 @@ def backfill(event_id, asof, N_PICKS):
     """Report from a historical pre-kickoff odds snapshot. Never posts to Slack.
     The page carries a banner saying it was built after the game."""
     import types, urllib.request
-    from nflprops import report as RP
-    from nflprops.config import require, save_board
+    from nflforecast import report as RP
+    from nflforecast.config import require, save_board
     from nflprops.db import connect, team_abbr_map
     k = require("ODDS_API_KEY")
     u = (f"https://api.the-odds-api.com/v4/historical/sports/americanfootball_nfl/events/{event_id}/odds"
@@ -344,7 +344,7 @@ def backfill_board(path, N_PICKS):
     """Report from a saved pre-kickoff board file (data/boards/). No API call, no
     Slack post. The banner says the data now includes the game itself."""
     import types
-    from nflprops import report as RP
+    from nflforecast import report as RP
     from nflprops.db import connect, team_abbr_map
     p = pathlib.Path(path)
     d = json.loads(p.read_text())
@@ -369,9 +369,9 @@ def backfill_board(path, N_PICKS):
 
 
 def main():
-    from nflprops import report as RP
+    from nflforecast import report as RP
     from nflprops.db import connect, team_abbr_map
-    from nflprops.slack import post
+    from nflforecast.slack import post
 
     SLATE = (sys.argv[1] if len(sys.argv) > 1 else "sunday").lower()
     def arg(f, d):
@@ -396,7 +396,7 @@ def main():
 
     print(f"{SLATE.upper()}: {len(games)} game(s), {season} W{week}")
     if not DRY:
-        from nflprops.rating import write_rankings
+        from nflforecast.rating import write_rankings
         print(f"rankings -> {write_rankings().name}")  # refreshed with every report build
     items, rem = [], None
     for e in games.itertuples():

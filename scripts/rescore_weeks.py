@@ -18,8 +18,8 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from nflprops import engine_source as ES, model_quality as MQ, rescored as RS  # noqa: E402
-from nflprops.config import CURRENT_SEASON  # noqa: E402
+from nflforecast import engine_source as ES, model_quality as MQ, rescored as RS  # noqa: E402
+from nflforecast.config import CURRENT_SEASON  # noqa: E402
 import fit_sd_scale as F  # noqa: E402
 import grade_week as W  # noqa: E402
 

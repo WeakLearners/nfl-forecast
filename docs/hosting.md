@@ -102,7 +102,7 @@ published to Pages.
 So everything above is a plan, not a description. The Tailscale server is not
 superseded — it is the only way a report reaches a phone.
 
-Do not delete `scripts/serve_reports.py` or `com.nflprops.web`. The section
+Do not delete `scripts/serve_reports.py` or `com.nflforecast.web`. The section
 below says they are safe to remove once Pages has been live for a while. Pages
 has never been live.
 
@@ -114,10 +114,10 @@ commit `1d8f664`.
 
 ## What happened to the old Tailscale server
 
-`scripts/serve_reports.py` and the `com.nflprops.web` launchd job (Tailscale
+`scripts/serve_reports.py` and the `com.nflforecast.web` launchd job (Tailscale
 Serve on the Mac mini, ports 8444/8080 → 127.0.0.1:8792) are superseded —
 that's the setup that failed the phone test. I unloaded the launchd job
-(`launchctl unload ~/Library/LaunchAgents/com.nflprops.web.plist`) so it
+(`launchctl unload ~/Library/LaunchAgents/com.nflforecast.web.plist`) so it
 isn't sitting there half-alive; the script and its LaunchAgent plist are
 left in the tree for reference rather than deleted, since something else
 may still point at them. Its index-rendering logic is what

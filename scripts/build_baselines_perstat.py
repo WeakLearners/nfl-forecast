@@ -17,8 +17,8 @@ import json, sqlite3
 from pathlib import Path
 import numpy as np, pandas as pd
 
-DB = Path.home() / "Code/nfl-props/data/features.db"
-OUT = Path.home() / "Code/nfl-props/data/baselines.json"
+DB = Path.home() / "Code/nfl-forecast/data/features.db"
+OUT = Path.home() / "Code/nfl-forecast/data/baselines.json"
 VALIDATION_SEASONS = (2024, 2025)
 MIN_PER_GAME = 3.0
 

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import lightgbm as lgb
 
-ROOT = Path.home() / "Code/nfl-props"
+ROOT = Path.home() / "Code/nfl-forecast"
 sys.path.insert(0, str(ROOT / "scripts"))
 from phase4_opponent import (load_pg, fit_shrinkage_k, load_training_rows,
                               make_feature_sets, PARAMS, OLD_OPP_COLS)

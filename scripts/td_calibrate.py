@@ -49,7 +49,7 @@ from sklearn.metrics import roc_auc_score, brier_score_loss
 
 from rung2_ridge import load, add_derived, build_design, TRAIN_SEASONS, VALIDATION_SEASONS
 
-OUT = Path.home() / "Code/nfl-props/data/td_calibration.json"
+OUT = Path.home() / "Code/nfl-forecast/data/td_calibration.json"
 
 # n_jobs capped deliberately: the Phase 4 opponent run holds ~3 cores and
 # CalibratedClassifierCV triples the fit count. -1 here starves both.

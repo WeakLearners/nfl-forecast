@@ -14,7 +14,7 @@ that is a state, not missing data.
 import sqlite3
 from pathlib import Path
 
-DB = Path.home() / "Code/nfl-props/data/features.db"
+DB = Path.home() / "Code/nfl-forecast/data/features.db"
 con = sqlite3.connect(DB, timeout=60)
 
 # one measured row per game: the fetch whose valid_time is nearest kickoff

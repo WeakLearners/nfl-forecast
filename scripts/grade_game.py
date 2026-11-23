@@ -17,9 +17,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import pandas as pd
 
-from nflprops.config import CURRENT_SEASON
+from nflforecast.config import CURRENT_SEASON
 from nflprops.db import connect
-from nflprops.odds import name_key
+from nflforecast.odds import name_key
 
 VAULT = pathlib.Path("/Users/Sean/second-brain/projects/nfl-forecast/grades")
 BLOWOUT = 17          # margin at which game script, not the model, owns the result
@@ -239,7 +239,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
 
     if not a.no_refresh:
-        from nflprops import ingest
+        from nflforecast import ingest
         ingest.build([a.season or CURRENT_SEASON])
 
     season = a.season or CURRENT_SEASON

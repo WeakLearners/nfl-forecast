@@ -12,15 +12,15 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import numpy as np, pandas as pd
-from nflprops import weather as W, rescored as RS, spread as SP
-from nflprops.odds import name_key
+from nflforecast import weather as W, rescored as RS, spread as SP
+from nflforecast.odds import name_key
 import grade_week as GW, grade_game as GG
 from vol_predict import phase3_vol
 
 season = 2026
 pool = RS.load().query("season == @season")[["week", "player", "stat", "actual"]]
 # data/rescored.csv stops at week 7. Week 8's card pool is the published week-8 reports.
-from nflprops import model_quality as MQ
+from nflforecast import model_quality as MQ
 _w8 = MQ.collect(season, [8])
 if len(_w8):
     pool = pd.concat([pool, _w8[["week", "player", "stat", "actual"]].drop_duplicates(["week", "player", "stat"])], ignore_index=True)

@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import run_reports
-from nflprops import report as RP
+from nflforecast import report as RP
 
 
 class DryRunTests(unittest.TestCase):
@@ -39,8 +39,8 @@ class DryRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
-             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
-             mock.patch("nflprops.slack.post", return_value="ok") as post:
+             mock.patch("nflforecast.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflforecast.slack.post", return_value="ok") as post:
             run_reports.main()
         return tmp, calls, post
 

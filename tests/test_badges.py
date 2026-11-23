@@ -1,4 +1,4 @@
-"""Badge rules (nflprops/badges.py). Pure functions only: no database, no network, no Slack."""
+"""Badge rules (nflforecast/badges.py). Pure functions only: no database, no network, no Slack."""
 import pathlib
 import sys
 import unittest
@@ -6,7 +6,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import badges as B
+from nflforecast import badges as B
 
 CUR3 = [True] * 3
 STEADY = [50, 52, 48, 51, 49, 50, 53, 47, 50, 52, 48, 51]   # 12 baseline games, sd about 2

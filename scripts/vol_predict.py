@@ -56,7 +56,7 @@ def phase3_vol(season, week, weather="cache"):
 
     pf = pregame_features(season, week)
     if weather:
-        from nflprops.weather import apply_to_features
+        from nflforecast.weather import apply_to_features
         pf = apply_to_features(pf, weather)
     if pf.empty:
         return pd.DataFrame(columns=["player_id"] + [f"p3_{s}" for s in STATS + OPTIONAL_STATS] + ["p3_receptions"])

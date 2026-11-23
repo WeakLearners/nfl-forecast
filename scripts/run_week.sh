@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Tuesday 09:00 job (launchd com.nflprops.week). Results are final by now.
+# Tuesday 09:00 job (launchd com.nflforecast.week). Results are final by now.
 # Order matters:
 #   1 grade_game      grade the finished games
 #   2 fit_sd_scale    refit both window scales (50% shown, 68% basis) from the finished weeks
@@ -8,7 +8,7 @@
 #   5 fetch_game_weather   forecast for the coming week
 #   6 game_lines_week      freeze the coming week's game lines (before its first kickoff)
 # A step that fails does not stop the ones after it; its error goes to the log.
-ROOT="$HOME/Code/nfl-props"
+ROOT="$HOME/Code/nfl-forecast"
 PY="$ROOT/.venv/bin/python"
 cd "$ROOT" || exit 1
 for step in "scripts/grade_game.py --no-refresh" "scripts/fit_sd_scale.py" "scripts/fit_floor.py" "scripts/grade_week.py" \

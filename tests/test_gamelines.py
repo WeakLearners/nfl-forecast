@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from nflprops import gamelines as G
+from nflforecast import gamelines as G
 
 
 class GameLines(unittest.TestCase):

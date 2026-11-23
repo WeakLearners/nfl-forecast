@@ -5,7 +5,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
 from nflprops.db import connect
-from nflprops.config import CURRENT_SEASON
+from nflforecast.config import CURRENT_SEASON
 
 CHECKS = []
 
@@ -46,7 +46,7 @@ with connect() as con:
 # snap_counts carries a PFR id; without the crosswalk the join matches zero
 # rows (rating system Phase 1, 2026-10-04). Reads features.db read-only.
 try:
-    from nflprops.shares import snap_coverage
+    from nflforecast.shares import snap_coverage
     cov, n = snap_coverage()
     check("snap_counts join (via xwalk) covers > 95% of skill rows", cov > 0.95,
           f"{cov:.1%} of {n:,}")

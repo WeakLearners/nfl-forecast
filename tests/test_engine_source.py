@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from nflprops import engine_source as ES, report as R, spread as SP
+from nflforecast import engine_source as ES, report as R, spread as SP
 
 GOLD = json.loads((ROOT / "tests" / "fixtures" / "w7_new_rows.json").read_text())
 # lo and hi are the 50% window since 2026-11-02 (the golden rows hold the old 68% window); see test below.
@@ -67,7 +67,7 @@ class SpreadMatchesOldSd(unittest.TestCase):
     def test_slate_rows_sd_equals_project_week_sd(self):
         import contextlib
         import io
-        from nflprops import project as P
+        from nflforecast import project as P
         a = SP.slate_rows(2026, 7)
         with contextlib.redirect_stdout(io.StringIO()):
             b = P.project_week(2026, 7)

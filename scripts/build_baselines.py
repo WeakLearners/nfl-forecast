@@ -35,8 +35,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-FEATURES_DB = Path.home() / "Code/nfl-props/data/features.db"
-BASELINES_JSON = Path.home() / "Code/nfl-props/data/baselines.json"
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
+BASELINES_JSON = Path.home() / "Code/nfl-forecast/data/baselines.json"
 
 
 def shifted_expanding(g, col):

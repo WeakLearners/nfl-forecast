@@ -3,7 +3,7 @@
  * origin and machine sees the same set.
  *
  * Key format: "season|week|player|stat". Keep markKey in step with
- * nflprops/marks.py mark_key.
+ * nflforecast/marks.py mark_key.
  */
 (function () {
   "use strict";

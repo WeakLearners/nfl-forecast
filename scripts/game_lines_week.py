@@ -22,8 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 import pandas as pd
 
-from nflprops import gamelines as G
-from nflprops.config import DATA_DIR, WINDOW_DISPLAY, WINDOW_RECORD, VALUE_MARGIN
+from nflforecast import gamelines as G
+from nflforecast.config import DATA_DIR, WINDOW_DISPLAY, WINDOW_RECORD, VALUE_MARGIN
 
 OUT = DATA_DIR / "gamelines"
 FROZEN = OUT / "frozen" / G.MODEL_VERSION

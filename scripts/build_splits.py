@@ -32,7 +32,7 @@ from pathlib import Path
 
 import pandas as pd
 
-FEATURES_DB = Path.home() / "Code/nfl-props/data/features.db"
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
 
 
 VALIDATION_SEASONS = (2024, 2025)

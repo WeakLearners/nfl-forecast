@@ -20,9 +20,9 @@ from scipy.stats import norm
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from nflprops import calibration as CAL, engine_source as ES, rescored as RS  # noqa: E402
-from nflprops.config import CURRENT_SEASON  # noqa: E402
-from nflprops.odds import name_key  # noqa: E402
+from nflforecast import calibration as CAL, engine_source as ES, rescored as RS  # noqa: E402
+from nflforecast.config import CURRENT_SEASON  # noqa: E402
+from nflforecast.odds import name_key  # noqa: E402
 import fit_sd_scale as F  # noqa: E402
 import grade_week as W  # noqa: E402
 
@@ -36,7 +36,7 @@ def new_path_inputs(season=CURRENT_SEASON, weeks=None):
 
 def rescored_legs(legs, df):
     """Graded legs with mu, sd and the raw probability replaced by the new path's. Unmatched legs drop."""
-    from nflprops.rescored import key
+    from nflforecast.rescored import key
     ix = df.assign(pk=df.player.map(name_key)).set_index(["week", "pk", "stat"])
     out = []
     missed = 0

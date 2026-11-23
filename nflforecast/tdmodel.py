@@ -15,7 +15,7 @@ whether those games have been played. For training it is called on past
 weeks and joined to what happened. For serving it is called on the upcoming
 week and joined to nothing. Identical inputs, identical arithmetic.
 
-Everything it reads comes from nflprops.project's own primitives, so the
+Everything it reads comes from nflforecast.project's own primitives, so the
 decay convention here cannot drift from the projection engine's either.
 """
 import numpy as np

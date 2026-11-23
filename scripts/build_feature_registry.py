@@ -26,7 +26,7 @@ features.db. Single-threaded, timeout=60.
 import sqlite3
 from pathlib import Path
 
-FEATURES_DB = Path.home() / "Code/nfl-props/data/features.db"
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
 
 # Each row: (feature_name, layer, source_table, observed_at_expr, shift_games,
 #            status, reason)

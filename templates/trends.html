@@ -171,7 +171,7 @@
   .dvp h4{margin:0 0 6px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); font-weight:500}
   .dvp .sep td{border-bottom:1px solid var(--ink-3); padding:0; height:0}
 
-  /* Tray content (the shell is TRAY_CSS from nflprops/tray.py) */
+  /* Tray content (the shell is TRAY_CSS from nflforecast/tray.py) */
   .ptray .tt-next{font-size:14px; color:var(--ink-2); margin:0 0 8px}
   .ptray .tt-sig{border-top:1px solid var(--line); margin-top:20px; padding-top:12px}
   .ptray .tt-sig h3{margin:0 0 8px; border:0; padding:0; display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:var(--ink-2)}
@@ -259,7 +259,7 @@ function sigFull(r){return {usage:r.pos==="RB"?"Carry share":"Target share",snap
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function ord(n){var t=n%100;return n+(t>=11&&t<=13?"th":({1:"st",2:"nd",3:"rd"})[n%10]||"th");}
 var st={pos:"ALL",view:"player",all:{},watch:false,allPlayers:false};
-try{var sv=localStorage.getItem("nflprops-trends-view"); if(sv==="player"||sv==="pattern") st.view=sv;}catch(e){}
+try{var sv=localStorage.getItem("nflforecast-trends-view"); if(sv==="player"||sv==="pattern") st.view=sv;}catch(e){}
 function colr(r){return r.cls==="hold"?"var(--good)":r.cls==="fade"?"var(--bad)":"var(--ink-3)";}
 function arrow(r){return r.dir==="rise"?'<span class="up">&#9650;</span>':'<span class="dn">&#9660;</span>';}
 function fmtV(r,v){return r.sig==="rz"?v.toFixed(2):v.toFixed(1)+"%";}
@@ -459,7 +459,7 @@ document.querySelectorAll("[data-p]").forEach(function(b){b.addEventListener("cl
   document.querySelectorAll("[data-p]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});
   renderCharts(); renderList(); renderDvp();});});
 document.querySelectorAll("[data-v]").forEach(function(b){b.addEventListener("click",function(){
-  st.view=b.dataset.v; try{localStorage.setItem("nflprops-trends-view",st.view);}catch(e){}
+  st.view=b.dataset.v; try{localStorage.setItem("nflforecast-trends-view",st.view);}catch(e){}
   renderList();});});
 document.getElementById("panels").addEventListener("click",function(e){var b=e.target.closest(".dr"); if(b) openTray(b.dataset.k,b);});
 renderMq(); renderCharts(); renderList(); renderTeams(); renderDvp(); renderDvpTables();

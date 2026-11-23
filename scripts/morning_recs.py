@@ -8,7 +8,7 @@ weeks only.
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
-from nflprops import histodds as H, rank as K
+from nflforecast import histodds as H, rank as K
 from nflprops.db import connect
 
 SNAP = sys.argv[1] if len(sys.argv) > 1 else "2026-09-13T16:45:00Z"
@@ -48,7 +48,7 @@ with connect() as con:
     pg = pd.read_sql_query(
         "SELECT player_display_name, passing_yards, rushing_yards, receiving_yards, receptions "
         "FROM player_games WHERE season=? AND week=?", con, params=[SEASON, WEEK])
-from nflprops.odds import name_key
+from nflforecast.odds import name_key
 pg["player_key"] = pg.player_display_name.map(name_key)
 graded = 0
 for r in best.itertuples():

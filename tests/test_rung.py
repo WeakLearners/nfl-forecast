@@ -8,7 +8,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import report as RP
+from nflforecast import report as RP
 
 
 class ChooseRungTests(unittest.TestCase):

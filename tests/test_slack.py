@@ -16,7 +16,7 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from nflprops import slack
+from nflforecast import slack
 
 FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "w4_sunday_blocks.json"
 
@@ -82,7 +82,7 @@ class PostTests(unittest.TestCase):
         resp.__enter__.return_value = resp
         return resp
 
-    @mock.patch("nflprops.slack.urllib.request.urlopen")
+    @mock.patch("nflforecast.slack.urllib.request.urlopen")
     def test_oversized_real_slate_posts_in_multiple_calls_without_crashing(self, mock_urlopen):
         mock_urlopen.return_value = self._mock_response()
         blocks = load_oversized_payload()
@@ -98,7 +98,7 @@ class PostTests(unittest.TestCase):
             self.assertLessEqual(len(payload.get("blocks", [])), slack.MAX_BLOCKS)
         self.assertIn("ok", result)
 
-    @mock.patch("nflprops.slack.urllib.request.urlopen")
+    @mock.patch("nflforecast.slack.urllib.request.urlopen")
     def test_content_violation_falls_back_to_plain_text(self, mock_urlopen):
         mock_urlopen.return_value = self._mock_response()
         bad_blocks = [slack.header("W4"), slack.section("x" * (slack.MAX_SECTION_CHARS + 1))]

@@ -85,10 +85,10 @@ def check_file_hashes(manifest: dict) -> list[str]:
 def check_live_config(manifest: dict) -> list[str]:
     problems = []
     try:
-        from nflprops import base as P
-        from nflprops import report as R  # noqa: F401
+        from nflforecast import base as P
+        from nflforecast import report as R  # noqa: F401
     except Exception as e:
-        return [f"IMPORT FAILED: could not import nflprops.project/report -- {e}"]
+        return [f"IMPORT FAILED: could not import nflforecast.project/report -- {e}"]
 
     checks = [
         ("DECAY", P.DECAY, 0.85),

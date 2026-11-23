@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 import pandas as _pd  # noqa: E402
 from nflprops.db import connect  # noqa: E402
-from nflprops.tdmodel import features, labels  # noqa: E402
+from nflforecast.tdmodel import features, labels  # noqa: E402
 
 
 def week_is_complete(season, week):

@@ -23,10 +23,10 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import pandas as pd
 
-from nflprops.config import CURRENT_SEASON
+from nflforecast.config import CURRENT_SEASON
 from nflprops.db import connect
-from nflprops.odds import name_key
-from nflprops import rescored as RS
+from nflforecast.odds import name_key
+from nflforecast import rescored as RS
 import grade_game as G
 
 VAULT = G.VAULT
@@ -128,7 +128,7 @@ def accuracy(season, week):
     shortlist. Six chosen legs flatter the model; this is the honest sample.
     Miss is the average absolute error of the raw mu, and of the raw mu plus
     the fitted bias (calibration.json), so the bias effect is visible."""
-    from nflprops import calibration as CAL
+    from nflforecast import calibration as CAL
     df = projection_rows(season, [week])
     if df.empty:
         return pd.DataFrame()
@@ -143,7 +143,7 @@ def completions_rows(season, weeks):
     """Completions on the same rows, two ways: the old attempts x rate baseline (spread.py base_mu) and the
     trained model (vol_predict p3_completions). Rows are the completions cards of finished games with an actual."""
     import numpy as np
-    from nflprops import model_quality as MQ, spread as SP
+    from nflforecast import model_quality as MQ, spread as SP
     from vol_predict import phase3_vol
     out = []
     for w in weeks:
@@ -196,7 +196,7 @@ def floor_section(season, week, df):
     Each week is scored with the floor as it would have been built with the earlier weeks only. Old is the Normal
     floor (mu - 0.674 sd). New is the method that ships for the stat (data/floor_params.json)."""
     import numpy as np
-    from nflprops import floors as FL
+    from nflforecast import floors as FL
     L = ["## Floor (reached at least 3 games in 4)\n",
          "Shown floor = the rounded floor, 1 or more. Reached = actual at least the floor. A floor of 0 is \"no floor\". "
          "It is not counted as a hit. Old = Normal mu - 0.674 sd. New = the method that ships for the stat. "
@@ -268,7 +268,7 @@ def _f(x, d=1, pct=False):
 def model_quality_section(mq, acc, week):
     """Top section: how good the projections were, with no betting line involved.
     mq: collect() frame for the season through `week`. acc: accuracy() table."""
-    from nflprops import model_quality as MQ
+    from nflforecast import model_quality as MQ
     L = ["# Model quality (no betting line involved)\n",
          "Definitions. Bias = mean of actual minus mu. MAE = mean absolute error of mu as published. "
          "Naive = the player's plain average of the stat over all earlier regular-season games. "
@@ -312,7 +312,7 @@ def model_quality_section(mq, acc, week):
              "Completions has no line. The week-by-week trend is on the Trends page.\n")
     if not acc.empty:
         L.append("## Projection error with the fitted bias, every projected player\n")
-        from nflprops import calibration as CAL
+        from nflforecast import calibration as CAL
         nn = CAL.bias_n()
         L.append("| Stat | Players | Bias (season n) | Miss, raw | Miss, with bias |")
         L.append("|---|---|---|---|---|")
@@ -471,7 +471,7 @@ def rung_section(df, season_df):
 
 def adjustment_section(write=True):
     """Refit the weekly fraction (decision #46) and report it in three lines."""
-    from nflprops import calibration as CAL
+    from nflforecast import calibration as CAL
     r = CAL.fit(write=write)
     if r is None:
         return "## Weekly adjustment\n\nNo graded legs yet. Fraction stays 0.\n"
@@ -515,12 +515,12 @@ if __name__ == "__main__":
     season_df = pd.concat(season_rows) if season_rows else pd.DataFrame()
 
     df, _ = legs(season, week)
-    from nflprops import model_quality as MQ
+    from nflforecast import model_quality as MQ
     mq = MQ.collect(season, [w for w in weeks if w <= week])
     out = render(season, week, df, accuracy(season, week), season_df, mq)
     extra = completions_section(season, week, weeks)
     try:
-        from nflprops import floors as FL
+        from nflforecast import floors as FL
         gdf = pd.read_csv(FL.GRADED_PATH) if FL.GRADED_PATH.exists() else None
         if gdf is None or gdf.empty or gdf.week.max() < week:
             import fit_floor as FF   # the graded frame is stale or missing: rebuild it

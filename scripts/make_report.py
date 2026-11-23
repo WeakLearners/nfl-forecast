@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Build the standard production-ranges report for one game, by hand.
 
-Thin CLI over nflprops/report.py, the single report path the scheduled jobs
+Thin CLI over nflforecast/report.py, the single report path the scheduled jobs
 (run_reports.py) use too, so a report built here is the same artifact as the
 one posted at 7am. Everything renders from templates/report.html.
 
@@ -22,7 +22,7 @@ def arg(f, d):
 
 
 def main():
-    from nflprops import report as RP
+    from nflforecast import report as RP
     from nflprops.db import team_abbr_map
 
     n_picks, target, dry = arg("--picks", 6), arg("--target", -300), "--dry" in sys.argv
@@ -59,7 +59,7 @@ def main():
     out = RP.report_path(SEASON, WEEK, *TEAMS)
     if not dry:
         out.write_text(html)
-        from nflprops.rating import write_rankings
+        from nflforecast.rating import write_rankings
         write_rankings()
 
     print(f"{e.away_team} @ {e.home_team}")

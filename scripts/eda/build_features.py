@@ -8,7 +8,7 @@ season, week) is built ONLY from that player's/team's/defense's games with
 for the target week itself are the one deliberate exception (see CLAUDE
 instructions: those are known pre-kickoff).
 
-Decay convention matches nflprops/project.py: DECAY=0.85 per game (most
+Decay convention matches nflforecast/project.py: DECAY=0.85 per game (most
 recent prior game = weight 1.0), PRIOR_SEASON_W=0.55 flat multiplier applied
 once a historical game's season is behind the target's season. MIN_GAMES=3
 history games required before a row is kept.
@@ -168,7 +168,7 @@ def team_baselines(pg):
 
 
 def defense_vs_position_asof(pg, lookback_seasons=2):
-    """Same shrinkage logic as nflprops/features.py::defense_vs_position, but
+    """Same shrinkage logic as nflforecast/features.py::defense_vs_position, but
     precomputed for every (season, week) present in the data at once instead
     of one DB round-trip per row."""
     SHRINK_K = 4.0

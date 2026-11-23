@@ -19,8 +19,8 @@ import collections
 import sqlite3
 from pathlib import Path
 
-LIVE_DB = Path.home() / "Code/nfl-props/data/nflprops.db"
-FEATURES_DB = Path.home() / "Code/nfl-props/data/features.db"
+LIVE_DB = Path.home() / "Code/nfl-forecast/data/nflprops.db"
+FEATURES_DB = Path.home() / "Code/nfl-forecast/data/features.db"
 
 # Static facts per stadium_id. Coordinates to 3 decimals, IANA tz names.
 # roof_type/surface here are FALLBACKS only, used when schedules has no

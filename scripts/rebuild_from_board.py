@@ -8,7 +8,7 @@ game has already kicked off, so make_report.py can no longer fetch its lines.
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from nflprops import report as RP
+from nflforecast import report as RP
 parse_lines = RP.parse_lines
 
 season, week, teams, board = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3].split(","), sys.argv[4]

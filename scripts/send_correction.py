@@ -2,7 +2,7 @@
 """Post a correction to the phase 2 findings already sent to Slack."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from nflprops.slack import post, section, header, divider
+from nflforecast.slack import post, section, header, divider
 
 TABLE = """```
 stat                 n    model   naive   vs naive

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """EXPERIMENT (offline, proposal only -- no live rank.py change).
 
-nflprops/rank.py's `penalty` term subtracts five hand-set weights from the
+nflforecast/rank.py's `penalty` term subtracts five hand-set weights from the
 blend score: Doubtful/Out (0.60), dnp>25% (0.04), abs_spread>9 (0.02), thin
 history n_games<6 (0.10), changed_team (0.06). Only the sixth, Questionable
 (0.08), is cited to a measured number (44.1% vs 52.1% implied, decisions.md
@@ -38,12 +38,12 @@ from sklearn.model_selection import GroupKFold
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import reliability as R  # noqa: E402
+from nflforecast import reliability as R  # noqa: E402
 
 SRC = ROOT / "reports" / "validate_reliability.csv"
 OUT = ROOT / "data" / "penalty_refit_2025.csv"
 
-# Current hand-set weights, from nflprops/rank.py (unchanged there).
+# Current hand-set weights, from nflforecast/rank.py (unchanged there).
 CURRENT = {
     "doubtful_or_out": 0.60,
     "dnp_gt_25pct": 0.04,

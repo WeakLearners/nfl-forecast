@@ -1,4 +1,4 @@
-"""Model quality numbers (nflprops/model_quality.py): small hand-checked frames."""
+"""Model quality numbers (nflforecast/model_quality.py): small hand-checked frames."""
 import pathlib
 import sys
 import unittest
@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import model_quality as M
+from nflforecast import model_quality as M
 
 
 def frame():

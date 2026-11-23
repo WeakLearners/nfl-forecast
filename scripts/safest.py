@@ -23,9 +23,9 @@ import sys, pathlib, json, urllib.request, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd, numpy as np
 import nflreadpy as nfl
-from nflprops import reliability as R
-from nflprops.config import require
-from nflprops.odds import name_key
+from nflforecast import reliability as R
+from nflforecast.config import require
+from nflforecast.odds import name_key
 
 SEASON, WEEK = int(sys.argv[1]), int(sys.argv[2])
 def arg(f, d):

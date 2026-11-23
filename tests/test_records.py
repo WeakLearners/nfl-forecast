@@ -1,10 +1,10 @@
-"""Team record as of kickoff (nflprops/records.py)."""
+"""Team record as of kickoff (nflforecast/records.py)."""
 import pathlib
 import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from nflprops.records import fmt_record, record_before
+from nflforecast.records import fmt_record, record_before
 
 
 def g(day, home, away, hs, as_, typ="REG", season=2026, t="13:00"):

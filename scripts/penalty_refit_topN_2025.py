@@ -2,7 +2,7 @@
 """EXPERIMENT (offline, proposal only -- no live rank.py change). Follow-up to
 decision #41: the missing out-of-fold check for the changed_team penalty.
 
-decision #41 found the changed_team penalty (currently 0.06 in nflprops.rank)
+decision #41 found the changed_team penalty (currently 0.06 in nflforecast.rank)
 looks ~3.5x underweighted against 2025 outcomes (fitted 0.204, n=134). This
 asks the question that actually matters for the report: does swapping in
 0.204 change which legs get PICKED, and does the resulting top-N selection's
@@ -16,7 +16,7 @@ under two schemes -- CURRENT (changed_team=0.06) and PROPOSED
 thin-history 0.10; blend weights W_HIST/W_PRICE unchanged). For each fold's
 held-out legs, group by (week, event_id) -- the game -- drop to one leg per
 player (the higher-scored stat), and take the top min(6, group size) by
-score, matching nflprops.rank.best_legs()'s n=6 default. Hit rate = mean(won)
+score, matching nflforecast.rank.best_legs()'s n=6 default. Hit rate = mean(won)
 over the picks selected that way, pooled across all 5 folds.
 
 CAVEAT, stated plainly. GroupKFold splits by PLAYER, not by game, so a test
@@ -45,7 +45,7 @@ from sklearn.model_selection import GroupKFold
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops.rank import W_HIST, W_PRICE  # noqa: E402
+from nflforecast.rank import W_HIST, W_PRICE  # noqa: E402
 from penalty_refit_2025 import load_legs, attach_risk_features  # noqa: E402
 
 N_PICKS = 6

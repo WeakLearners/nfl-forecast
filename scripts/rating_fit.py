@@ -7,8 +7,8 @@ Writes data/ratings/weights.json and data/ratings/{season}_w{week}.parquet for
 import sys, pathlib, json
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
-from nflprops import rating as R
-from nflprops.shares import player_game_shares
+from nflforecast import rating as R
+from nflforecast.shares import player_game_shares
 
 FIT, ALL = (2021, 2022, 2023), (2021, 2022, 2023, 2024, 2025)
 

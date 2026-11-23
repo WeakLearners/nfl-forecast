@@ -381,7 +381,7 @@ BADGE_CSS = """
     font-family:"IBM Plex Mono",monospace; font-size:10px; line-height:1; white-space:nowrap;
     position:static; bottom:auto; vertical-align:middle}
   .role{font-weight:600; letter-spacing:.06em; color:var(--surface)}
-  /* Team colours from nflprops/teams.py (served per report). Home: solid, white letters.
+  /* Team colours from nflforecast/teams.py (served per report). Home: solid, white letters.
      Away: white, team-colour border and letters. */
   .role.a{background:none; color:var(--ink); border:1px solid var(--away,var(--den))}
   .role.b{background:none; color:var(--ink); border:1px solid var(--home,var(--kc))}

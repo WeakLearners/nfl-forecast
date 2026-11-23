@@ -22,14 +22,14 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 # drift, and a name that fails to join is a pick silently graded as unplayed.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
-    from nflprops.odds import name_key
+    from nflforecast.odds import name_key
 except Exception as _e:  # noqa: BLE001 — the pages still work ungraded
     sys.stderr.write(f"grading unavailable, name_key did not import: {_e}\n")
     name_key = None
-from nflprops.badges import BADGE_CSS, markers_html, player_badges, trend_html  # noqa: E402
-from nflprops.teams import team_css  # noqa: E402
-from nflprops import marks as M  # noqa: E402
-from nflprops.tray import TRAY_HTML, opp_role_log, player_season  # noqa: E402
+from nflforecast.badges import BADGE_CSS, markers_html, player_badges, trend_html  # noqa: E402
+from nflforecast.teams import team_css  # noqa: E402
+from nflforecast import marks as M  # noqa: E402
+from nflforecast.tray import TRAY_HTML, opp_role_log, player_season  # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(BASE, "reports")
@@ -42,7 +42,7 @@ INSPECTOR = os.path.join(BASE, "scripts", "inspector-kit.js")
 INSPECTOR_INIT = """
 window.InspectorKit.create({
   mapUrl: "/_frontend-map.json",
-  storageKey: "nflprops.inspector.on",
+  storageKey: "nflforecast.inspector.on",
   repo: "the nfl-props repo",
   button: document.querySelector(".sn-right") || "float",
   tickets: { url: "https://seans-mac-mini.tail4b4f99.ts.net:8793/api/tickets", app: "nfl-props" },
@@ -411,7 +411,7 @@ def index_html():
     kicks = kickoffs()
     records = {}
     try:
-        from nflprops.gamelines_view import card_html as gl_card, grade as gl_grade, index_by_game, lines_blob
+        from nflforecast.gamelines_view import card_html as gl_card, grade as gl_grade, index_by_game, lines_blob
         gl_idx = index_by_game(lines_blob())
     except Exception as e:  # noqa: BLE001 -- cards still render without game lines
         sys.stderr.write(f"game lines unavailable: {e}\n")
@@ -919,7 +919,7 @@ _CHIPS = {"mtime": None, "data": {}}
 
 
 def chip_for(player, role):
-    """(text, hover) rank chip from nflprops.rating.chip_lookup, or None below the floor.
+    """(text, hover) rank chip from nflforecast.rating.chip_lookup, or None below the floor.
     Read from data/ratings/chips.json, which every report build rewrites, so a
     page never shows last week's rank. Re-read whenever the file changes."""
     try:
@@ -1544,12 +1544,12 @@ def upcoming_legs():
 def explore_html():
     legs, pending, void = explore_legs()
     up, sw = upcoming_legs()
-    from nflprops.model_quality import load as mq_load
+    from nflforecast.model_quality import load as mq_load
     mq = mq_load()
     mq = [r for r in mq if r["season"] == max([x["season"] for x in mq])] if mq else []
     blob = json.dumps({"legs": legs, "pending": pending, "void": void, "upcoming": up, "mq": mq,
                        "upcomingWeek": {"season": sw[0], "week": sw[1]} if sw else None}).replace("</", "<\\/")
-    from nflprops.gamelines_view import lines_blob
+    from nflforecast.gamelines_view import lines_blob
     gl = json.dumps({"backtest": lines_blob()["backtest"]}).replace("</", "<\\/")
     head = HEAD.replace("NFL Props \u2014 reports", "NFL Props \u00b7 Results").format()
     body = open(EXPLORE_TPL, encoding="utf-8").read()
@@ -1575,7 +1575,7 @@ THEME = """<script>
 (function () {
   var r = document.documentElement;
   function stored() {
-    try { return localStorage.getItem("nflprops-theme"); } catch (e) { return null; }
+    try { return localStorage.getItem("nflforecast-theme"); } catch (e) { return null; }
   }
   var t = stored();
   if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
@@ -1601,8 +1601,8 @@ THEME = """<script>
       if (next) r.setAttribute("data-theme", next);
       else r.removeAttribute("data-theme");
       try {
-        if (next) localStorage.setItem("nflprops-theme", next);
-        else localStorage.removeItem("nflprops-theme");
+        if (next) localStorage.setItem("nflforecast-theme", next);
+        else localStorage.removeItem("nflforecast-theme");
       } catch (e) { /* the page still works, the choice just will not stick */ }
       paint(b);
     });
@@ -2288,7 +2288,7 @@ CARD_JS = """<script>
 # Team logos on pages that draw their team names in the browser (Slate, Results). The markup comes from
 # the same logo() helper as the header and the cards, so the fallback is one code path.
 def logo_js():
-    from nflprops.gamelines_view import logo
+    from nflforecast.gamelines_view import logo
     tpl = json.dumps(logo("__A__", "sm"))
     return """<script>
 (function(){
@@ -2423,7 +2423,7 @@ class Handler(SimpleHTTPRequestHandler):
         if name == "rankings.html":
             html = with_chrome(html, "players", "rankings", "NFL Props \u00b7 Rankings")
         elif name == "trends.html":
-            for gone in (" Targets are <code>WINDOW_DISPLAY</code> and <code>WINDOW_RECORD</code> in nflprops/config.py.",
+            for gone in (" Targets are <code>WINDOW_DISPLAY</code> and <code>WINDOW_RECORD</code> in nflforecast/config.py.",
                          " Source: data/model_quality.csv."):
                 html = html.replace(gone, "")
             html = with_chrome(html, "trends", "trends", "NFL Props \u00b7 Trends")
@@ -2449,7 +2449,7 @@ class Handler(SimpleHTTPRequestHandler):
                 except Exception:
                     pass
                 try:
-                    from nflprops.gamelines_view import index_by_game, lines_blob, page_html as gl_page
+                    from nflforecast.gamelines_view import index_by_game, lines_blob, page_html as gl_page
                     hit = index_by_game(lines_blob()).get((int(m.group(1)), int(m.group(2)), m.group(3), m.group(4)))
                     if hit and '<div class="fbar"' in html:
                         two = '<section class="picks"' in html
@@ -2462,7 +2462,7 @@ class Handler(SimpleHTTPRequestHandler):
                             html = header_scores(html, aw, hw)
                 except Exception as e:  # noqa: BLE001 -- the report works without game lines
                     sys.stderr.write(f"game lines section skipped: {e}\n")
-                from nflprops.gamelines_view import logo as team_logo
+                from nflforecast.gamelines_view import logo as team_logo
                 la, lb = team_logo(m.group(3)), team_logo(m.group(4))
                 html = header_logos(html, la, lb)
                 html = report_fixes(html, bool(hist), bool(acts), {"a": (tr or {}).get(m.group(3)), "b": (tr or {}).get(m.group(4))})
@@ -2500,7 +2500,7 @@ class Handler(SimpleHTTPRequestHandler):
             self._send(data_version().encode(), "text/plain; charset=utf-8")
             return
         if path == "/api/player":
-            # Season game log for the player tray (nflprops/tray.py). Read-only.
+            # Season game log for the player tray (nflforecast/tray.py). Read-only.
             q = urllib.parse.parse_qs(_query)
             try:
                 games = player_season(DB, q.get("name", [""])[0], q.get("team", [""])[0],

@@ -10,8 +10,8 @@ Writes data/gamelines/weather_test.json.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from nflprops import gamelines as G
-from nflprops.config import DATA_DIR
+from nflforecast import gamelines as G
+from nflforecast.config import DATA_DIR
 
 VARIANTS = {"none": (), "wind": ("wind",), "rain": ("rain",), "wind+rain": ("wind", "rain"), "heavy": ("heavy",),
             "rain+heavy": ("rain", "heavy"), "wind+rain+heavy": ("wind", "rain", "heavy")}

@@ -9,8 +9,8 @@ usage:
 import sys, time
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
 
-from nflprops import ingest
-from nflprops.config import DB_PATH, CURRENT_SEASON
+from nflforecast import ingest
+from nflforecast.config import DB_PATH, CURRENT_SEASON
 
 if __name__ == "__main__":
     args = sys.argv[1:]

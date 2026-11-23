@@ -23,7 +23,7 @@ from .rating import chip_lookup as rating_chips
 from .badges import card_line, get_badges, player_badges
 from . import calibration as CAL, floors as FL
 
-# scripts/vol_predict.py is not part of the nflprops package (it lives beside
+# scripts/vol_predict.py is not part of the nflforecast package (it lives beside
 # it, not inside it) -- same sys.path shim the scripts use.
 _SCRIPTS = str(pathlib.Path(__file__).resolve().parent.parent / "scripts")
 if _SCRIPTS not in sys.path:
@@ -313,7 +313,7 @@ def build(season, week, teams, lines, n_picks=6, rung_choice=None):
     pr["sd_win"] = pr.sd * pr.stat.map(ES.sd_scale_display())
     pr["lo"] = (pr.proj - pr.sd_win).clip(lower=0)
     pr["hi"] = pr.proj + pr.sd_win
-    # The floor (nflprops/floors.py): the amount reached 3 games in 4. Shown as the headline; fl is None for "no floor".
+    # The floor (nflforecast/floors.py): the amount reached 3 games in 4. Shown as the headline; fl is None for "no floor".
     pr["fl"] = np.nan
     for _st in pr.stat.unique():
         _g = pr[pr.stat == _st]

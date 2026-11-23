@@ -7,41 +7,41 @@
   "engines": {
     "passing_yards": {
       "official_engine": "new model: LightGBM, data/shipping/passing_yards.pkl via scripts/vol_predict.py phase3_vol",
-      "secondary_engine": "old engine: nflprops/project.py",
+      "secondary_engine": "old engine: nflforecast/project.py",
       "reason": "#42 holdout: MAE 65.64 vs 67.84, lift 3.25%, bar 3%"
     },
     "rushing_yards": {
       "official_engine": "new model: ridge, data/shipping/rushing_yards.pkl via scripts/vol_predict.py phase3_vol",
-      "secondary_engine": "old engine: nflprops/project.py",
+      "secondary_engine": "old engine: nflforecast/project.py",
       "reason": "#42 holdout: MAE 20.15 vs 21.30, lift 5.38%, bar 1%"
     },
     "receiving_yards": {
-      "official_engine": "old engine: nflprops/project.py",
+      "official_engine": "old engine: nflforecast/project.py",
       "secondary_engine": "new model: ridge, data/shipping/receiving_yards.pkl",
       "reason": "#42 holdout: lift 0.64%, bar 2%, old engine stays"
     },
     "receptions": {
-      "official_engine": "old engine: nflprops/project.py",
+      "official_engine": "old engine: nflforecast/project.py",
       "secondary_engine": "new model: data/shipping/targets.pkl x catch_rate_career",
       "reason": "#42 holdout: lift 1.85%, bar 3%, old engine stays"
     },
     "completions": {
-      "official_engine": "old engine: nflprops/project.py",
+      "official_engine": "old engine: nflforecast/project.py",
       "secondary_engine": "none (no new-model number)",
       "reason": "no head-to-head; unchanged"
     },
     "anytime_td": {
-      "official_engine": "old model: nflprops/tdmodel.py + scripts/td/predict.py",
+      "official_engine": "old model: nflforecast/tdmodel.py + scripts/td/predict.py",
       "secondary_engine": "new TD models (informational)",
       "reason": "unchanged (#30, #33)"
     }
   },
   "code_sha256": {
-    "nflprops/project.py": "f999cf836bebcee3a090c91342b3059c66ab07b8ca59c5d99fd555598de13f32",
+    "nflforecast/project.py": "e1373dc35e55804112c629213cc7f6417d0a7c1eebd0276fde0c5f3eb7ca2db0",
     "scripts/vol_predict.py": "9d91d5a5b1f79ea17321a122be0654ceee558ca941fc73323b0c119b0441587e",
-    "nflprops/report.py": "24d345564c347f4296aa250532ba62f4e8bc553e46886902a6f5abefd163e7c8",
-    "nflprops/tdmodel.py": "6d3334d4c8b43249c075bd80eb10254fb4a78122201d72baa9137a0172fd0fff",
-    "scripts/td/predict.py": "cbfc393a7e7c606f9ab5a4664f58baf14a8ef14be7e2e7dac63ad29972e7a98e"
+    "nflforecast/report.py": "24d345564c347f4296aa250532ba62f4e8bc553e46886902a6f5abefd163e7c8",
+    "nflforecast/tdmodel.py": "b3b4ba617f5796d9342d6f83dcb4959c488e19a0c12b56b37d367fc9ce8efc10",
+    "scripts/td/predict.py": "da23350c11d4400ac00502d90a40772ab2838ceb21467230fcb6f1d9e672b383"
   },
   "artifact_sha256": {
     "data/shipping/passing_yards.pkl": "94f82c72cba944f9745c90af7d7e868ff7cda5e846e0a9d258fcc09ce01ea1bf",
@@ -52,6 +52,6 @@
   "weeks_1_to_5": "Games that kicked off before 2026-10-11 16:00 ET were published with the old engine for every stat. Their embedded data is not rewritten.",
   "effective_from": {
     "kickoff_et": "2026-10-11 16:00",
-    "code": "nflprops/report.py NEW_PRIMARY_FROM_KICKOFF, NEW_PRIMARY_STATS"
+    "code": "nflforecast/report.py NEW_PRIMARY_FROM_KICKOFF, NEW_PRIMARY_STATS"
   }
 }

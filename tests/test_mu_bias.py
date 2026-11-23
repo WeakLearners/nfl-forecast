@@ -11,8 +11,8 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import calibration as CAL
-from nflprops import report as RP
+from nflforecast import calibration as CAL
+from nflforecast import report as RP
 
 
 class BiasTests(unittest.TestCase):

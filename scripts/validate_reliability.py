@@ -11,9 +11,9 @@ Hard-capped on API spend. Alternate props cost ~40 credits per game.
 import sys, pathlib, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd, numpy as np
-from nflprops import histodds as H, reliability as R
-from nflprops.config import require
-from nflprops.odds import name_key
+from nflforecast import histodds as H, reliability as R
+from nflforecast.config import require
+from nflforecast.odds import name_key
 from nflprops.db import connect
 
 CREDIT_CAP = 1500

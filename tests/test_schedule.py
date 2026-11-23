@@ -11,9 +11,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from nflprops import schedule as SC
+from nflforecast import schedule as SC
 import run_reports
-from nflprops import report as RP
+from nflforecast import report as RP
 
 ET = "America/New_York"
 
@@ -130,8 +130,8 @@ class AutoRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=report_file), \
-             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
-             mock.patch("nflprops.slack.post", return_value="ok") as post:
+             mock.patch("nflforecast.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflforecast.slack.post", return_value="ok") as post:
             run_reports.main()
             run_reports.main()
             self.assertEqual(fetch.call_count, 1)
@@ -149,7 +149,7 @@ class AutoRunTests(unittest.TestCase):
         short = pd.DataFrame([{"player": "P", "stat": "receptions", "line": 3.5, "price": -300, "conf": 0.8}])
         with mock.patch.object(run_reports, "STATE", tmp / "state.json"), \
              mock.patch.object(run_reports, "write_td_markers") as td, \
-             mock.patch("nflprops.odds.event_props") as props, \
+             mock.patch("nflforecast.odds.event_props") as props, \
              mock.patch.object(sys, "argv", ["run_reports.py", "auto"]), \
              mock.patch("nflprops.db.team_abbr_map", return_value={"Away Team": "AW", "Home Team": "HM"}), \
              mock.patch.object(run_reports, "game_week", return_value=(2026, 4)), \
@@ -158,8 +158,8 @@ class AutoRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
-             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
-             mock.patch("nflprops.slack.post", return_value="ok"):
+             mock.patch("nflforecast.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflforecast.slack.post", return_value="ok"):
             run_reports.main()
         td.assert_not_called()
         props.assert_not_called()
@@ -179,8 +179,8 @@ class AutoRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
-             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
-             mock.patch("nflprops.slack.post", return_value="ok"):
+             mock.patch("nflforecast.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflforecast.slack.post", return_value="ok"):
             run_reports.main()
             run_reports.main()
             run_reports.main()
@@ -204,8 +204,8 @@ class AutoRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
-             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
-             mock.patch("nflprops.slack.post", return_value="ok"):
+             mock.patch("nflforecast.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflforecast.slack.post", return_value="ok"):
             with mock.patch.object(RP, "upcoming_events", return_value=evs("sched:g1")):
                 run_reports.main()
             self.assertEqual(fetch.call_count, 1)
@@ -232,8 +232,8 @@ class AutoRunTests(unittest.TestCase):
              mock.patch.object(RP, "build", return_value=([{"x": 1}], short, [])), \
              mock.patch.object(RP, "render", return_value="<html></html>"), \
              mock.patch.object(RP, "report_path", return_value=tmp / "r.html"), \
-             mock.patch("nflprops.rating.write_rankings", return_value=tmp / "rk.html"), \
-             mock.patch("nflprops.slack.post", return_value="ok") as post:
+             mock.patch("nflforecast.rating.write_rankings", return_value=tmp / "rk.html"), \
+             mock.patch("nflforecast.slack.post", return_value="ok") as post:
             run_reports.main()
             run_reports.main()           # same game, kickoff now 5 min later
             self.assertEqual(post.call_count, 1)

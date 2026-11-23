@@ -10,7 +10,7 @@ from unittest import mock
 
 import pandas as pd
 
-from nflprops import credits as CR
+from nflforecast import credits as CR
 
 
 class FakeResp(io.BytesIO):
@@ -91,7 +91,7 @@ class GuardTests(Base):
         """A refused event call falls back to the schedules table. The test uses a
         temp SQLite file with one future 09:30 ET game: no real data/ folder, no network."""
         import sqlite3
-        from nflprops import db as DB, report as RP
+        from nflforecast import db as DB, report as RP
         tmp = pathlib.Path(tempfile.mkdtemp())
         game_day = (pd.Timestamp.now(tz="America/New_York") + pd.Timedelta(days=3)).strftime("%Y-%m-%d")
         con = sqlite3.connect(tmp / "t.db")
@@ -126,7 +126,7 @@ class GuardTests(Base):
 
     def test_dead_key_with_stale_saved_list_uses_schedules(self):
         """Defect 1: refused call, saved list has no future game -> schedules rows."""
-        from nflprops import db as DB, report as RP
+        from nflforecast import db as DB, report as RP
         tmp = pathlib.Path(tempfile.mkdtemp())
         self._sched_db(tmp)
         stale = [{"id": "old", "commence_time": "2020-01-01T00:00:00Z",
@@ -147,7 +147,7 @@ class GuardTests(Base):
 
     def test_sched_id_makes_no_http_call(self):
         """Defect 2: a schedules-table id never reaches the paid lines call."""
-        from nflprops import report as RP
+        from nflforecast import report as RP
         with mock.patch("urllib.request.urlopen") as u, \
              mock.patch.object(CR, "LOG", pathlib.Path(tempfile.mkdtemp()) / "c.csv"), \
              mock.patch.object(CR, "STATE", pathlib.Path(tempfile.mkdtemp()) / "s.json"):
@@ -176,7 +176,7 @@ class GuardTests(Base):
             self.assertEqual(CR.events_json("http://x"), [{"id": "e1"}])
 
     def test_event_lines_returns_empty_frame_when_guarded(self):
-        from nflprops import report as RP
+        from nflforecast import report as RP
         CR._save_remaining(0)
         with mock.patch.object(RP, "require", return_value="k"), \
              mock.patch("urllib.request.urlopen") as u:

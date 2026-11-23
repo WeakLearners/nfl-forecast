@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Fit the floor (nflprops/floors.py) on every graded row of the season, and backtest the three methods.
+"""Fit the floor (nflforecast/floors.py) on every graded row of the season, and backtest the three methods.
 
 Tuesday step (scripts/run_week.sh, after fit_sd_scale). For each finished week, on the player-stats that have a card:
 mu and sd as the card shows them (the rescored path, with the rushing fix on weeks the rescore holds), the direct
@@ -27,9 +27,9 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from nflprops import calibration as CAL, floors as FL, model_quality as MQ, rescored as RS, spread as SP  # noqa: E402
-from nflprops.config import CURRENT_SEASON  # noqa: E402
-from nflprops.odds import name_key  # noqa: E402
+from nflforecast import calibration as CAL, floors as FL, model_quality as MQ, rescored as RS, spread as SP  # noqa: E402
+from nflforecast.config import CURRENT_SEASON  # noqa: E402
+from nflforecast.odds import name_key  # noqa: E402
 import grade_game as G  # noqa: E402
 import grade_week as W  # noqa: E402
 from vol_predict import phase3_vol  # noqa: E402

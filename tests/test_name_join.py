@@ -3,8 +3,8 @@ from unittest import mock
 
 import pandas as pd
 
-from nflprops import rescored as RS
-from nflprops.odds import name_key
+from nflforecast import rescored as RS
+from nflforecast.odds import name_key
 
 
 class NameKeyTests(unittest.TestCase):

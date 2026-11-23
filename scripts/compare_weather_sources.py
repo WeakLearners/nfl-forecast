@@ -11,7 +11,7 @@ sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import numpy as np, pandas as pd
 from vol_predict import phase3_vol
 from build_training_table import pregame_features
-from nflprops import weather as W
+from nflforecast import weather as W
 
 out = {}
 for wk in range(1, 10):

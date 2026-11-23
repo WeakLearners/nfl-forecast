@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "nfl-props",
-    "repo": "~/Code/nfl-props",
+    "repo": "~/Code/nfl-forecast",
     "description": "UI map of the generated production-ranges report. One template renders every report; most of the page is built by its inline script at runtime, so anchors point at the code that draws an element, not at static markup.",
     "generated": "Read from templates/report.html on 2026-09-20. Every element carries a data-inspect-id (static markup) or dataset.inspectId (runtime-built), which is both the map anchor and the hook the inspector overlay reads.",
     "howToUse": "locate.grep is a ready-to-paste grep command; run it from the repo root. locate.path is a secondary file:line reference that drifts as the file changes - the grep command does not.",
@@ -12,7 +12,7 @@
       "Every entry here is added, renamed or removed in the same change as the element it describes. A map that lags the code is worse than no map: it answers confidently and wrongly."
     ],
     "renderers": [
-      "nflprops/report.py:render() (the only renderer; scripts/make_report.py and scripts/run_reports.py both call it)"
+      "nflforecast/report.py:render() (the only renderer; scripts/make_report.py and scripts/run_reports.py both call it)"
     ],
     "inspector": "Attached to every report by scripts/serve_reports.py. Press the crosshair button, bottom right, to arm it. The button remembers its state across reloads. The overlay is injected per request and never written into the report files themselves. A theme switch (auto / light / dark) is injected the same way, bottom left; like the crosshair it is page chrome and carries no inspect id."
   },
@@ -88,17 +88,17 @@
           "id": "header-record",
           "label": "Team record",
           "kind": "text",
-          "description": "Regular-season W-L (-T only if tied) of each team as of this game's kickoff, right of the team name in the headline. Built in Python (nflprops/records.py headline()); the span is saved in the report's h1.",
+          "description": "Regular-season W-L (-T only if tied) of each team as of this game's kickoff, right of the team name in the headline. Built in Python (nflforecast/records.py headline()); the span is saved in the report's h1.",
           "locate": {
-            "path": "nflprops/records.py:72",
-            "grep": "grep -n -F -- 'data-inspect-id=\"header-record\"' nflprops/records.py"
+            "path": "nflforecast/records.py:72",
+            "grep": "grep -n -F -- 'data-inspect-id=\"header-record\"' nflforecast/records.py"
           }
         },
         {
           "id": "report-weather",
           "label": "Kickoff weather line",
           "kind": "text",
-          "description": "Under the intro: kickoff weather for the game (forecast with its pull time, or actual), or \"indoors\". Filled by the page script from META.wx, which nflprops/report.py (and scripts/rerender_reports.py) writes from nflprops/weather.py game_summary().",
+          "description": "Under the intro: kickoff weather for the game (forecast with its pull time, or actual), or \"indoors\". Filled by the page script from META.wx, which nflforecast/report.py (and scripts/rerender_reports.py) writes from nflforecast/weather.py game_summary().",
           "locate": {
             "path": "templates/report.html:405",
             "grep": "grep -n -F -- 'id=\"wxline\" data-inspect-id=\"report-weather\"' templates/report.html"
@@ -128,7 +128,7 @@
           "id": "eyebrow",
           "label": "Kickoff eyebrow",
           "kind": "text",
-          "description": "Kickoff time, week and season. Filled at build time from __EYEBROW__ in nflprops/report.py.",
+          "description": "Kickoff time, week and season. Filled at build time from __EYEBROW__ in nflforecast/report.py.",
           "locate": {
             "path": "templates/report.html:392",
             "grep": "grep -n -F -- 'data-inspect-id=\"eyebrow\"' templates/report.html"
@@ -398,7 +398,7 @@
           "id": "corr-note",
           "label": "Correlation note",
           "kind": "text",
-          "description": "Whether the legs share a game. Text chosen in nflprops/report.py and injected via META.corrnote.",
+          "description": "Whether the legs share a game. Text chosen in nflforecast/report.py and injected via META.corrnote.",
           "locate": {
             "path": "templates/report.html:433",
             "grep": "grep -n -F -- 'data-inspect-id=\"corr-note\"' templates/report.html"
@@ -808,7 +808,7 @@
           "id": "card-rank-chip",
           "label": "Card rank chip",
           "kind": "badge",
-          "description": "Outline chip like '#12 WR': position rank by recent production (nflprops/rating.py chip_lookup, through the latest completed week). Not the depth chart. The filled role pill (WR1) is separate and unchanged. Absent when the player is below the ranking floor. Built by rkChip(d,id). On the player card, beside the role badge.",
+          "description": "Outline chip like '#12 WR': position rank by recent production (nflforecast/rating.py chip_lookup, through the latest completed week). Not the depth chart. The filled role pill (WR1) is separate and unchanged. Absent when the player is below the ranking floor. Built by rkChip(d,id). On the player card, beside the role badge.",
           "locate": {
             "path": "templates/report.html:696",
             "grep": "grep -n -F -- '\"card-rank-chip\"' templates/report.html"
@@ -818,7 +818,7 @@
           "id": "card-badge",
           "label": "Card badge",
           "kind": "badge",
-          "description": "Trend arrow (▲/▼) and matchup tag (Big day / Caution), on the line under the player name, last items of the .mk group. From nflprops/badges.py (data/ratings/badges.json). Hover title gives the numbers. Absent for almost everyone. Built by bdBadges(d,id) inside mk(). On the player card.",
+          "description": "Trend arrow (▲/▼) and matchup tag (Big day / Caution), on the line under the player name, last items of the .mk group. From nflforecast/badges.py (data/ratings/badges.json). Hover title gives the numbers. Absent for almost everyone. Built by bdBadges(d,id) inside mk(). On the player card.",
           "locate": {
             "path": "templates/report.html:695",
             "grep": "grep -n -F -- '\"card-badge\"' templates/report.html"
@@ -828,7 +828,7 @@
           "id": "pick-rank-chip",
           "label": "Shortlist rank chip",
           "kind": "badge",
-          "description": "Outline chip like '#12 WR': position rank by recent production (nflprops/rating.py chip_lookup, through the latest completed week). Not the depth chart. The filled role pill (WR1) is separate and unchanged. Absent when the player is below the ranking floor. Built by rkChip(d,id). On a shortlist row.",
+          "description": "Outline chip like '#12 WR': position rank by recent production (nflforecast/rating.py chip_lookup, through the latest completed week). Not the depth chart. The filled role pill (WR1) is separate and unchanged. Absent when the player is below the ranking floor. Built by rkChip(d,id). On a shortlist row.",
           "locate": {
             "path": "templates/report.html:850",
             "grep": "grep -n -F -- '\"pick-rank-chip\"' templates/report.html"
@@ -838,7 +838,7 @@
           "id": "pick-badge",
           "label": "Shortlist badge",
           "kind": "badge",
-          "description": "Badge from nflprops/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip inside the .mk group, never replaces it. Hover title gives the numbers. Absent for almost everyone. On a shortlist row.",
+          "description": "Badge from nflforecast/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip inside the .mk group, never replaces it. Hover title gives the numbers. Absent for almost everyone. On a shortlist row.",
           "locate": {
             "path": "templates/report.html:850",
             "grep": "grep -n -F -- ',\"pick-badge\")' templates/report.html"
@@ -868,7 +868,7 @@
           "id": "table-rank-chip",
           "label": "Table rank chip",
           "kind": "badge",
-          "description": "Outline chip like '#12 WR': position rank by recent production (nflprops/rating.py chip_lookup, through the latest completed week). Not the depth chart. The filled role pill (WR1) is separate and unchanged. Absent when the player is below the ranking floor. Built by rkChip(d,id). In the full figures table.",
+          "description": "Outline chip like '#12 WR': position rank by recent production (nflforecast/rating.py chip_lookup, through the latest completed week). Not the depth chart. The filled role pill (WR1) is separate and unchanged. Absent when the player is below the ranking floor. Built by rkChip(d,id). In the full figures table.",
           "locate": {
             "path": "templates/report.html:971",
             "grep": "grep -n -F -- '\"table-rank-chip\"' templates/report.html"
@@ -878,7 +878,7 @@
           "id": "table-badge",
           "label": "Table badge",
           "kind": "badge",
-          "description": "Badge from nflprops/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. In the full figures table.",
+          "description": "Badge from nflforecast/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. In the full figures table.",
           "locate": {
             "path": "templates/report.html:971",
             "grep": "grep -n -F -- '\"table-badge\"' templates/report.html"
@@ -890,8 +890,8 @@
           "kind": "container",
           "description": "Side tray that opens from the right on a click on a player card. Season game log, a chart of the card's stat by week, and one paragraph about this game built by fixed rules from page numbers. Added to every report per request by scripts/serve_reports.py; data from /api/player. Link form: #p=Name|stat_key.",
           "locate": {
-            "path": "nflprops/tray.py:201",
-            "grep": "grep -n -F -- 'inspectId=\"player-tray\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:201",
+            "grep": "grep -n -F -- 'inspectId=\"player-tray\"' nflforecast/tray.py"
           }
         },
         {
@@ -900,8 +900,8 @@
           "kind": "button",
           "description": "Closes the tray. Esc and a click outside the tray also close it.",
           "locate": {
-            "path": "nflprops/tray.py:337",
-            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-close\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:337",
+            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-close\"' nflforecast/tray.py"
           }
         },
         {
@@ -910,8 +910,8 @@
           "kind": "text",
           "description": "One paragraph about this game: season and last-3 averages, games over the line, trend, defense rank, matchup badge, model range and model vs book chance, and the final when known. Fixed rules in analysis().",
           "locate": {
-            "path": "nflprops/tray.py:343",
-            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-analysis\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:343",
+            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-analysis\"' nflforecast/tray.py"
           }
         },
         {
@@ -920,8 +920,8 @@
           "kind": "chart",
           "description": "The card's stat for each game this season through this week. Bars green over the line, red under. Solid rule: FanDuel line. Dashed rule: the card's projection. This is the tray's own chart, not the card's curve.",
           "locate": {
-            "path": "nflprops/tray.py:344",
-            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-chart\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:344",
+            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-chart\"' nflforecast/tray.py"
           }
         },
         {
@@ -930,8 +930,8 @@
           "kind": "table",
           "description": "Season game log. Columns depend on the position (QB, RB, WR/TE). The card's stat column is bold, and this week's row is shaded.",
           "locate": {
-            "path": "nflprops/tray.py:345",
-            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-log\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:345",
+            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-log\"' nflforecast/tray.py"
           }
         },
         {
@@ -940,8 +940,8 @@
           "kind": "container",
           "description": "Section below the game log, headed '<OPP> vs <ROLE>' (for example SEA vs RB1). One row per game the opponent played before this week: the team they played, the player who held the same depth role for that team, and his value for the tray's stat. Bars are coloured against this report's line, with a mark at the line. Hidden when there are no rows. Data from /api/opp-role (opp_role_log in tray.py). Role holder comes from reliability.star_pool for that week. If he has no stat line, the player of the same usage rank that day stands in, marked (sub).",
           "locate": {
-            "path": "nflprops/tray.py:346",
-            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-opp\" hidden' nflprops/tray.py"
+            "path": "nflforecast/tray.py:346",
+            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-opp\" hidden' nflforecast/tray.py"
           }
         },
         {
@@ -950,18 +950,18 @@
           "kind": "text",
           "description": "One line in the opponent section: '<ROLE>s cleared <line> in X of Y games against <OPP>.' A game counts when the role holder's value is above the report's line. Absent when the leg has no line.",
           "locate": {
-            "path": "nflprops/tray.py:326",
-            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-opp-summary\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:326",
+            "grep": "grep -n -F -- 'data-inspect-id=\"player-tray-opp-summary\"' nflforecast/tray.py"
           }
         },
         {
           "id": "report-gamelines",
           "label": "Game lines section",
           "kind": "section",
-          "description": "Full game lines detail on the game page: score, spread, total, leans, win chance, flags, 50% window. Built per request by page_html() in nflprops/gamelines_view.py.",
+          "description": "Full game lines detail on the game page: score, spread, total, leans, win chance, flags, 50% window. Built per request by page_html() in nflforecast/gamelines_view.py.",
           "locate": {
-            "path": "nflprops/gamelines_view.py:258",
-            "grep": "grep -n -F -- 'report-gamelines' nflprops/gamelines_view.py"
+            "path": "nflforecast/gamelines_view.py:258",
+            "grep": "grep -n -F -- 'report-gamelines' nflforecast/gamelines_view.py"
           }
         }
       ]
@@ -1239,8 +1239,8 @@
           "kind": "layout",
           "description": "Thin rule that starts the game lines block on a card. Title holds the line and the lean.",
           "locate": {
-            "path": "nflprops/gamelines_view.py:147",
-            "grep": "grep -n -F -- 'index-gl' nflprops/gamelines_view.py"
+            "path": "nflforecast/gamelines_view.py:147",
+            "grep": "grep -n -F -- 'index-gl' nflforecast/gamelines_view.py"
           }
         },
         {
@@ -1249,8 +1249,8 @@
           "kind": "stat",
           "description": "Model home win chance on the card.",
           "locate": {
-            "path": "nflprops/gamelines_view.py:147",
-            "grep": "grep -n -F -- 'index-gl-win' nflprops/gamelines_view.py"
+            "path": "nflforecast/gamelines_view.py:147",
+            "grep": "grep -n -F -- 'index-gl-win' nflforecast/gamelines_view.py"
           }
         },
         {
@@ -1259,8 +1259,8 @@
           "kind": "stat",
           "description": "Model spread for the home team. After the game: HIT, MISS or PUSH against the closing spread.",
           "locate": {
-            "path": "nflprops/gamelines_view.py:151",
-            "grep": "grep -n -F -- 'index-gl-spread' nflprops/gamelines_view.py"
+            "path": "nflforecast/gamelines_view.py:151",
+            "grep": "grep -n -F -- 'index-gl-spread' nflforecast/gamelines_view.py"
           }
         },
         {
@@ -1269,8 +1269,8 @@
           "kind": "stat",
           "description": "Model total. After the game: HIT, MISS or PUSH against the closing total.",
           "locate": {
-            "path": "nflprops/gamelines_view.py:162",
-            "grep": "grep -n -F -- 'index-gl-total' nflprops/gamelines_view.py"
+            "path": "nflforecast/gamelines_view.py:162",
+            "grep": "grep -n -F -- 'index-gl-total' nflforecast/gamelines_view.py"
           }
         },
         {
@@ -1279,8 +1279,8 @@
           "kind": "stat",
           "description": "Predicted score; the final score after the game.",
           "locate": {
-            "path": "nflprops/gamelines_view.py:172",
-            "grep": "grep -n -F -- 'index-gl-score' nflprops/gamelines_view.py"
+            "path": "nflforecast/gamelines_view.py:172",
+            "grep": "grep -n -F -- 'index-gl-score' nflforecast/gamelines_view.py"
           }
         }
       ]
@@ -1426,7 +1426,7 @@
           "id": "slate-badge",
           "label": "Badge",
           "kind": "badge",
-          "description": "Badge from nflprops/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. Built by bd_html in scripts/serve_reports.py. Matchup badge only for this week's game.",
+          "description": "Badge from nflforecast/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. Built by bd_html in scripts/serve_reports.py. Matchup badge only for this week's game.",
           "locate": {
             "path": "scripts/serve_reports.py:960",
             "grep": "grep -n -F -- '\"slate-badge\"' scripts/serve_reports.py"
@@ -1665,7 +1665,7 @@
           "id": "explore-kind",
           "label": "Picks select",
           "kind": "input",
-          "description": "Scopes the whole page: all legs with a book line (default; picked or not, graded by the same rule), the shortlist subset the model actually picked, or anytime-TD picks. TD picks are never pooled with the others - a different model, one per game. Pending counts are per option. Persists in localStorage 'nflprops-explore'.",
+          "description": "Scopes the whole page: all legs with a book line (default; picked or not, graded by the same rule), the shortlist subset the model actually picked, or anytime-TD picks. TD picks are never pooled with the others - a different model, one per game. Pending counts are per option. Persists in localStorage 'nflforecast-explore'.",
           "locate": {
             "path": "templates/explore.html:214",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-kind\"' templates/explore.html"
@@ -1675,7 +1675,7 @@
           "id": "explore-group-by",
           "label": "Group by select",
           "kind": "input",
-          "description": "Chooses the category the graded legs are cut by: stat, position, depth role, week, kickoff window, price band, model confidence band, model vs book, opponent defense (model-used) (the report's def multiplier: 1.0 = league average for that position; only covers passing yards, completions and rushing yards -- rushing at half weight -- since DEF_WEIGHT is 0 for receiving yards and receptions, and those legs are left out of this grouping), shortlist rank, team, opponent, player. The choice persists in localStorage 'nflprops-explore'.",
+          "description": "Chooses the category the graded legs are cut by: stat, position, depth role, week, kickoff window, price band, model confidence band, model vs book, opponent defense (model-used) (the report's def multiplier: 1.0 = league average for that position; only covers passing yards, completions and rushing yards -- rushing at half weight -- since DEF_WEIGHT is 0 for receiving yards and receptions, and those legs are left out of this grouping), shortlist rank, team, opponent, player. The choice persists in localStorage 'nflforecast-explore'.",
           "locate": {
             "path": "templates/explore.html:222",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-group-by\"' templates/explore.html"
@@ -1715,7 +1715,7 @@
           "id": "explore-chips",
           "label": "Filter chips",
           "kind": "list",
-          "description": "One chip per chosen value, plus Clear all. Same category = OR, different categories = AND. A chip that matches no legs stays and shows (0). The x on a chip removes it. Persists in localStorage 'nflprops-explore'.",
+          "description": "One chip per chosen value, plus Clear all. Same category = OR, different categories = AND. A chip that matches no legs stays and shows (0). The x on a chip removes it. Persists in localStorage 'nflforecast-explore'.",
           "locate": {
             "path": "templates/explore.html:235",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-chips\"' templates/explore.html"
@@ -1825,7 +1825,7 @@
           "id": "explore-groups",
           "label": "Grouped table",
           "kind": "table",
-          "description": "One row per group: legs, hits, hit rate with a bar (tick = needed), needed, $100 each. Built at runtime. Every header is a sort button (see explore-sort-header) -- 1st click sorts the rows descending by that column's raw number (A-Z for the label column), 2nd click ascending, 3rd click back to the category's own default order; nulls (a group with no priced legs, shown as — for Needed/$100 each) always sort last. Re-sorting collapses any expanded group. The active sort resets when Group by or Picks changes and otherwise persists in localStorage 'nflprops-explore'.",
+          "description": "One row per group: legs, hits, hit rate with a bar (tick = needed), needed, $100 each. Built at runtime. Every header is a sort button (see explore-sort-header) -- 1st click sorts the rows descending by that column's raw number (A-Z for the label column), 2nd click ascending, 3rd click back to the category's own default order; nulls (a group with no priced legs, shown as — for Needed/$100 each) always sort last. Re-sorting collapses any expanded group. The active sort resets when Group by or Picks changes and otherwise persists in localStorage 'nflforecast-explore'.",
           "locate": {
             "path": "templates/explore.html:761",
             "grep": "grep -n -F -- 'data-inspect-id=\"explore-groups\"' templates/explore.html"
@@ -1885,7 +1885,7 @@
           "id": "explore-badge",
           "label": "Badge",
           "kind": "badge",
-          "description": "Badge from nflprops/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. Built by bdBadges(l,id) from the bd field serve_reports adds to each leg. Matchup badge only on legs from the badge week.",
+          "description": "Badge from nflforecast/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. Built by bdBadges(l,id) from the bd field serve_reports adds to each leg. Matchup badge only on legs from the badge week.",
           "locate": {
             "path": "templates/explore.html:580",
             "grep": "grep -n -F -- '\"explore-badge\"' templates/explore.html"
@@ -1958,7 +1958,7 @@
       "label": "Rankings (Players and Defenses)",
       "category": "generated-page",
       "file": "templates/rankings.html",
-      "description": "Players and Defenses rankings on one page. templates/rankings.html with the position tables filled by nflprops/rating.py render_rankings() and the Defenses view (fragment templates/defenses.html, filled by nflprops/defense_rank.py render_defenses()) embedded; written to reports/rankings.html by write_rankings() on every report build. Served at /rankings.html (/rankings.html#defenses opens Defenses; /defenses, /defenses/ and /defenses.html redirect there). Players view lists the top 25 per position (heading says 'Top 25 of N'); this is a display cut only, ranks and chips cover every rated player. The Defenses view lists all 32 teams in every table. Entertainment: a rating describes past production and a rank describes past play. Old back links were removed 2026-10-04 (the site nav replaces them).",
+      "description": "Players and Defenses rankings on one page. templates/rankings.html with the position tables filled by nflforecast/rating.py render_rankings() and the Defenses view (fragment templates/defenses.html, filled by nflforecast/defense_rank.py render_defenses()) embedded; written to reports/rankings.html by write_rankings() on every report build. Served at /rankings.html (/rankings.html#defenses opens Defenses; /defenses, /defenses/ and /defenses.html redirect there). Players view lists the top 25 per position (heading says 'Top 25 of N'); this is a display cut only, ranks and chips cover every rated player. The Defenses view lists all 32 teams in every table. Entertainment: a rating describes past production and a rank describes past play. Old back links were removed 2026-10-04 (the site nav replaces them).",
       "uiElements": [
         {
           "id": "rankings-wrap",
@@ -1986,8 +1986,8 @@
           "kind": "layout",
           "description": "Section that wraps the QB heading and table, so the grid places them together.",
           "locate": {
-            "path": "nflprops/rating.py:306",
-            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:306",
+            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -1996,8 +1996,8 @@
           "kind": "layout",
           "description": "Section that wraps the RB heading and table, so the grid places them together.",
           "locate": {
-            "path": "nflprops/rating.py:306",
-            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:306",
+            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2006,8 +2006,8 @@
           "kind": "layout",
           "description": "Section that wraps the WR heading and table, so the grid places them together.",
           "locate": {
-            "path": "nflprops/rating.py:306",
-            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:306",
+            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2016,8 +2016,8 @@
           "kind": "layout",
           "description": "Section that wraps the TE heading and table, so the grid places them together.",
           "locate": {
-            "path": "nflprops/rating.py:306",
-            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:306",
+            "grep": "grep -n -F -- 'rankings-pos-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2126,8 +2126,8 @@
           "kind": "heading",
           "description": "Position heading, written by render_rankings().",
           "locate": {
-            "path": "nflprops/rating.py:307",
-            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:307",
+            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2136,8 +2136,8 @@
           "kind": "heading",
           "description": "Position heading, written by render_rankings().",
           "locate": {
-            "path": "nflprops/rating.py:307",
-            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:307",
+            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2146,8 +2146,8 @@
           "kind": "heading",
           "description": "Position heading, written by render_rankings().",
           "locate": {
-            "path": "nflprops/rating.py:307",
-            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:307",
+            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2156,8 +2156,8 @@
           "kind": "heading",
           "description": "Position heading, written by render_rankings().",
           "locate": {
-            "path": "nflprops/rating.py:307",
-            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:307",
+            "grep": "grep -n -F -- 'rankings-heading-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2166,8 +2166,8 @@
           "kind": "table",
           "description": "Rank, player, team, rating, games, attempts per game.",
           "locate": {
-            "path": "nflprops/rating.py:308",
-            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:308",
+            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2176,8 +2176,8 @@
           "kind": "table",
           "description": "Rank, player, team, rating, games, carries per game.",
           "locate": {
-            "path": "nflprops/rating.py:308",
-            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:308",
+            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2186,8 +2186,8 @@
           "kind": "table",
           "description": "Rank, player, team, rating, games, targets per game.",
           "locate": {
-            "path": "nflprops/rating.py:308",
-            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:308",
+            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2196,8 +2196,8 @@
           "kind": "table",
           "description": "Rank, player, team, rating, games, targets per game.",
           "locate": {
-            "path": "nflprops/rating.py:308",
-            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflprops/rating.py"
+            "path": "nflforecast/rating.py:308",
+            "grep": "grep -n -F -- 'rankings-table-{pos_.lower()}' nflforecast/rating.py"
           }
         },
         {
@@ -2206,8 +2206,8 @@
           "kind": "table-row",
           "description": "One ranked player.",
           "locate": {
-            "path": "nflprops/rating.py:299",
-            "grep": "grep -n -F -- 'data-inspect-id=\"rankings-row\"' nflprops/rating.py"
+            "path": "nflforecast/rating.py:299",
+            "grep": "grep -n -F -- 'data-inspect-id=\"rankings-row\"' nflforecast/rating.py"
           }
         },
         {
@@ -2216,8 +2216,8 @@
           "kind": "badge",
           "description": "Trend arrow after the player name in the rankings tables. Same badge as on the other pages. Trend only, no matchup badge here.",
           "locate": {
-            "path": "nflprops/rating.py:300",
-            "grep": "grep -n -F -- '\"rankings-badge\"' nflprops/rating.py"
+            "path": "nflforecast/rating.py:300",
+            "grep": "grep -n -F -- '\"rankings-badge\"' nflforecast/rating.py"
           }
         },
         {
@@ -2336,8 +2336,8 @@
           "kind": "table",
           "description": "Total rank, team, the ranked EPA number, extra yard columns,, points per game allowed. Shown at once with the other three tables. Written by render_defenses().",
           "locate": {
-            "path": "nflprops/defense_rank.py:133",
-            "grep": "grep -n -F -- 'defenses-table-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:133",
+            "grep": "grep -n -F -- 'defenses-table-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2346,8 +2346,8 @@
           "kind": "table",
           "description": "Run rank, team, the ranked EPA number, extra yard columns,, points per game allowed. Shown at once with the other three tables. Written by render_defenses().",
           "locate": {
-            "path": "nflprops/defense_rank.py:133",
-            "grep": "grep -n -F -- 'defenses-table-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:133",
+            "grep": "grep -n -F -- 'defenses-table-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2356,8 +2356,8 @@
           "kind": "table",
           "description": "Pass rank, team, the ranked EPA number, extra yard columns,, points per game allowed. Shown at once with the other three tables. Written by render_defenses().",
           "locate": {
-            "path": "nflprops/defense_rank.py:133",
-            "grep": "grep -n -F -- 'defenses-table-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:133",
+            "grep": "grep -n -F -- 'defenses-table-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2366,8 +2366,8 @@
           "kind": "table-row",
           "description": "One defense in the Total table.",
           "locate": {
-            "path": "nflprops/defense_rank.py:139",
-            "grep": "grep -n -F -- 'defenses-row-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:139",
+            "grep": "grep -n -F -- 'defenses-row-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2376,8 +2376,8 @@
           "kind": "table-row",
           "description": "One defense in the Run table.",
           "locate": {
-            "path": "nflprops/defense_rank.py:139",
-            "grep": "grep -n -F -- 'defenses-row-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:139",
+            "grep": "grep -n -F -- 'defenses-row-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2386,8 +2386,8 @@
           "kind": "table-row",
           "description": "One defense in the Pass table.",
           "locate": {
-            "path": "nflprops/defense_rank.py:139",
-            "grep": "grep -n -F -- 'defenses-row-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:139",
+            "grep": "grep -n -F -- 'defenses-row-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2396,8 +2396,8 @@
           "kind": "table",
           "description": "Team, then rank and yards per game allowed to QB, RB, WR and TE. Shown at once with the other three tables. Written by render_defenses().",
           "locate": {
-            "path": "nflprops/defense_rank.py:133",
-            "grep": "grep -n -F -- 'defenses-table-{key}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:133",
+            "grep": "grep -n -F -- 'defenses-table-{key}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2406,8 +2406,8 @@
           "kind": "table-row",
           "description": "One defense in the By position table.",
           "locate": {
-            "path": "nflprops/defense_rank.py:148",
-            "grep": "grep -n -F -- 'defenses-row-pos' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:148",
+            "grep": "grep -n -F -- 'defenses-row-pos' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2416,8 +2416,8 @@
           "kind": "badge",
           "description": "Trend arrow after the team name in the Total, Run and Pass tables. Up = the defense got tougher, down = it allows more. Neutral colours.",
           "locate": {
-            "path": "nflprops/defense_rank.py:140",
-            "grep": "grep -n -F -- '\"defenses-badge\"' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:140",
+            "grep": "grep -n -F -- '\"defenses-badge\"' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2426,8 +2426,8 @@
           "kind": "badge",
           "description": "Trend arrow inside a vs QB/RB/WR/TE cell of the By position table.",
           "locate": {
-            "path": "nflprops/defense_rank.py:149",
-            "grep": "grep -n -F -- '\"defenses-badge-pos\"' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:149",
+            "grep": "grep -n -F -- '\"defenses-badge-pos\"' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2436,8 +2436,8 @@
           "kind": "table-header",
           "description": "Rank and yards per game allowed to QB.",
           "locate": {
-            "path": "nflprops/defense_rank.py:152",
-            "grep": "grep -n -F -- 'defenses-col-{k}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:152",
+            "grep": "grep -n -F -- 'defenses-col-{k}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2446,8 +2446,8 @@
           "kind": "table-header",
           "description": "Rank and yards per game allowed to RB.",
           "locate": {
-            "path": "nflprops/defense_rank.py:152",
-            "grep": "grep -n -F -- 'defenses-col-{k}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:152",
+            "grep": "grep -n -F -- 'defenses-col-{k}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2456,8 +2456,8 @@
           "kind": "table-header",
           "description": "Rank and yards per game allowed to WR.",
           "locate": {
-            "path": "nflprops/defense_rank.py:152",
-            "grep": "grep -n -F -- 'defenses-col-{k}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:152",
+            "grep": "grep -n -F -- 'defenses-col-{k}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2466,8 +2466,8 @@
           "kind": "table-header",
           "description": "Rank and yards per game allowed to TE.",
           "locate": {
-            "path": "nflprops/defense_rank.py:152",
-            "grep": "grep -n -F -- 'defenses-col-{k}' nflprops/defense_rank.py"
+            "path": "nflforecast/defense_rank.py:152",
+            "grep": "grep -n -F -- 'defenses-col-{k}' nflforecast/defense_rank.py"
           }
         },
         {
@@ -2487,7 +2487,7 @@
       "label": "Trends and insights",
       "category": "generated-page",
       "file": "templates/trends.html",
-      "description": "Trends page. templates/trends.html is filled by nflprops/trends.py render(), which embeds page_data() as JSON. The page script draws four dumbbell charts, a By player / By pattern list, a team chart, a defense map and the player tray. Redesigned 2026-10-04 from the old six-card page. Written to reports/trends.html by write_rankings() on every report build. Served at /trends.html. Entertainment only. Outlook rates: data/trends/holdup_rates.json (2021-2025).",
+      "description": "Trends page. templates/trends.html is filled by nflforecast/trends.py render(), which embeds page_data() as JSON. The page script draws four dumbbell charts, a By player / By pattern list, a team chart, a defense map and the player tray. Redesigned 2026-10-04 from the old six-card page. Written to reports/trends.html by write_rankings() on every report build. Served at /trends.html. Entertainment only. Outlook rates: data/trends/holdup_rates.json (2021-2025).",
       "uiElements": [
         {
           "id": "trends-wrap",
@@ -3013,7 +3013,7 @@
           "id": "trends-tray",
           "label": "Trends player tray",
           "kind": "overlay",
-          "description": "Tray from the right with every signal for one player or team. Shell and CSS are TRAY_CSS from nflprops/tray.py. Closes with the x, Esc or a click outside.",
+          "description": "Tray from the right with every signal for one player or team. Shell and CSS are TRAY_CSS from nflforecast/tray.py. Closes with the x, Esc or a click outside.",
           "locate": {
             "path": "templates/trends.html:424",
             "grep": "grep -n -F -- 'dataset.inspectId=\"trends-tray\"' templates/trends.html"
@@ -3094,8 +3094,8 @@
           "kind": "button",
           "description": "Star toggle (empty star unmarked, filled star marked) from the shared script scripts/marks.js. Marks are stored on the server (data/marks.json via /api/marks), so every page, origin and machine shows the same set. The key is season|week|player|stat. Beside the player name in the tray header, for the leg the tray opened on.",
           "locate": {
-            "path": "nflprops/tray.py:339",
-            "grep": "grep -n -F -- '\"mark-star-tray\"' nflprops/tray.py"
+            "path": "nflforecast/tray.py:339",
+            "grep": "grep -n -F -- '\"mark-star-tray\"' nflforecast/tray.py"
           }
         },
         {

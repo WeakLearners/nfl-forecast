@@ -63,7 +63,7 @@ LATEST_COMPLETE_SEASON = 2025
 TRAIN_SEASONS = list(range(2019, LATEST_COMPLETE_SEASON + 1))
 
 # Relative to this checkout, so a worktree run writes into the worktree and never into the live
-# checkout (the old fixed path wrote to ~/Code/nfl-props whichever copy ran the script).
+# checkout (the old fixed path wrote to ~/Code/nfl-forecast whichever copy ran the script).
 OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "shipping"
 OUT_DIR.mkdir(exist_ok=True)
 

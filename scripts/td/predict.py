@@ -2,7 +2,7 @@
 """Score an upcoming slate: who is most likely to score, and how confident.
 
 Retrains from data/td_train.parquet on every complete week strictly before
-the target, then calls nflprops.tdmodel.features() for the target week --
+the target, then calls nflforecast.tdmodel.features() for the target week --
 the same function that built every training row. No saved model artifact:
 fitting 52k rows takes a couple of seconds, and a pickle on disk is one more
 thing that can silently disagree with the code that made it.
@@ -21,7 +21,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from nflprops.tdmodel import features, design_matrix  # noqa: E402
+from nflforecast.tdmodel import features, design_matrix  # noqa: E402
 
 TRAIN = ROOT / "data" / "td_train.parquet"
 
@@ -40,7 +40,7 @@ def train_through(season, week):
 
 def book_probs(season, week):
     """FanDuel's de-vigged anytime-TD probability per player. Costs credits."""
-    from nflprops.odds import events, event_props, devig_yesno, name_key
+    from nflforecast.odds import events, event_props, devig_yesno, name_key
     ev = events()
     ev = ev[(ev.season == season) & (ev.week == week)] if "season" in ev.columns else ev
     frames = []
@@ -75,7 +75,7 @@ def main():
         f["conf"] = f["model_p"]
         f["basis"] = "model_only"
     else:
-        from nflprops.odds import name_key
+        from nflforecast.odds import name_key
         b = book_probs(args.season, args.week)
         f["player_key"] = f.full_name.map(name_key)
         f = f.merge(b, on="player_key", how="left")

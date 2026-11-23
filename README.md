@@ -112,7 +112,7 @@ the test harness.
 ## Layout
 
 ```
-nflprops/     ingest, leakage-safe features, projection (retired), odds,
+nflforecast/     ingest, leakage-safe features, projection (retired), odds,
               reliability ranking, Slack
 scripts/      build_db, check_db, score, validate_*, run_report
 launchd/      scheduled report agents

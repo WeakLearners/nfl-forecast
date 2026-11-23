@@ -134,7 +134,7 @@ def main():
         print("publish_report: no report_*.html files in reports/ -- nothing to publish", file=sys.stderr)
         sys.exit(1)
 
-    with tempfile.TemporaryDirectory(prefix="nflprops-publish-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="nflforecast-publish-") as tmp:
         site = Path(tmp)
         for f in all_reports:
             shutil.copy(f, site / f.name)

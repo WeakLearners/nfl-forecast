@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import floors as FL
+from nflforecast import floors as FL
 
 
 class FloorTests(unittest.TestCase):

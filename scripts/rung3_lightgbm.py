@@ -58,7 +58,7 @@ import lightgbm as lgb
 from rung2_ridge import (load, add_derived, build_design, SPECS,
                          TRAIN_SEASONS, VALIDATION_SEASONS)
 
-ROOT = Path.home() / "Code/nfl-props"
+ROOT = Path.home() / "Code/nfl-forecast"
 BASELINES = ROOT / "data/baselines.json"
 RUNG2 = ROOT / "data/rung2_ridge.json"
 OUT = ROOT / "data/rung3_lightgbm.json"

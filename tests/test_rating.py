@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import rating as R
+from nflforecast import rating as R
 
 STAT_COLS = ["attempts", "completions", "passing_yards", "carries", "rushing_yards",
              "targets", "receptions", "receiving_yards", "receiving_epa", "passing_epa",

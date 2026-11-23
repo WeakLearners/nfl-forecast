@@ -1,4 +1,4 @@
-"""Marks (nflprops/marks.py): key format and the POST validation. Uses a scratch file only."""
+"""Marks (nflforecast/marks.py): key format and the POST validation. Uses a scratch file only."""
 import json
 import os
 import pathlib
@@ -9,7 +9,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import marks as M
+from nflforecast import marks as M
 
 KEY = "2026|7|Jaxon Smith-Njigba|receiving_yards"
 

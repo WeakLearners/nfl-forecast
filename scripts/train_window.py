@@ -40,7 +40,7 @@ from sklearn.metrics import roc_auc_score, brier_score_loss
 
 from rung2_ridge import load, add_derived, build_design
 
-OUT = Path.home() / "Code/nfl-props/data/train_window.json"
+OUT = Path.home() / "Code/nfl-forecast/data/train_window.json"
 
 TEST_SEASON = 2025
 WINDOWS = {"A_through_2023": list(range(2019, 2024)),

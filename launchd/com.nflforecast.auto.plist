@@ -13,18 +13,18 @@
      that have no report yet. One Slack post per sitting. Idle runs cost
      no credits. The logic is in nflprops/schedule.py. -->
 <dict>
-  <key>Label</key><string>com.nflprops.auto</string>
+  <key>Label</key><string>com.nflforecast.auto</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/Sean/Code/nfl-props/.venv/bin/python</string>
-    <string>/Users/Sean/Code/nfl-props/scripts/run_reports.py</string>
+    <string>/Users/Sean/Code/nfl-forecast/.venv/bin/python</string>
+    <string>/Users/Sean/Code/nfl-forecast/scripts/run_reports.py</string>
     <string>auto</string>
     <string>--picks</string>
     <string>6</string>
   </array>
-  <key>WorkingDirectory</key><string>/Users/Sean/Code/nfl-props</string>
+  <key>WorkingDirectory</key><string>/Users/Sean/Code/nfl-forecast</string>
   <key>StartInterval</key><integer>1800</integer>
-  <key>StandardOutPath</key><string>/Users/Sean/Code/nfl-props/logs/auto.log</string>
-  <key>StandardErrorPath</key><string>/Users/Sean/Code/nfl-props/logs/auto.err</string>
+  <key>StandardOutPath</key><string>/Users/Sean/Code/nfl-forecast/logs/auto.log</string>
+  <key>StandardErrorPath</key><string>/Users/Sean/Code/nfl-forecast/logs/auto.err</string>
 </dict>
 </plist>

@@ -48,9 +48,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from nflprops.db import team_abbr_map  # noqa: E402
-from nflprops.odds import devig_yesno, event_props, name_key  # noqa: E402
-from nflprops.report import upcoming_events  # noqa: E402
-from nflprops.tdmodel import design_matrix, features  # noqa: E402
+from nflforecast.odds import devig_yesno, event_props, name_key  # noqa: E402
+from nflforecast.report import upcoming_events  # noqa: E402
+from nflforecast.tdmodel import design_matrix, features  # noqa: E402
 from predict import train_through  # noqa: E402
 from build_training_table import pregame_features  # noqa: E402
 from rung2_ridge import build_design  # noqa: E402

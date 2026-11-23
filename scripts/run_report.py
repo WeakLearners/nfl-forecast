@@ -24,10 +24,10 @@ Slates map to how the parlays get built:
 import sys, pathlib, json, urllib.request, time
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
-from nflprops import rank as K
-from nflprops.config import require
+from nflforecast import rank as K
+from nflforecast.config import require
 from nflprops.db import connect
-from nflprops.slack import post, section, header, divider
+from nflforecast.slack import post, section, header, divider
 
 SLATE = (sys.argv[1] if len(sys.argv) > 1 else "sunday").lower()
 

@@ -4,14 +4,14 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.nflprops.web</string>
+  <string>com.nflforecast.web</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/Sean/Code/nfl-props/.venv/bin/python</string>
-    <string>/Users/Sean/Code/nfl-props/scripts/serve_reports.py</string>
+    <string>/Users/Sean/Code/nfl-forecast/.venv/bin/python</string>
+    <string>/Users/Sean/Code/nfl-forecast/scripts/serve_reports.py</string>
   </array>
   <key>WorkingDirectory</key>
-  <string>/Users/Sean/Code/nfl-props</string>
+  <string>/Users/Sean/Code/nfl-forecast</string>
   <key>EnvironmentVariables</key>
   <dict>
     <key>NFLPROPS_WEB_PORT</key>
@@ -28,6 +28,6 @@
   <key>StandardOutPath</key>
   <string>/dev/null</string>
   <key>StandardErrorPath</key>
-  <string>/Users/Sean/Code/nfl-props/logs/web.err</string>
+  <string>/Users/Sean/Code/nfl-forecast/logs/web.err</string>
 </dict>
 </plist>

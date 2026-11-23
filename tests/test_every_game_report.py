@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import run_reports
-from nflprops import report as RP
+from nflforecast import report as RP
 
 E = types.SimpleNamespace(id="e1", away_team="Away Team", home_team="Home Team",
                           et=pd.Timestamp("2026-11-12 20:15", tz="America/New_York"))
@@ -42,7 +42,7 @@ class EveryGameReport(unittest.TestCase):
         with mock.patch.object(RP, "build", **bkw) as b, \
              mock.patch.object(RP, "render", side_effect=fake_render), \
              mock.patch.object(RP, "report_path", return_value=out), \
-             mock.patch("nflprops.slack.post", return_value="ok") as post:
+             mock.patch("nflforecast.slack.post", return_value="ok") as post:
             item, _ = run_reports.build_game(RP, E, 2026, 10, "WAS", "NYG", 6, False,
                                              lines=lines, rem="1")
         return item, out, seen, b, post

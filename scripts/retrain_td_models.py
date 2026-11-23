@@ -33,13 +33,13 @@ it, never looks at it.
 THIS IS A RESEARCH-ARCHITECTURE ARTIFACT, NOT YET A LIVE ONE. It trains on
 `training_rows` in features.db, which scripts/build_training_table.py builds
 only from games that have already been played (see that script's `load()`).
-There is no equivalent of nflprops/tdmodel.py's features(season, week) for
+There is no equivalent of nflforecast/tdmodel.py's features(season, week) for
 this design matrix -- no code path that can build one of these rows for a
 game that has not been played yet. So this script produces a real, versioned,
 reusable model artifact, and that artifact answers "what does the calibrated
 rushing-TD model say about a played week" -- but nothing currently serves its
 output into the live report. The live report's own touchdown badge is a
-SEPARATE system (nflprops/tdmodel.py + scripts/td/), built on a different,
+SEPARATE system (nflforecast/tdmodel.py + scripts/td/), built on a different,
 combined anytime-TD target that #27 never tested and this script does not
 touch. Wiring THIS artifact into a live slate would require building that
 missing pre-game feature function first -- new scope, not part of #27.
@@ -70,7 +70,7 @@ from rung2_ridge import load, add_derived, build_design
 LATEST_COMPLETE_SEASON = 2025          # bump by hand once a season finishes
 TRAIN_SEASONS = list(range(2019, LATEST_COMPLETE_SEASON + 1))
 
-OUT_DIR = Path.home() / "Code/nfl-props/data/shipping"
+OUT_DIR = Path.home() / "Code/nfl-forecast/data/shipping"
 OUT_DIR.mkdir(exist_ok=True)
 
 PARAMS = dict(objective="binary", n_estimators=300, learning_rate=0.05,

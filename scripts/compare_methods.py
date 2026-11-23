@@ -7,9 +7,9 @@ can actually separate the two methods; a single Week 1 slate cannot.
 import sys, pathlib, io, contextlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd, numpy as np
-from nflprops import histodds as H, rank as K
+from nflforecast import histodds as H, rank as K
 from nflprops.db import connect
-from nflprops.odds import name_key
+from nflforecast.odds import name_key
 
 SNAPS = [("2025-10-12T16:45:00Z", 2025, 6),
          ("2025-11-09T16:45:00Z", 2025, 10),

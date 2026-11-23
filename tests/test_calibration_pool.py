@@ -7,7 +7,7 @@ from unittest import mock
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import calibration as CAL
+from nflforecast import calibration as CAL
 
 
 def leg(rung, week=8):
@@ -34,8 +34,8 @@ class FitPoolTests(unittest.TestCase):
 class RescoreTests(unittest.TestCase):
     def test_rescored_leg_takes_new_mu_sd_and_probability(self):
         import pandas as pd
-        from nflprops import rescored as RS
-        from nflprops.odds import name_key
+        from nflforecast import rescored as RS
+        from nflforecast.odds import name_key
         d = pd.DataFrame([{"season": 2026, "week": 3, "player": "A B", "stat": "receptions", "mu": 5.0, "sd": 1.0, "actual": 6}])
         ix = d.assign(pk=d.player.map(name_key)).set_index(["week", "pk", "stat"])
         legs = [{"p": "A B", "s": "receptions", "week": 3, "season": 2026, "line": 5.0, "mp": 0.9, "mp_raw": 0.9, "bp": 0.6, "hit": True},

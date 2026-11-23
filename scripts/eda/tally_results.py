@@ -38,9 +38,9 @@ import numpy as np
 from scipy.stats import rankdata
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
-from nflprops.config import ROOT  # noqa: E402
+from nflforecast.config import ROOT  # noqa: E402
 from nflprops.db import DB_PATH  # noqa: E402
-from nflprops.odds import name_key  # noqa: E402
+from nflforecast.odds import name_key  # noqa: E402
 
 REPORTS = ROOT / "reports"
 NAME = re.compile(r"report_(\d{4})_w(\d+)_([A-Z]+)-([A-Z]+)\.html$")

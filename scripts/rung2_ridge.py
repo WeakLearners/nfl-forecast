@@ -53,7 +53,7 @@ from sklearn.linear_model import Ridge, RidgeCV
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path.home() / "Code/nfl-props"
+ROOT = Path.home() / "Code/nfl-forecast"
 DB = ROOT / "data/features.db"
 BASELINES = ROOT / "data/baselines.json"
 OUT = ROOT / "data/rung2_ridge.json"

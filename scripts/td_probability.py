@@ -47,7 +47,7 @@ from sklearn.metrics import roc_auc_score, brier_score_loss
 
 from rung2_ridge import load, add_derived, build_design, TRAIN_SEASONS, VALIDATION_SEASONS
 
-OUT = Path.home() / "Code/nfl-props/data/td_probability.json"
+OUT = Path.home() / "Code/nfl-forecast/data/td_probability.json"
 
 PARAMS = dict(objective="binary", n_estimators=300, learning_rate=0.05,
               num_leaves=31, min_child_samples=50, subsample=0.8, subsample_freq=1,

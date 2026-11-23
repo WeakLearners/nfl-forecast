@@ -1,4 +1,4 @@
-"""Defense rankings (nflprops/defense_rank.py): 32 teams, ranks 1-32, rank 1 = least allowed."""
+"""Defense rankings (nflforecast/defense_rank.py): 32 teams, ranks 1-32, rank 1 = least allowed."""
 import pathlib
 import sys
 import unittest
@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import defense_rank as D
+from nflforecast import defense_rank as D
 
 
 def synthetic():

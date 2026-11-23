@@ -9,6 +9,6 @@ rewritten, so what was known before a kickoff can always be read back.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from nflprops import weather as W
+from nflforecast import weather as W
 d = W.fetch(within_hours=6 if "--near" in sys.argv else None)
 print(len(d), "rows;", d["kind"].value_counts().to_dict())

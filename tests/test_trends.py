@@ -1,4 +1,4 @@
-"""Hold-up rates and the outlook label rule (nflprops/trends.py)."""
+"""Hold-up rates and the outlook label rule (nflforecast/trends.py)."""
 import pathlib
 import sys
 import unittest
@@ -8,7 +8,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from nflprops import trends as T
+from nflforecast import trends as T
 
 
 def frame(ent, vals, season=2023, pos="WR", vol=5.0):

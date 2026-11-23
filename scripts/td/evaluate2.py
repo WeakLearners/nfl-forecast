@@ -28,7 +28,7 @@ from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from nflprops.tdmodel import design_matrix  # noqa: E402
+from nflforecast.tdmodel import design_matrix  # noqa: E402
 
 TRAIN = ROOT / "data" / "td_train.parquet"
 TEST_SEASONS = [2021, 2022, 2023, 2024, 2025]

@@ -7,7 +7,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
-from nflprops import config as C, credits as CR, report as RP
+from nflforecast import config as C, credits as CR, report as RP
 
 PAYLOAD = {"bookmakers": [{"markets": [{"key": "player_pass_yds_alternate", "outcomes": [
     {"name": "Over", "description": "A Player", "point": 200.5, "price": -150}]}]}]}
@@ -49,8 +49,8 @@ class BoardReuse(unittest.TestCase):
 
     def test_board_with_no_lines_is_not_reused(self):
         self.save(10, {"bookmakers": []})
-        with mock.patch("nflprops.report.require", return_value="k"), \
-             mock.patch("nflprops.credits.fetch", return_value=(None, 100)) as f:
+        with mock.patch("nflforecast.report.require", return_value="k"), \
+             mock.patch("nflforecast.credits.fetch", return_value=(None, 100)) as f:
             RP.event_lines("abc", season=2026, week=10, teams=["CAR", "NO"])
         f.assert_called_once()
 

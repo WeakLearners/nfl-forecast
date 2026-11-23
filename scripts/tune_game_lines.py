@@ -3,7 +3,7 @@
 import itertools, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
-from nflprops import gamelines as G
+from nflforecast import gamelines as G
 
 g = G.load_games()
 g = g[g["season"] <= 2025]

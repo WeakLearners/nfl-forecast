@@ -28,8 +28,8 @@ sys.path.insert(0, str(ROOT))
 import pandas as pd
 
 from nflprops.db import connect
-from nflprops.odds import MARKETS, name_key
-from nflprops.histodds import ALT_MARKETS, HIST
+from nflforecast.odds import MARKETS, name_key
+from nflforecast.histodds import ALT_MARKETS, HIST
 
 # The three pre-kickoff Sundays the project already paid for. 16:45Z is 12:45pm
 # ET, fifteen minutes before the 1pm games -- the prices a bettor could actually

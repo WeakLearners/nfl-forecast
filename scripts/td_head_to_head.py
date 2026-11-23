@@ -3,7 +3,7 @@
 walk-forward on 2019-2025 only. 2026 is never touched -- sealed holdout.
 
 TARGETS TURNED OUT TO BE THE SAME EVENT. The task that ordered this eval
-assumed nflprops.tdmodel's target might include fumble-return or defensive
+assumed nflforecast.tdmodel's target might include fumble-return or defensive
 scores. It does not: tdmodel.labels() is (rushing_tds + receiving_tds) > 0,
 identical to what 1 - (1-p_rush)*(1-p_rec) approximates from the Phase 3
 side. So no population restriction was needed to make the targets agree --
@@ -18,7 +18,7 @@ season, TEST_SEASONS 2021-2025, train strictly before each test season,
 refit every season, brier/logloss/AUC/top1 + a shuffled-label floor per
 season, and a final-season calibration table.
 
-OLD: nflprops.tdmodel.design_matrix() + features(), same
+OLD: nflforecast.tdmodel.design_matrix() + features(), same
 HistGradientBoostingClassifier params as evaluate2.py, trained on
 td_train.parquet rows only (roster universe).
 
@@ -44,7 +44,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from nflprops.tdmodel import design_matrix  # noqa: E402
+from nflforecast.tdmodel import design_matrix  # noqa: E402
 from rung2_ridge import load as load_training_rows, add_derived, build_design  # noqa: E402
 
 TEST_SEASONS = [2021, 2022, 2023, 2024, 2025]

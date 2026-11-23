@@ -14,18 +14,18 @@
      write only replaces the current season, so 2019-2025 is untouched.
 
      This is the data pull only. The graded write-ups stay on
-     com.nflprops.week, Tuesday at 09:00, once snap counts are published. -->
+     com.nflforecast.week, Tuesday at 09:00, once snap counts are published. -->
 <dict>
-  <key>Label</key><string>com.nflprops.poll</string>
+  <key>Label</key><string>com.nflforecast.poll</string>
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/Sean/Code/nfl-props/.venv/bin/python</string>
-    <string>/Users/Sean/Code/nfl-props/scripts/build_db.py</string>
+    <string>/Users/Sean/Code/nfl-forecast/.venv/bin/python</string>
+    <string>/Users/Sean/Code/nfl-forecast/scripts/build_db.py</string>
     <string>current</string>
   </array>
-  <key>WorkingDirectory</key><string>/Users/Sean/Code/nfl-props</string>
+  <key>WorkingDirectory</key><string>/Users/Sean/Code/nfl-forecast</string>
   <key>StartInterval</key><integer>1800</integer>
-  <key>StandardOutPath</key><string>/Users/Sean/Code/nfl-props/logs/poll.log</string>
-  <key>StandardErrorPath</key><string>/Users/Sean/Code/nfl-props/logs/poll.err</string>
+  <key>StandardOutPath</key><string>/Users/Sean/Code/nfl-forecast/logs/poll.log</string>
+  <key>StandardErrorPath</key><string>/Users/Sean/Code/nfl-forecast/logs/poll.err</string>
 </dict>
 </plist>

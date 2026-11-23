@@ -2,7 +2,7 @@
 """Post the market-validation verdict to Slack."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from nflprops.slack import post, section, header, divider
+from nflforecast.slack import post, section, header, divider
 
 Q1 = """```
 stat                n   model    line   winner

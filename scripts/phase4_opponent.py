@@ -61,7 +61,7 @@ from sklearn.metrics import brier_score_loss, roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path.home() / "Code/nfl-props"
+ROOT = Path.home() / "Code/nfl-forecast"
 LIVE_DB = ROOT / "data/nflprops.db"
 FEATURES_DB = ROOT / "data/features.db"
 BASELINES = ROOT / "data/baselines.json"
