@@ -39,13 +39,32 @@ MAP = os.path.join(BASE, "docs", "nfl-props-frontend-map.json")
 # inspector-mode skill, assets/inspector-kit.js) plus this app's settings.
 # Never edit inspector-kit.js here. Copy the new version from the skill.
 INSPECTOR = os.path.join(BASE, "scripts", "inspector-kit.js")
+# The ticket tool address is private config, never tracked code. It comes from the
+# NFLFORECAST_TICKET_URL env var, or from the first line of data/ticket_url.txt
+# (gitignored). With neither, the kit points at a local route that answers
+# "ticket address not set", so Add ticket fails with a clear message.
+TICKET_URL_FILE = os.path.join(BASE, "data", "ticket_url.txt")
+TICKET_UNSET_PATH = "/_ticket-not-set"
+
+
+def ticket_url():
+    url = os.environ.get("NFLFORECAST_TICKET_URL", "").strip()
+    if not url:
+        try:
+            with open(TICKET_URL_FILE, encoding="utf-8") as fh:
+                url = fh.readline().strip()
+        except OSError:
+            url = ""
+    return url or TICKET_UNSET_PATH
+
+
 INSPECTOR_INIT = """
 window.InspectorKit.create({
   mapUrl: "/_frontend-map.json",
   storageKey: "nflprops.inspector.on",
   repo: "the nfl-props repo",
   button: document.querySelector(".sn-right") || "float",
-  tickets: { url: "https://seans-mac-mini.tail4b4f99.ts.net:8793/api/tickets", app: "nfl-props" },
+  tickets: { url: __TICKET_URL__, app: "nfl-props" },
   theme: {
     accent: "var(--accent, #eb6834)", bg: "var(--surface, #fcfcfb)", fg: "var(--ink, #14140f)",
     muted: "var(--ink-3, #84827a)", border: "var(--line, #e2e0d9)",
@@ -2484,7 +2503,8 @@ class Handler(SimpleHTTPRequestHandler):
             return
 
         if path == "/_inspector.js":
-            self._send(open(INSPECTOR, "rb").read() + INSPECTOR_INIT.encode(),
+            init = INSPECTOR_INIT.replace("__TICKET_URL__", json.dumps(ticket_url()))
+            self._send(open(INSPECTOR, "rb").read() + init.encode(),
                        "application/javascript; charset=utf-8")
             return
         if path == "/_marks.js":
@@ -2587,7 +2607,20 @@ class Handler(SimpleHTTPRequestHandler):
     do_HEAD = do_GET
 
     def do_POST(self):
-        """The one write route: set or clear a mark. Nothing else is writable."""
+        """The one write route: set or clear a mark. Nothing else is writable.
+
+        The ticket-not-set route writes nothing. It only answers the kit's POST
+        with a clear error when no ticket address is configured."""
+        if self.path == TICKET_UNSET_PATH:
+            body = json.dumps({"error": "ticket address not set"}).encode()
+            self.send_response(503)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            self.close_connection = True
+            return
         if self.path != "/api/marks":
             self.send_error(404)
             return

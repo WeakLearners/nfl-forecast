@@ -48,3 +48,6 @@ data/credits.json
 data/credit_log.csv
 data/events_cache.json
 data/floor_graded.csv
+
+# Private ticket tool address (scripts/serve_reports.py ticket_url)
+data/ticket_url.txt
