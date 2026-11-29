@@ -20,6 +20,11 @@ GOLD = json.loads((ROOT / "tests" / "fixtures" / "w7_new_rows.json").read_text()
 KEYS = ("mu", "sd", "pe", "sp", "role", "tm", "vs", "def", "app")
 
 
+# The build reads the live database, and the data source revises old games. The test passed on
+# 2026-11-24. On 2026-11-28 some defense factors differed by 0.01 and one sd by 0.1, with no code
+# change. These two keys may move by one rounding step. All other keys must match exactly.
+STEP = {"def": 0.01, "sd": 0.1}
+
 _REAL_SCALE_PATH = ES.SCALE_PATH
 
 
@@ -42,7 +47,10 @@ class NewPathRows(unittest.TestCase):
             for g in gold:
                 r = got[(g["p"], g["s"])]
                 for k in KEYS:
-                    self.assertEqual(r[k], g[k], (game, g["p"], g["s"], k))
+                    if k in STEP and r[k] is not None and g[k] is not None:
+                        self.assertAlmostEqual(r[k], g[k], delta=STEP[k] * 1.01, msg=(game, g["p"], g["s"], k))
+                    else:
+                        self.assertEqual(r[k], g[k], (game, g["p"], g["s"], k))
                 # the displayed window: sd (68% basis) rescaled to the 50% window, same mu
                 f = ES.sd_scale_display()[g["s"]] / ES.sd_scale()[g["s"]]
                 self.assertEqual(r["w"], 50)

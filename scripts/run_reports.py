@@ -6,7 +6,9 @@ Usage: run_reports.py [thursday|sunday|snf|mnf|auto] [--picks 6] [--dry]
 
 `auto` is the scheduled mode (launchd, every 30 minutes). It builds a report
 for every game whose sitting kicks off within 3 hours and has no report yet,
-whatever the weekday or hour, and posts one Slack message per sitting.
+whatever the weekday or hour, and posts one Slack message per sitting. At the
+end of each pass, also a pass that failed, it sends one Slack alert for each
+game that starts in 30 minutes or less and has no recorded post.
 The fixed slate names stay for manual runs.
 
 One HTML report per game lands in reports/ (--dry writes nothing: no HTML, no
@@ -210,6 +212,71 @@ def write_td_markers(season, week, run=None):
         return False
 
 
+def record_posted(st, items, now):
+    """Note which games went into a Slack post (read by the missed-post check)."""
+    st.setdefault("posted_games", {}).update(
+        {it["tk"]: now.isoformat() for it in items if it.get("tk")})
+
+
+def games_near(con_fn, now):
+    """Games from the schedules table around `now`: tk, away, home, ct (UTC).
+    Uses no network, so it works when the odds API or a download fails."""
+    day = now.tz_convert("America/New_York").normalize()
+    span = [f"{day + pd.Timedelta(days=d):%Y-%m-%d}" for d in (-1, 1)]
+    with con_fn() as con:
+        s = pd.read_sql_query(
+            "SELECT season, week, gameday, gametime, away_team, home_team FROM schedules "
+            "WHERE gameday BETWEEN ? AND ? AND gametime IS NOT NULL", con, params=span)
+    rows = [dict(tk=game_key(int(r.season), int(r.week), r.away_team, r.home_team),
+                 away=r.away_team, home=r.home_team,
+                 ct=pd.Timestamp(f"{r.gameday} {r.gametime}",
+                                 tz="America/New_York").tz_convert("UTC"))
+            for r in s.itertuples()]
+    return pd.DataFrame(rows, columns=["tk", "away", "home", "ct"])
+
+
+def check_missed(dry, start, now=None):
+    """Send one Slack alert for each game that starts soon with no recorded post.
+
+    Never raises, so it cannot hide the error of the pass that ran before it.
+    An alert is recorded only after Slack accepts it, so a refused alert is
+    tried again on the next pass. A dry run sends and writes nothing."""
+    try:
+        from nflforecast import schedule as SC
+        from nflforecast.db import connect
+        from nflforecast.slack import post
+        now = now if now is not None else pd.Timestamp.now(tz="UTC")
+        record = STATE.with_name("missed_alerts.json")
+        try:
+            alerted = json.loads(record.read_text())
+        except FileNotFoundError:
+            alerted = {}
+        except ValueError as ex:
+            sys.stderr.write(f"!!! missed-post record unreadable, starting again: {ex}\n")
+            alerted = {}
+        due = SC.missed_posts(games_near(connect, now), start, now, load_state(), alerted)
+        for g in due.itertuples():
+            et = g.ct.tz_convert("America/New_York")
+            msg = (f"NOT POSTED: {g.away}@{g.home}, kickoff {et:%a %-I:%M %p ET}. "
+                   "There is no recorded Slack post for this report.")
+            if dry:
+                print(f"[dry] would alert: {msg}")
+                continue
+            try:
+                post(text=f":rotating_light: nfl-props {msg}")
+            except Exception as ex:  # noqa: BLE001 -- try the other games too
+                sys.stderr.write(f"!!! missed-post alert for {g.away}@{g.home} failed: {ex}\n")
+                continue
+            print(f"!!! alert sent: {msg}")
+            alerted[g.tk] = now.isoformat()
+            record.parent.mkdir(exist_ok=True)
+            tmp = record.with_suffix(".tmp")
+            tmp.write_text(json.dumps(alerted, indent=1))
+            tmp.replace(record)
+    except Exception as ex:  # noqa: BLE001
+        sys.stderr.write(f"!!! MISSED-POST CHECK FAILED: {type(ex).__name__}: {ex}\n")
+
+
 def auto(N_PICKS, DRY):
     """One scheduled pass. Quiet (and free) when nothing is due."""
     from nflforecast import report as RP, schedule as SC
@@ -279,6 +346,7 @@ def auto(N_PICKS, DRY):
                 title = f"Production ranges (late) — {season} W{week} · {sit.et.min():%a %-I:%M %p} ET".upper()
                 print(post(blocks=digest_blocks(fresh, title, rem),
                            text=f"Production ranges — W{week} {key} late"))
+                record_posted(st, fresh, now)
             if wrote and not DRY:
                 save_state(st)
             continue
@@ -293,6 +361,7 @@ def auto(N_PICKS, DRY):
                            text=f"Production ranges — W{week} {key}"))
                 st["posted"][key] = now.isoformat()
                 pids.update({i: key for i in sit.id})
+                record_posted(st, ready, now)
         else:
             print(f"sitting {key}: {len(ready)}/{len(sit)} ready, waiting")
         if not DRY:
@@ -378,7 +447,11 @@ def main():
         return type(d)(sys.argv[sys.argv.index(f) + 1]) if f in sys.argv else d
     N_PICKS, DRY = arg("--picks", 6), "--dry" in sys.argv
     if SLATE == "auto":
-        return auto(N_PICKS, DRY)
+        start = pd.Timestamp.now(tz="UTC")
+        try:
+            return auto(N_PICKS, DRY)
+        finally:
+            check_missed(DRY, start)  # also after a failed build or post
     if SLATE == "backfill-board":
         return backfill_board(sys.argv[2], N_PICKS)
     if SLATE == "backfill":

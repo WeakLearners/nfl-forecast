@@ -34,6 +34,7 @@ data/boards/
 data/shipping/*.pkl
 data/ratings/*.parquet
 data/report_state.json
+data/missed_alerts.json
 .DS_Store
 
 # Site-wide recommendation marks (server-side state, per machine)

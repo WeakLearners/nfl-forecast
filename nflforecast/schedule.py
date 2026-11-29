@@ -14,6 +14,7 @@ SITTING_GAP_MIN = 60  # kickoffs <= 60 min apart share one sitting
 # window (London 9:30 AM, SNF 8:20 PM) and every other day keep the gap rule.
 SUNDAY_PM_START_H, SUNDAY_PM_END_H = 12, 17
 HOLD_MIN = 45        # post a partial sitting when kickoff is <= 45 min away
+ALERT_MIN = 30       # alert when kickoff is <= 30 min away and there is no post
 
 
 def _sunday_pm(t):
@@ -96,3 +97,33 @@ def should_post(n_games, n_ready, start, now, hold_min=HOLD_MIN):
     if n_ready == 0:
         return False
     return n_ready >= n_games or (start - now) <= pd.Timedelta(minutes=hold_min)
+
+
+def posted_games(state):
+    """Game keys (season:week:away@home) that have a recorded Slack post.
+
+    `posted_games` lists the games that went into a post. State written before
+    that record existed counts a built game as posted when its event id is in
+    `posted_ids`. `posted_ids` alone is not enough: it holds every game of a
+    posted sitting, also a game that was never built.
+    """
+    ids = state.get("posted_ids", {})
+    old = {g["tk"] for i, g in state.get("games", {}).items() if i in ids and g.get("tk")}
+    return old | set(state.get("posted_games", {}))
+
+
+def missed_posts(games, start, now, state, alerted, window_min=ALERT_MIN):
+    """Games that need a "not posted" alert.
+
+    games    DataFrame with columns tk (game key) and ct (kickoff, tz-aware)
+    start    when this pass started. A game that kicked off during the pass counts
+    now      when the check runs
+    state    the report state (see posted_games)
+    alerted  game keys that already had an alert
+    Returns the rows that kick off after `start` and no later than
+    `window_min` minutes after `now`, with no post and no earlier alert.
+    """
+    if games.empty:
+        return games
+    due = (games.ct > start) & (games.ct <= now + pd.Timedelta(minutes=window_min))
+    return games[due & ~games.tk.isin(posted_games(state) | set(alerted))].sort_values("ct")
