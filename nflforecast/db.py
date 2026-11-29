@@ -1,4 +1,5 @@
 """SQLite store. One file, no server, trivially backed up and inspected."""
+import json
 import sqlite3
 from contextlib import contextmanager
 
@@ -59,6 +60,68 @@ def write_table(df, name, con, seasons=None):
     return len(df)
 
 
+# Local copy of the team names, so that a GitHub fault cannot stop a report run.
+# File names inside DATA_DIR (both gitignored).
+TEAMS_FILE = "team_names.json"
+# Written by scripts/run_reports.py after its "no team names" Slack alert.
+TEAMS_ALERT_FILE = "team_names_alert.json"
+# A --dry run sets this False: it then saves no copy and removes no alert record.
+SAVE_TEAM_COPY = True
+
+
+class TeamNamesError(RuntimeError):
+    """No saved copy of the team names, and the download failed.
+
+    Not an OSError on purpose: report.upcoming_events() treats an OSError as
+    an odds API fault and would try the schedules table again."""
+
+
+def _read_team_copy():
+    """Saved [team_name, team_abbr] pairs, or [] when there is no readable copy."""
+    try:
+        pairs = json.loads((DATA_DIR / TEAMS_FILE).read_text())
+        return [(n, a) for n, a in pairs if isinstance(n, str) and isinstance(a, str)]
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, TypeError) as ex:
+        print(f"  ! saved team names unreadable: {ex}")
+        return []
+
+
+def _save_team_copy(pairs):
+    """Never raises: a report run matters more than the copy."""
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        path = DATA_DIR / TEAMS_FILE
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(pairs, indent=1))
+        tmp.replace(path)
+    except OSError as ex:
+        print(f"  ! could not save the team names: {ex}")
+
+
+def _download_team_pairs():
+    import nflreadpy as nfl
+    t = nfl.load_teams().to_pandas()
+    return [(str(n), str(a)) for n, a in zip(t.team_name, t.team_abbr)]
+
+
+def _live_rows(pairs, live):
+    return [(n, a) for n, a in pairs if a in live]
+
+
+def _duplicates(rows):
+    names = [n for n, _ in rows]
+    return sorted({n for n in names if names.count(n) > 1})
+
+
+def _is_good(pairs, live, needed):
+    """Usable without a download: one abbr for each name, and a name for every
+    team that has a game still to play."""
+    rows = _live_rows(pairs, live)
+    return bool(rows) and not _duplicates(rows) and needed <= {a for _, a in rows}
+
+
 def team_abbr_map():
     """Full team name -> the abbreviation this database actually uses.
 
@@ -73,18 +136,44 @@ def team_abbr_map():
 
     So the schedules table decides, not the teams table. Any abbreviation the
     schedule has never used is dropped before the dict is built. That kills
-    LAR, STL, SD and OAK on its own and needs no hand-kept alias list.
+    LAR, STL and SD on its own and needs no hand-kept alias list.
+
+    The names come from a saved copy (data/team_names.json). They are
+    downloaded only when there is no good copy, and a good download is saved.
+    The copy holds every downloaded row; the schedule filter runs on each read.
+    If the download fails, an older copy is still used. With no copy at all,
+    TeamNamesError is raised.
     """
-    import nflreadpy as nfl
     with connect() as con:
         live = {r[0] for r in con.execute(
             "SELECT away_team FROM schedules UNION SELECT home_team FROM schedules")}
-    t = nfl.load_teams().to_pandas()
-    t = t[t.team_abbr.isin(live)]
-    dupes = t.team_name.value_counts()
-    dupes = sorted(dupes[dupes > 1].index)
+        needed = {r[0] for r in con.execute(
+            "SELECT away_team FROM schedules WHERE gameday >= date('now', '-1 day') "
+            "UNION SELECT home_team FROM schedules WHERE gameday >= date('now', '-1 day')")}
+    pairs = _read_team_copy()
+    if not _is_good(pairs, live, needed):
+        try:
+            pairs_new = _download_team_pairs()
+        except Exception as ex:  # noqa: BLE001 -- network, server or format fault
+            if not _live_rows(pairs, live):
+                raise TeamNamesError(
+                    "no saved copy of the team names, and the download failed "
+                    f"({type(ex).__name__}: {ex})") from ex
+            print(f"  ! team names download failed, using the older saved copy: {ex}")
+        else:
+            pairs = pairs_new
+            if SAVE_TEAM_COPY and _is_good(pairs, live, needed):
+                _save_team_copy(pairs)
+    rows = _live_rows(pairs, live)
+    dupes = _duplicates(rows)
     if dupes:
         # Loud on purpose. A silent last-row-wins is exactly what caused the
         # bug this function exists to prevent, and it cost a whole report.
         raise ValueError(f"team name maps to more than one live abbr: {dupes}")
-    return dict(zip(t.team_name, t.team_abbr))
+    if rows and SAVE_TEAM_COPY:
+        # The names are available again, so a later outage alerts again.
+        try:
+            (DATA_DIR / TEAMS_ALERT_FILE).unlink(missing_ok=True)
+        except OSError:
+            pass
+    return dict(rows)

@@ -7,7 +7,7 @@ one posted at 7am. Everything renders from templates/report.html.
 
 Usage: make_report.py SEASON WEEK TEAM_A,TEAM_B [--picks 6] [--target -300] [--dry] [--rung]
 
---dry builds and prints the shortlist but writes nothing: no HTML, no saved board.
+--dry builds and prints the shortlist but writes nothing: no HTML, no saved board,\nno saved team names.
 --rung forces the rung choice on for a week before 8 (a dry run of the new rule).
 """
 import sys, pathlib
@@ -23,9 +23,11 @@ def arg(f, d):
 
 def main():
     from nflforecast import report as RP
+    from nflforecast import db as DB
     from nflforecast.db import team_abbr_map
 
     n_picks, target, dry = arg("--picks", 6), arg("--target", -300), "--dry" in sys.argv
+    DB.SAVE_TEAM_COPY = not dry
     if len(TEAMS) != 2:
         sys.exit("TEAM_A,TEAM_B must name exactly two teams")
 

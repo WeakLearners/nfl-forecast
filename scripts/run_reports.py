@@ -12,7 +12,7 @@ game that starts in 30 minutes or less and has no recorded post.
 The fixed slate names stay for manual runs.
 
 One HTML report per game lands in reports/ (--dry writes nothing: no HTML, no
-saved board, no Slack post). Slack gets a single digest with
+saved board, no saved team names, no Slack post). Slack gets a single digest with
 each game's shortlist -- one message per slate, not one per game, because a
 13-game Sunday would otherwise bury the channel.
 
@@ -277,6 +277,31 @@ def check_missed(dry, start, now=None):
         sys.stderr.write(f"!!! MISSED-POST CHECK FAILED: {type(ex).__name__}: {ex}\n")
 
 
+def alert_team_names(why, dry, now=None):
+    """One Slack alert for each outage: no saved team names and no download.
+
+    The record is written only after Slack accepts the alert. A later pass that
+    gets the team names removes it (nflforecast/db.py). Never raises, so the
+    real error still reaches the log."""
+    try:
+        from nflforecast import db
+        from nflforecast.slack import post
+        record = db.DATA_DIR / db.TEAMS_ALERT_FILE
+        if record.exists():
+            return
+        msg = f"STEP FAILED: the report job cannot run: {why}"
+        if dry:
+            print(f"[dry] would alert: {msg}")
+            return
+        post(text=f":rotating_light: nfl-props {msg}")
+        print(f"!!! alert sent: {msg}")
+        now = now if now is not None else pd.Timestamp.now(tz="UTC")
+        record.parent.mkdir(parents=True, exist_ok=True)
+        record.write_text(json.dumps({"alerted": now.isoformat(), "why": str(why)}))
+    except Exception as ex:  # noqa: BLE001
+        sys.stderr.write(f"!!! team names alert failed: {type(ex).__name__}: {ex}\n")
+
+
 def auto(N_PICKS, DRY):
     """One scheduled pass. Quiet (and free) when nothing is due."""
     from nflforecast import report as RP, schedule as SC
@@ -446,10 +471,16 @@ def main():
     def arg(f, d):
         return type(d)(sys.argv[sys.argv.index(f) + 1]) if f in sys.argv else d
     N_PICKS, DRY = arg("--picks", 6), "--dry" in sys.argv
+    from nflforecast import db as DB
+    DB.SAVE_TEAM_COPY = not DRY
     if SLATE == "auto":
+        from nflforecast.db import TeamNamesError
         start = pd.Timestamp.now(tz="UTC")
         try:
             return auto(N_PICKS, DRY)
+        except TeamNamesError as ex:
+            alert_team_names(ex, DRY)
+            raise
         finally:
             check_missed(DRY, start)  # also after a failed build or post
     if SLATE == "backfill-board":

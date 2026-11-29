@@ -35,6 +35,11 @@ data/shipping/*.pkl
 data/ratings/*.parquet
 data/report_state.json
 data/missed_alerts.json
+
+# Saved team names and its alert record (nflforecast/db.py team_abbr_map)
+data/team_names.json
+data/team_names.tmp
+data/team_names_alert.json
 .DS_Store
 
 # Site-wide recommendation marks (server-side state, per machine)
