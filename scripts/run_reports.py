@@ -18,12 +18,128 @@ each game's shortlist -- one message per slate, not one per game, because a
 
 Note: a scheduled job cannot publish to claude.ai. The HTML is written to disk;
 publishing it as an artifact is a manual step.
+
+In `auto` mode each line of both logs starts with the Eastern date and time, and
+each pass writes one start line and one end line (log_stamp, timed_pass).
 """
-import sys, pathlib, json
+import sys, pathlib, json, atexit, os, re, time
+from datetime import datetime
 from html import escape as html_escape
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+SECRET_NAMES = ("ODDS_API_KEY", "SLACK_WEBHOOK_URL")
+SECRET_PATTERNS = (
+    (re.compile(r"(apiKey=)[^&\s\"']+", re.I), r"\1<hidden>"),
+    (re.compile(r"(hooks\.slack\.com/services/)[^\s\"']+"), r"\1<hidden>"),
+    # a Slack error from urllib3 or requests names the path without the host
+    (re.compile(r"(/services/)T[A-Z0-9]+/[^\s\"']+"), r"\1<hidden>"),
+)
+
+
+def hide_secrets(text):
+    """The text with the odds API key and the Slack webhook taken out."""
+    for name in SECRET_NAMES:
+        val = os.environ.get(name, "").strip()
+        if val:
+            text = text.replace(val, "<hidden>")
+    for pattern, repl in SECRET_PATTERNS:
+        text = pattern.sub(repl, text)
+    return text
+
+
+class _Stamped:
+    """A text stream that writes whole lines, each with its time in front.
+
+    A part line waits for its newline, so that a secret split across two
+    writes is still found. flush() leaves the part line in place."""
+
+    def __init__(self, stream):
+        self._stream, self._part = stream, ""
+
+    def write(self, text):
+        *lines, self._part = (self._part + text).split("\n")
+        for line in lines:
+            self._emit(line)
+        return len(text)
+
+    def writelines(self, lines):
+        for line in lines:
+            self.write(line)
+
+    def _emit(self, line):
+        now = datetime.now(ET)
+        self._stream.write(f"{now:%Y-%m-%d %H:%M:%S %Z} {hide_secrets(line)}\n")
+        self._stream.flush()  # a job that hangs or is killed keeps its lines
+
+    def flush(self):
+        self._stream.flush()
+
+    def finish(self):
+        """Write a last line that never got its newline."""
+        if self._part:
+            line, self._part = self._part, ""
+            self._emit(line)
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+
+def log_stamp():
+    """Stamp every later line on stdout and stderr, also an uncaught error trace.
+
+    Never undone in a real run: Python prints the trace of a failed pass after
+    all of our code has ended, and it must go through the same streams."""
+    sys.stdout, sys.stderr = _Stamped(sys.stdout), _Stamped(sys.stderr)
+    atexit.register(sys.stdout.finish)
+    atexit.register(sys.stderr.finish)
+
+
+_pass_began = None  # set while a scheduled pass has a start line and no end line
+
+
+def start_pass():
+    global _pass_began
+    _pass_began = time.monotonic()
+    print("pass start")
+
+
+def end_pass(ok):
+    """Write the end line once. Does nothing when no pass is open."""
+    global _pass_began
+    if _pass_began is None:
+        return
+    took, _pass_began = time.monotonic() - _pass_began, None
+    print(f"pass end: {'ok' if ok else 'failed'}, took {took:.1f} s")
+
+
+# Before the imports below, so that an import error also has a time on it and a
+# start and end line. The exit hook ends a pass that never reached timed_pass.
+if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1].lower() == "auto":
+    log_stamp()
+    start_pass()
+    atexit.register(end_pass, False)
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import pandas as pd
 from nflforecast import credits as CR
+
+# Failures that a pass reports and then goes past. Any one makes it "failed".
+FAILURES = []
+
+
+def timed_pass(run):
+    """Run one scheduled pass between a start line and an end line."""
+    FAILURES.clear()
+    ok = False
+    if _pass_began is None:  # the script itself starts its pass before the imports
+        start_pass()
+    try:
+        result = run()
+        ok = not FAILURES
+        return result
+    finally:
+        end_pass(ok)
 
 
 def current_week(connect):
@@ -63,6 +179,7 @@ def dec(a):
 def step_failed(a, h, why):
     """A real projection failure: loud on stdout and stderr, and a Slack alert."""
     msg = f"STEP FAILED: report for {a}@{h}: {why}"
+    FAILURES.append(msg)
     print(f"!!! {msg}")
     sys.stderr.write(f"!!! {msg}\n")
     try:
@@ -265,6 +382,7 @@ def check_missed(dry, start, now=None):
             try:
                 post(text=f":rotating_light: nfl-props {msg}")
             except Exception as ex:  # noqa: BLE001 -- try the other games too
+                FAILURES.append(f"missed-post alert: {ex}")
                 sys.stderr.write(f"!!! missed-post alert for {g.away}@{g.home} failed: {ex}\n")
                 continue
             print(f"!!! alert sent: {msg}")
@@ -274,6 +392,7 @@ def check_missed(dry, start, now=None):
             tmp.write_text(json.dumps(alerted, indent=1))
             tmp.replace(record)
     except Exception as ex:  # noqa: BLE001
+        FAILURES.append(f"missed-post check: {ex}")
         sys.stderr.write(f"!!! MISSED-POST CHECK FAILED: {type(ex).__name__}: {ex}\n")
 
 
@@ -463,6 +582,12 @@ def backfill_board(path, N_PICKS):
 
 
 def main():
+    if sys.argv[1:2] and sys.argv[1].lower() == "auto":
+        return timed_pass(run_slate)  # the imports are inside the pass
+    return run_slate()
+
+
+def run_slate():
     from nflforecast import report as RP
     from nflforecast.db import connect, team_abbr_map
     from nflforecast.slack import post
