@@ -23,9 +23,9 @@ import save_chances as SC
 ET = ZoneInfo("America/New_York")
 
 
-def leg(p, s, mp, pick=True, tm="AAA", line=10.5):
+def leg(p, s, mp, pick=True, tm="AAA", line=10.5, bp=None):
     return {"p": p, "tm": tm, "s": s, "mp": mp, "pick": 1 if pick else None, "line": line,
-            "price": -120, "bp": mp - 0.05, "role": "WR1", "vs": "BBB", "game": "AAA @ BBB",
+            "price": -120, "bp": mp - 0.05 if bp is None else bp, "role": "WR1", "vs": "BBB", "game": "AAA @ BBB",
             "kick": "2026-12-06 13:00", "file": "x.html"}
 
 
@@ -62,26 +62,40 @@ class SundayFilter(unittest.TestCase):
 
 
 class Tables(unittest.TestCase):
-    def test_one_row_per_player_keep_highest_chance(self):
-        legs = [leg("A", "rushing_yards", .55), leg("A", "rushing_yards", .70, line=20.5),
-                leg("B", "rushing_yards", .60)]
+    def test_one_row_per_player_keep_highest_average(self):
+        # Higher model chance (.70) but a poor book chance: the average picks the .60/.66 leg.
+        legs = [leg("A", "rushing_yards", .70, line=20.5, bp=.40),
+                leg("A", "rushing_yards", .60, bp=.66),
+                leg("B", "rushing_yards", .60, bp=.60)]
         rows = SR.board_tables(legs)["rushing"]
-        self.assertEqual([r["p"] for r in rows if not r["extra"]], ["A", "B"])
-        self.assertEqual(rows[0]["mp"], .70)
+        self.assertEqual([r["p"] for r in rows], ["A", "B"])
+        self.assertEqual(rows[0]["mp"], .60)
+        self.assertAlmostEqual(rows[0]["avg"], .63)
         self.assertEqual(len({r["p"] for r in rows}), len(rows))
 
-    def test_picks_before_extras_even_when_extra_is_likelier(self):
-        legs = [leg("Pick", "passing_yards", .52),
-                leg("Easy", "passing_yards", .90, pick=False)]
+    def test_order_is_by_average_with_extras_interleaved(self):
+        legs = [leg("Pick", "passing_yards", .52, bp=.50),
+                leg("Easy", "passing_yards", .90, pick=False, bp=.88),
+                leg("Mid", "passing_yards", .60, bp=.60)]
         rows = SR.board_tables(legs)["passing"]
-        self.assertEqual([(r["p"], r["extra"]) for r in rows], [("Pick", False), ("Easy", True)])
+        self.assertEqual([(r["p"], r["extra"]) for r in rows],
+                         [("Easy", True), ("Mid", False), ("Pick", False)])
+        self.assertEqual([round(r["avg"], 3) for r in rows], [.89, .60, .51])
+
+    def test_average_decides_rank_not_model_alone(self):
+        legs = [leg("HighModel", "rushing_yards", .70, bp=.40),   # avg .55
+                leg("HighBook", "rushing_yards", .55, bp=.65)]    # avg .60
+        rows = SR.board_tables(legs)["rushing"]
+        self.assertEqual([r["p"] for r in rows], ["HighBook", "HighModel"])
 
     def test_fill_to_five_with_extras_and_no_more(self):
         legs = [leg(f"P{i}", "rushing_yards", .5 + i / 100, pick=i < 2) for i in range(9)]
         rows = SR.board_tables(legs)["rushing"]
         self.assertEqual(len(rows), 5)
-        self.assertEqual([r["extra"] for r in rows], [False, False, True, True, True])
-        self.assertEqual([r["p"] for r in rows[2:]], ["P8", "P7", "P6"])
+        # Shortlisted players P0, P1 get in first. Extras P8, P7, P6 fill. Shown by average.
+        self.assertEqual({r["p"] for r in rows if not r["extra"]}, {"P0", "P1"})
+        self.assertEqual({r["p"] for r in rows if r["extra"]}, {"P8", "P7", "P6"})
+        self.assertEqual([r["p"] for r in rows], ["P8", "P7", "P6", "P1", "P0"])
 
     def test_shortlisted_player_keeps_pick_leg_not_easier_unpicked_leg(self):
         legs = [leg("A", "receiving_yards", .55), leg("A", "receptions", .80, pick=False, line=2.5)]
@@ -95,6 +109,7 @@ class Tables(unittest.TestCase):
         rows = SR.board_tables(legs)["overall"]
         self.assertEqual(len(rows), 10)
         self.assertEqual(rows[0]["p"], "P11")
+        self.assertEqual([r["avg"] for r in rows], sorted((r["avg"] for r in rows), reverse=True))
         self.assertNotIn("Comp", [r["p"] for r in rows])
         self.assertNotIn("Easy", [r["p"] for r in rows])
 
@@ -115,6 +130,16 @@ class TdRows(unittest.TestCase):
              mock.patch.object(SR, "report_games", return_value={"A-B": "r.html"}):
             rows = SR.td_rows(2026, 13, games)
         self.assertEqual([r["p"] for r in rows], ["P7", "P6", "P5", "P4", "P3"])
+
+    def test_touchdowns_ranked_by_model_alone(self):
+        saved = {"A-B": {"players": [{"p": "Low", "tm": "A", "pos": "RB", "mp": .2},
+                                     {"p": "High", "tm": "A", "pos": "RB", "mp": .6}]}}
+        games = [{"key": "A-B", "game": "A @ B", "kick": "2026-12-06 13:00"}]
+        with mock.patch.object(SR, "td_chances", return_value=saved), \
+             mock.patch.object(SR, "report_games", return_value={"A-B": "r.html"}):
+            rows = SR.td_rows(2026, 13, games)
+        self.assertEqual([r["p"] for r in rows], ["High", "Low"])
+        self.assertNotIn("avg", rows[0])
 
     def test_grading_hit_miss_and_dnp(self):
         with tempfile.TemporaryDirectory() as d:

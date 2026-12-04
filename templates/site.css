@@ -671,12 +671,12 @@ html body .wrap[data-page="slate"] .extra{margin:0; font:400 var(--t-label)/var(
 html body .wrap[data-page="slate"] .who .nm{display:flex; align-items:center; gap:var(--s1)}  /* star + name */
 html body .wrap[data-page="slate"] .who .nm a{min-width:0}
 html body .wrap[data-page="slate"] .key{margin:var(--s4) 0 0; font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-3)}
-.k-rank{width:24px} .k-game{width:80px} .k-leg{width:64px} .k-res{width:56px} .k-price,.k-book{width:48px} .k-model{width:56px}
+.k-rank{width:24px} .k-game{width:80px} .k-leg{width:64px} .k-res{width:56px} .k-price{width:48px} .k-model{width:64px} .k-avg{width:64px}
 .t2 .k-game{width:144px} .t2 .k-model{width:152px}
 .pg{display:none}  /* game and time again, in the player's second line, phone only */
 @media (min-width:1280px){html body .wrap[data-page="slate"] .board{grid-template-columns:repeat(2,minmax(0,1fr))} .board > .ov{grid-row:span 2}}
 @media (min-width:1860px){html body .wrap[data-page="slate"] .board{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:719px){.board :is(.k-game,.k-price,.k-book){display:none} .pg{display:inline} .t2 .k-model{width:56px}}
+@media (max-width:719px){.board :is(.k-game,.k-price){display:none} .board .tbl:not(.t2) .k-model{display:none} .pg{display:inline} .t2 .k-model{width:56px}}
 .pg{min-width:0; overflow:hidden; text-overflow:ellipsis}
 @media (max-width:479px){.pg .pt{display:none}}
 html body .wrap[data-page="slate"] .win-times{font:500 var(--t-data)/var(--lh-data) var(--f-mono); letter-spacing:0}
@@ -684,3 +684,4 @@ html body .wrap[data-page="slate"] .empty{margin:var(--s4) 0 0; font:400 var(--t
 html body .wrap[data-page="slate"] .ko{list-style:none; margin:var(--s4) 0 0; padding:0; display:grid; gap:var(--s2)}
 html body .wrap[data-page="slate"] .ko li{display:grid; grid-template-columns:80px minmax(0,1fr); column-gap:var(--s3); font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-2)}
 html body .wrap[data-page="slate"] .ko time{font:500 var(--t-data)/var(--lh-data) var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink)}
+html body .wrap[data-page="slate"] .k-avg{font-weight:600}

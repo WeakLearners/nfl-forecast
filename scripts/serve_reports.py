@@ -960,8 +960,9 @@ BOARD_TABLES = (
 )
 EXTRA_NOTE = "extra = not shortlisted, added to make five"
 KEY_TEXT = ("<b>Model</b> is our chance that the leg hits. <b>Book</b> is the chance the "
-            "FanDuel price implies, and the difference is below it. Below <b>Price</b> is "
-            "what $100 wins. Prices are from when the report was built.")
+            "FanDuel price implies. <b>Average</b> is the middle of the two, and the tables are "
+            "ranked by it. Touchdowns have no book price, so they use the model alone. Below "
+            "<b>Price</b> is what $100 wins. Prices are from when the report was built.")
 TALLY_TIP = "Legs on this page that hit. Touchdowns are not counted."
 
 
@@ -1020,25 +1021,39 @@ def clock(kick):
     return datetime.strptime(kick.split(" ")[1], "%H:%M").strftime("%-I:%M %p")
 
 
+def avg_chance(r):
+    """The ranking number: the middle of our chance and the book's chance.
+
+    A priced leg always has both. If a book chance is missing the leg falls
+    back to the model alone rather than dropping out.
+    """
+    if r.get("mp") is None:
+        return None
+    return r["mp"] if r.get("bp") is None else (r["mp"] + r["bp"]) / 2
+
+
 def best_per_player(legs):
-    """One leg per player: the one with the highest model chance."""
+    """One leg per player: the one with the highest average chance."""
     best = {}
     for r in legs:
         k = (r["p"], r["tm"])
-        if r.get("mp") is None:
+        a = avg_chance(r)
+        if a is None:
             continue
-        if k not in best or (r["mp"], r["line"] or 0) > (best[k]["mp"], best[k]["line"] or 0):
+        r = dict(r, avg=a)
+        if k not in best or (a, r["line"] or 0) > (best[k]["avg"], best[k]["line"] or 0):
             best[k] = r
-    return sorted(best.values(), key=lambda r: (-r["mp"], r["p"]))
+    return sorted(best.values(), key=lambda r: (-r["avg"], r["p"]))
 
 
 def board_tables(legs):
     """The four priced tables as {name: rows}, from Sunday legs only.
 
     Overall holds shortlisted legs. Passing, rushing and receiving take
-    shortlisted players first, by model chance. If there are fewer than five,
-    the most likely priced players that were not shortlisted fill the table
-    after them, each marked extra. One row per player in each table.
+    shortlisted players first. If there are fewer than five, the most likely
+    priced players that were not shortlisted fill the table, each marked
+    extra. Every table is shown strictly by average chance, highest first,
+    extras included (Sean, 2026-12-04). One row per player in each table.
     """
     picks = [r for r in legs if r.get("pick")]
     out = {"overall": best_per_player([r for r in picks if r["s"] in OVERALL_STATS])[:10]}
@@ -1049,7 +1064,7 @@ def board_tables(legs):
                                 and (r["p"], r["tm"]) not in have])
         rows = [dict(r, extra=False) for r in sl[:5]]
         rows += [dict(r, extra=True) for r in rest[:max(0, 5 - len(rows))]]
-        out[name] = rows
+        out[name] = sorted(rows, key=lambda r: (-r["avg"], r["p"]))
     return out
 
 
@@ -1155,7 +1170,7 @@ def board_table(rows, title, note, graded, season, week, cls="", empty="", key="
           + ('<th class="k-res">Actual</th>' if graded else "")
           + ('<th class="num k-model">Model</th>' if td else
              '<th class="num k-price">Price</th><th class="num k-model">Model</th>'
-             '<th class="num k-book">Book</th>'))
+             '<th class="num k-avg">Average</th>'))
     body = []
     for i, r in enumerate(rows, 1):
         game = (f'<td class="stat k-game" data-inspect-id="slate-leg-game">{r["game"]}'
@@ -1164,14 +1179,12 @@ def board_table(rows, title, note, graded, season, week, cls="", empty="", key="
             mid = game + result_cell(r, graded) + f'<td class="num k-model">{r["mp"] * 100:.1f}%</td>'
         else:
             stat = STAT_SHORT.get(r["s"], r["s"].replace("_", " "))
-            gap = (r["mp"] - r["bp"]) * 100 if r.get("bp") is not None else None
-            book = ("&ndash;" if gap is None else
-                    f'{r["bp"] * 100:.1f}%<span class="gap {"up" if gap > 0 else "down"}">{gap:+.1f}</span>')
+            book = "" if r.get("bp") is None else f'<span class="meta">{r["bp"] * 100:.1f} book</span>'
             mid = (game + f'<td class="stat k-leg">o{r["line"]:g}<span class="meta">{stat}</span></td>'
                    + result_cell(r, graded)
                    + f'<td class="num k-price">{r["price"]}<span class="meta">${payout(r["price"])}</span></td>'
-                   f'<td class="num k-model">{r["mp"] * 100:.1f}%</td>'
-                   f'<td class="num k-book">{book}</td>')
+                   f'<td class="num k-model">{r["mp"] * 100:.1f}%{book}</td>'
+                   f'<td class="num k-avg"><b>{r["avg"] * 100:.1f}%</b></td>')
         body.append(f'<tr data-inspect-id="slate-leg"><td class="rank k-rank">{i}</td>'
                     f'{player_cell(r, season, week, marked)}{mid}</tr>')
     return (f'<div class="tbl {cls}" data-inspect-id="slate-table">{head}'
@@ -1327,9 +1340,6 @@ SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
   }}
   td.num{{font-weight:500}}
   td.num .meta{{text-align:right}}
-  .gap{{display:block; font-family:"IBM Plex Mono",monospace; font-weight:400; margin-top:1px}}
-  .gap.up{{color:var(--accent)}}
-  .gap.down{{color:var(--ink-3)}}
   .mark{{font-family:"IBM Plex Mono",monospace; font-weight:600; font-variant-numeric:tabular-nums}}
   .mark.hit{{color:var(--good)}}
   .mark.miss{{color:var(--bad)}}
@@ -1351,7 +1361,7 @@ SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
   </header>
   <div class="pg-intro"><div class="pg-lede">
   <p class="sub" data-inspect-id="slate-subtitle">Sunday's most likely player props,
-    morning to night, ranked by the model's chance.</p>
+    morning to night, ranked by the average of our chance and the book's chance.</p>
   </div></div>
   {tabs}
 {windows}
