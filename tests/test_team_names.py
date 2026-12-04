@@ -151,6 +151,9 @@ class Alert(Base):
         p = mock.patch.object(run_reports, "check_missed")
         self.missed = p.start()
         self.addCleanup(p.stop)
+        p = mock.patch.object(run_reports, "save_td_chances")
+        p.start()
+        self.addCleanup(p.stop)
 
     def run_job(self, *flags):
         """One scheduled pass with the odds event call failing (network blocked)."""

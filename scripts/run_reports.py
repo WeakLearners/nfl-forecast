@@ -329,6 +329,40 @@ def write_td_markers(season, week, run=None):
         return False
 
 
+SAVE_CHANCES = pathlib.Path(__file__).resolve().parent / "td" / "save_chances.py"
+
+
+def save_td_chances(run=None, due=None):
+    """Save model-only touchdown chances for Sunday games about to kick off.
+
+    Feeds the Sunday slate page. Model only: no odds call, no credits. The
+    cheap check (due_games, one local query) runs every pass. The training
+    step runs only when a game is due, in its own process with a time limit,
+    so a crash or a slow fit cannot stop or delay a report. Called after the
+    report pass and the missed-post check. A failure is logged to stderr and
+    returned as False. It never raises. Returns True when a save ran.
+    """
+    import subprocess
+    run = run or subprocess.run
+    try:
+        if due is None:
+            sys.path.insert(0, str(SAVE_CHANCES.parent))
+            import save_chances
+            due = save_chances.due_games()
+        if not due:
+            return False
+        r = run([sys.executable, str(SAVE_CHANCES)], capture_output=True, text=True,
+                timeout=300)
+        if r.returncode != 0:
+            raise RuntimeError(f"exit {r.returncode}: {(r.stderr or r.stdout or '').strip()[-500:]}")
+        print((r.stdout or "").strip().splitlines()[-1] if r.stdout else "td chances saved")
+        return True
+    except Exception as e:  # noqa: BLE001 -- must not break report generation
+        sys.stderr.write(f"!!! TD CHANCES FAILED: {e}\n")
+        print(f"!!! TD CHANCES FAILED: {e}")
+        return False
+
+
 def record_posted(st, items, now):
     """Note which games went into a Slack post (read by the missed-post check)."""
     st.setdefault("posted_games", {}).update(
@@ -608,6 +642,8 @@ def run_slate():
             raise
         finally:
             check_missed(DRY, start)  # also after a failed build or post
+            if not DRY:
+                save_td_chances()  # after the reports and the alerts; never raises
     if SLATE == "backfill-board":
         return backfill_board(sys.argv[2], N_PICKS)
     if SLATE == "backfill":

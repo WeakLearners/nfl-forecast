@@ -1287,10 +1287,10 @@
     },
     {
       "id": "slate-page",
-      "label": "Consolidated slate",
+      "label": "Sunday board",
       "category": "generated-page",
       "file": "scripts/serve_reports.py",
-      "description": "Served at /slate. Pools every shortlisted leg in the newest week by sitting (Early / Afternoon / Night on each day) and ranks each sitting three ways: most likely, shortest odds, longest odds. Reads the picks back out of the report files on disk - no Odds API call, and no second copy of the picks that could drift from the report it came from. Old back links were removed 2026-10-04 (the site nav replaces them). Files on disk built before that may still carry them, hidden by CSS.",
+      "description": "Served at /slate. One board per week, Sunday games only, morning to night (Thursday, Friday, Saturday and Monday games are left out). Five tables: top 10 overall, top 5 passing, rushing, receiving, and top 5 touchdowns. Reads the picks back out of the report files on disk and the touchdown chances from data/td_chances_{season}_w{week}.json (saved before kickoff by scripts/td/save_chances.py). No Odds API call. Spec: projects/nfl-forecast/design/sunday-slate-spec-2026-12-04.md. Page CSS is in templates/site.css (Sunday board).",
       "uiElements": [
         {
           "id": "slate-wrap",
@@ -1298,7 +1298,7 @@
           "kind": "layout",
           "description": "Full-width column (LAYOUT_CSS) holding the whole slate page.",
           "locate": {
-            "path": "scripts/serve_reports.py:1194",
+            "path": "scripts/serve_reports.py:1347",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-wrap\"' scripts/serve_reports.py"
           }
         },
@@ -1306,9 +1306,9 @@
           "id": "slate-eyebrow",
           "label": "Slate eyebrow",
           "kind": "text",
-          "description": "Season and week above the title.",
+          "description": "Fixed line above the title: \"Sunday board\".",
           "locate": {
-            "path": "scripts/serve_reports.py:1196",
+            "path": "scripts/serve_reports.py:1349",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-eyebrow\"' scripts/serve_reports.py"
           }
         },
@@ -1316,9 +1316,9 @@
           "id": "slate-title",
           "label": "Slate title",
           "kind": "text",
-          "description": "The page's H1: \"The Slate\".",
+          "description": "The page H1: the open week, for example \"Week 13\". The tab script changes it on click.",
           "locate": {
-            "path": "scripts/serve_reports.py:1197",
+            "path": "scripts/serve_reports.py:1350",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-title\"' scripts/serve_reports.py"
           }
         },
@@ -1326,79 +1326,69 @@
           "id": "slate-subtitle",
           "label": "Slate subtitle",
           "kind": "text",
-          "description": "Explains what Model, Book and the gap figure mean.",
+          "description": "One line: what the page shows.",
           "locate": {
-            "path": "scripts/serve_reports.py:1200",
+            "path": "scripts/serve_reports.py:1353",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-subtitle\"' scripts/serve_reports.py"
           }
         },
         {
           "id": "slate-window",
-          "label": "Sitting section",
+          "label": "Sunday board section",
           "kind": "layout",
-          "description": "One section per day-part: every leg from the games kicking off in that sitting.",
+          "description": "The Sunday board of one week: heading, then the five tables (or an empty state).",
           "locate": {
-            "path": "scripts/serve_reports.py:1271",
+            "path": "scripts/serve_reports.py:1209",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-window\"' scripts/serve_reports.py"
           }
         },
         {
           "id": "slate-window-label",
-          "label": "Sitting heading",
+          "label": "Sunday board heading",
           "kind": "text",
-          "description": "Day chip, part of day, kickoff times, and the game/leg counts.",
+          "description": "Date of the Sunday, game count, first and last kickoff, and the hit tally.",
           "locate": {
-            "path": "scripts/serve_reports.py:1272",
+            "path": "scripts/serve_reports.py:1210",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-window-label\"' scripts/serve_reports.py"
           }
         },
         {
-          "id": "slate-day-badge",
-          "label": "Sitting day chip",
-          "kind": "badge",
-          "description": "Accent-filled weekday chip on a sitting heading.",
-          "locate": {
-            "path": "scripts/serve_reports.py:1273",
-            "grep": "grep -n -F -- 'data-inspect-id=\"slate-day-badge\"' scripts/serve_reports.py"
-          }
-        },
-        {
           "id": "slate-window-times",
-          "label": "Sitting kickoff times",
+          "label": "Sunday board games and times",
           "kind": "text",
-          "description": "The kickoff times pooled into this sitting, e.g. \"4:05, 4:25 PM ET\".",
+          "description": "\"10 games, 1:00 PM to 8:20 PM ET\". Reads \"7 of 12 games reported\" when only some reports exist.",
           "locate": {
-            "path": "scripts/serve_reports.py:1275",
+            "path": "scripts/serve_reports.py:1211",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-window-times\"' scripts/serve_reports.py"
           }
         },
         {
           "id": "slate-table",
-          "label": "Ranking table block",
+          "label": "Board table block",
           "kind": "layout",
-          "description": "One of the three rankings inside a sitting: heading, note, table.",
+          "description": "One of the five tables: heading with note, then the table.",
           "locate": {
-            "path": "scripts/serve_reports.py:1020",
+            "path": "scripts/serve_reports.py:1149",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-table\"' scripts/serve_reports.py"
           }
         },
         {
           "id": "slate-table-title",
-          "label": "Ranking title",
+          "label": "Table title",
           "kind": "text",
-          "description": "\"Most likely to happen\", \"Shortest odds\", or \"Longest odds\".",
+          "description": "\"Top 10 overall\", \"Top 5 passing\", \"Top 5 rushing\", \"Top 5 receiving\" or \"Top 5 touchdowns\".",
           "locate": {
-            "path": "scripts/serve_reports.py:1021",
+            "path": "scripts/serve_reports.py:1146",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-table-title\"' scripts/serve_reports.py"
           }
         },
         {
           "id": "slate-table-note",
-          "label": "Ranking note",
+          "label": "Table note",
           "kind": "text",
-          "description": "One line saying what the ranking is sorted by.",
+          "description": "Short note to the right of the title. A table with extra rows shows the extra explanation instead.",
           "locate": {
-            "path": "scripts/serve_reports.py:1022",
+            "path": "scripts/serve_reports.py:1147",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-table-note\"' scripts/serve_reports.py"
           }
         },
@@ -1406,9 +1396,9 @@
           "id": "slate-leg",
           "label": "Leg row",
           "kind": "row",
-          "description": "One shortlisted leg: player, team/role, game, line, price, payout, model and book probability, and the gap between them.",
+          "description": "One player: rank, player (star, name, team, role, rank chip, trend, extra), game, leg, Actual, price, model, book.",
           "locate": {
-            "path": "scripts/serve_reports.py:981",
+            "path": "scripts/serve_reports.py:1175",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-leg\"' scripts/serve_reports.py"
           }
         },
@@ -1418,7 +1408,7 @@
           "kind": "badge",
           "description": "Outline chip like #12 WR after the depth role, inside the .mk group in the leg meta line. Built by markers_html() from chips.json (written by write_rankings). Absent below the ranking floor. Not the depth chart.",
           "locate": {
-            "path": "scripts/serve_reports.py:979",
+            "path": "scripts/serve_reports.py:1132",
             "grep": "grep -n -F -- '\"slate-rank-chip\"' scripts/serve_reports.py"
           }
         },
@@ -1428,7 +1418,7 @@
           "kind": "badge",
           "description": "Badge from nflforecast/badges.py (data/ratings/badges.json): ▲/▼ trend, or Big day / Caution matchup. Sits after the rank chip, never replaces it. Hover title gives the numbers. Absent for almost everyone. Built by bd_html in scripts/serve_reports.py. Matchup badge only for this week's game.",
           "locate": {
-            "path": "scripts/serve_reports.py:979",
+            "path": "scripts/serve_reports.py:1132",
             "grep": "grep -n -F -- '\"slate-badge\"' scripts/serve_reports.py"
           }
         },
@@ -1438,28 +1428,8 @@
           "kind": "text",
           "description": "Shown when no reports have been generated at all.",
           "locate": {
-            "path": "scripts/serve_reports.py:1302",
+            "path": "scripts/serve_reports.py:1377",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-empty\"' scripts/serve_reports.py"
-          }
-        },
-        {
-          "id": "slate-empty-unscheduled",
-          "label": "Slate no-kickoff state",
-          "kind": "text",
-          "description": "Shown when reports exist but none of their games has a schedule row to pool by.",
-          "locate": {
-            "path": "scripts/serve_reports.py:1314",
-            "grep": "grep -n -F -- 'data-inspect-id=\"slate-empty-unscheduled\"' scripts/serve_reports.py"
-          }
-        },
-        {
-          "id": "slate-footer",
-          "label": "Slate footer",
-          "kind": "text",
-          "description": "Slate note: prices are what the report held and move afterwards.",
-          "locate": {
-            "path": "scripts/serve_reports.py:1207",
-            "grep": "grep -n -F -- 'data-inspect-id=\"slate-footer\"' scripts/serve_reports.py"
           }
         },
         {
@@ -1468,7 +1438,7 @@
           "kind": "nav",
           "description": "Tab strip, one week per tab, newest selected on load.",
           "locate": {
-            "path": "scripts/serve_reports.py:1332",
+            "path": "scripts/serve_reports.py:1402",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-tablist\"' scripts/serve_reports.py"
           }
         },
@@ -1476,9 +1446,9 @@
           "id": "slate-week-tab",
           "label": "Slate week tab",
           "kind": "tab",
-          "description": "Opens one week's sittings. The count is that week's shortlisted legs.",
+          "description": "Opens one week. The count is that week's Sunday games with a report.",
           "locate": {
-            "path": "scripts/serve_reports.py:1323",
+            "path": "scripts/serve_reports.py:1393",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-week-tab\"' scripts/serve_reports.py"
           }
         },
@@ -1486,19 +1456,19 @@
           "id": "slate-week-panel",
           "label": "Slate week panel",
           "kind": "layout",
-          "description": "All sittings for one week. Every week but the newest ships hidden.",
+          "description": "The Sunday board for one week. Every week but the newest ships hidden.",
           "locate": {
-            "path": "scripts/serve_reports.py:1328",
+            "path": "scripts/serve_reports.py:1398",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-week-panel\"' scripts/serve_reports.py"
           }
         },
         {
           "id": "slate-window-hits",
-          "label": "Sitting hit tally",
+          "label": "Sunday hit tally",
           "kind": "badge",
-          "description": "How the whole sitting's picks did, e.g. \"5/6 hit\". Same two tones as the listing badge.",
+          "description": "Legs on the four priced tables that hit, for example \"14/22 hit\". Touchdowns are not counted.",
           "locate": {
-            "path": "scripts/serve_reports.py:1255",
+            "path": "scripts/serve_reports.py:1244",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-window-hits\"' scripts/serve_reports.py"
           }
         },
@@ -1508,8 +1478,68 @@
           "kind": "badge",
           "description": "The number the player actually put up, in its own Actual column directly after the leg. Green beat the line, red did not. One fixed width whatever the number, so the colour blocks stay a column down the page. The column is rendered only when at least one leg that week has been graded.",
           "locate": {
-            "path": "scripts/serve_reports.py:975",
+            "path": "scripts/serve_reports.py:1119",
             "grep": "grep -n -F -- 'data-inspect-id=\"slate-leg-result\"' scripts/serve_reports.py"
+          }
+        },
+        {
+          "id": "slate-leg-game",
+          "label": "Leg game cell",
+          "kind": "text",
+          "description": "Game as \"TEN @ JAX\", kickoff time below it. Hidden on a phone (the player line repeats it).",
+          "locate": {
+            "path": "scripts/serve_reports.py:1161",
+            "grep": "grep -n -F -- 'data-inspect-id=\"slate-leg-game\"' scripts/serve_reports.py"
+          }
+        },
+        {
+          "id": "slate-leg-extra",
+          "label": "Extra tag",
+          "kind": "text",
+          "description": "\"extra\": the player was not shortlisted and was added to make five rows.",
+          "locate": {
+            "path": "scripts/serve_reports.py:1133",
+            "grep": "grep -n -F -- 'data-inspect-id=\"slate-leg-extra\"' scripts/serve_reports.py"
+          }
+        },
+        {
+          "id": "slate-key",
+          "label": "Slate key text",
+          "kind": "text",
+          "description": "Key under the overall table: what Model, Book and Price mean.",
+          "locate": {
+            "path": "scripts/serve_reports.py:1251",
+            "grep": "grep -n -F -- 'data-inspect-id=\"slate-key\"' scripts/serve_reports.py"
+          }
+        },
+        {
+          "id": "slate-table-empty",
+          "label": "Table empty line",
+          "kind": "text",
+          "description": "Shown in a table with no rows, for example \"No passing legs yet.\" or the no-touchdown-data line.",
+          "locate": {
+            "path": "scripts/serve_reports.py:1150",
+            "grep": "grep -n -F -- 'data-inspect-id=\"slate-table-empty\"' scripts/serve_reports.py"
+          }
+        },
+        {
+          "id": "slate-empty-sunday",
+          "label": "Sunday empty state",
+          "kind": "text",
+          "description": "No Sunday reports yet (waiting line plus kickoff list), or \"No Sunday reports were made for this week.\"",
+          "locate": {
+            "path": "scripts/serve_reports.py:1199",
+            "grep": "grep -n -F -- 'data-inspect-id=\"slate-empty-sunday\"' scripts/serve_reports.py"
+          }
+        },
+        {
+          "id": "slate-kickoffs",
+          "label": "Sunday kickoff list",
+          "kind": "layout",
+          "description": "Sunday games from the schedule, one row per kickoff time. Shown before any Sunday report exists.",
+          "locate": {
+            "path": "scripts/serve_reports.py:1223",
+            "grep": "grep -n -F -- 'data-inspect-id=\"slate-kickoffs\"' scripts/serve_reports.py"
           }
         }
       ]

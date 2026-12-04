@@ -128,6 +128,7 @@ class PassLines(unittest.TestCase):
         with mock.patch.object(sys, "argv", ["run_reports.py", *argv]), \
              mock.patch.object(run_reports, "auto", **auto), \
              mock.patch.object(run_reports, "check_missed", side_effect=check), \
+             mock.patch.object(run_reports, "save_td_chances"), \
              contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
             try:
                 run_reports.main()

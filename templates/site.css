@@ -497,7 +497,6 @@ html body .wrap[data-page="report"] > .sub{align-self:start}
 html body .wrap[data-page="results"] #mq table, html body .wrap[data-page="results"] #mqw table{width:100%}
 html body .wrap[data-page="results"] .gl-block{margin-top:var(--s7)}
 html body .wrap[data-page="trends"] td:is(.up,.dn){color:var(--ink)}
-html body .wrap[data-page="slate"] [data-inspect-id="slate-window-hits"]{background:none}
 html body .wrap[data-page="results"] #mqbox table{width:100%}
 
 /* ---- Responsive: content decides. Stacked by default, side by side only when there is room. ---- */
@@ -654,3 +653,34 @@ html body .wrap[data-page="report"] .one-grid > .stat-h{grid-column:1/-1; font:6
   border-bottom:1px solid var(--line); padding-bottom:var(--s2); margin-top:var(--s5)}
 html body .wrap[data-page="report"] .one-grid > .stat-h:first-child{margin-top:0}
 html body .wrap[data-page="report"] .one-grid.single > .stat-h, html body .wrap[data-page="report"] .one-grid .pc-mkt{display:none}
+
+/* ===================================================================== Sunday board (slate page) */
+/* One ruler for all five tables (k-* on th and td). Spec: nfl-forecast/design/sunday-slate-spec-2026-12-04.md */
+html body .wrap[data-page="slate"] .panel:not([hidden]),
+html body .wrap[data-page="slate"] .win{display:block}
+html body .wrap[data-page="slate"] .win{margin-top:var(--s5)}
+html body .wrap[data-page="slate"] .board{display:grid; gap:var(--s6) var(--s5); margin-top:var(--s5); grid-template-columns:minmax(0,1fr)}
+html body .wrap[data-page="slate"] .board > .tbl{margin:0; min-width:0}
+html body .wrap[data-page="slate"] .board table{min-width:0; table-layout:fixed}
+html body .wrap[data-page="slate"] .board .tbl :is(td,th){padding:0 var(--s2) 0 0; font-size:var(--t-data)}
+html body .wrap[data-page="slate"] .board .tbl th{padding-bottom:var(--s1); font-size:var(--t-label)}
+html body .wrap[data-page="slate"] .board .tbl :is(td,th):last-child{padding-right:0}
+html body .wrap[data-page="slate"] .tbl-h{display:flex; flex-wrap:wrap; align-items:baseline; gap:0 var(--s3); margin-bottom:var(--s2)}
+html body .wrap[data-page="slate"] .tbl-h .note,
+html body .wrap[data-page="slate"] .extra{margin:0; font:400 var(--t-label)/var(--lh-label) var(--f-body); color:var(--ink-3)}
+html body .wrap[data-page="slate"] .who .nm{display:flex; align-items:center; gap:var(--s1)}  /* star + name */
+html body .wrap[data-page="slate"] .who .nm a{min-width:0}
+html body .wrap[data-page="slate"] .key{margin:var(--s4) 0 0; font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-3)}
+.k-rank{width:24px} .k-game{width:80px} .k-leg{width:64px} .k-res{width:56px} .k-price,.k-book{width:48px} .k-model{width:56px}
+.t2 .k-game{width:144px} .t2 .k-model{width:152px}
+.pg{display:none}  /* game and time again, in the player's second line, phone only */
+@media (min-width:1280px){html body .wrap[data-page="slate"] .board{grid-template-columns:repeat(2,minmax(0,1fr))} .board > .ov{grid-row:span 2}}
+@media (min-width:1860px){html body .wrap[data-page="slate"] .board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:719px){.board :is(.k-game,.k-price,.k-book){display:none} .pg{display:inline} .t2 .k-model{width:56px}}
+.pg{min-width:0; overflow:hidden; text-overflow:ellipsis}
+@media (max-width:479px){.pg .pt{display:none}}
+html body .wrap[data-page="slate"] .win-times{font:500 var(--t-data)/var(--lh-data) var(--f-mono); letter-spacing:0}
+html body .wrap[data-page="slate"] .empty{margin:var(--s4) 0 0; font:400 var(--t-body)/var(--lh-body) var(--f-body); font-style:normal; color:var(--ink-3)}
+html body .wrap[data-page="slate"] .ko{list-style:none; margin:var(--s4) 0 0; padding:0; display:grid; gap:var(--s2)}
+html body .wrap[data-page="slate"] .ko li{display:grid; grid-template-columns:80px minmax(0,1fr); column-gap:var(--s3); font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-2)}
+html body .wrap[data-page="slate"] .ko time{font:500 var(--t-data)/var(--lh-data) var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink)}

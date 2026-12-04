@@ -702,20 +702,6 @@ def index_html():
 # could drift away from the page it came from.
 DATA_BLOB = re.compile(r"const DATA *= *(.*?);\n", re.S)
 
-# Sunday is two sittings, not five kickoffs. 1:00 is the early slate; 4:05 and
-# 4:25 are twenty minutes apart and nobody thinks of them as separate
-# afternoons. Grouping by part of day says what a viewer means by "the late
-# games" and folds Thursday and Monday night into their own sections without a
-# special case.
-def daypart(hhmm):
-    h = int(hhmm[:2])
-    if h < 15:
-        return 0, "Early"
-    if h < 19:
-        return 1, "Afternoon"
-    return 2, "Night"
-
-
 _LEG_CACHE = {}
 
 
@@ -960,78 +946,323 @@ def badges_for(player, role, opp=None, week=None):
     return player_badges(f'{name_key(player)}|{re.sub(r"[0-9]+$", "", role or "")}', opp, week)
 
 
-def leg_rows(legs, graded):
-    out = []
-    marked = set(M.keys())
-    for i, r in enumerate(legs, 1):
-        stat = STAT_SHORT.get(r["s"], r["s"].replace("_", " "))
-        gap = (r["mp"] - r["bp"]) * 100
-        gap_cls = "gap up" if gap > 0 else "gap down"
-        # Did this one land? Ungraded while the game is still being played,
-        # so the column is simply empty rather than guessing at a result.
-        hit = r.get("hit")
-        mark = ("" if hit is None else
-                f'<span class="mark {"hit" if hit else "miss"}"'
-                f' data-inspect-id="slate-leg-result">'
-                f'{r["actual"]:g}</span>')
-        bd = badges_for(r["p"], r["role"], r.get("vs"), r.get("_wk"))
-        mk = markers_html(f'<span class="dp">{r["role"]}</span>', chip_for(r["p"], r["role"]),
-                          bd, "slate-rank-chip", "slate-badge")
-        out.append(
-            f'<tr data-inspect-id="slate-leg">'
-            f'<td class="rank">{i}</td>'
-            f'<td class="who">{trend_html(bd, "slate-badge")}'
-            f'{M.star_html(M.mark_key(r["_season"], r["_wk"], r["p"], r["s"]), "mark-star-slate", marked)}<a href="/{r["file"]}">{r["p"]}</a>'
-            f'<span class="meta">{r["tm"]}{mk}<span class="gm">&middot; {r["game"]}</span></span></td>'
-            f'<td class="stat">o{r["line"]:g} {stat}</td>'
-            + (f'<td class="res">{mark}</td>' if graded else "")
-            + (
-            f'<td class="num price">{r["price"]}<span class="meta">${payout(r["price"])}</span></td>'
-            f'<td class="num">{r["mp"] * 100:.1f}%</td>'
-            f'<td class="num book">{r["bp"] * 100:.1f}%'
-            f'<span class="{gap_cls}">{gap:+.1f}</span></td>'
-            f'</tr>'))
-    return "".join(out)
+# ----------------------------------------------------------- Sunday board
+#
+# The slate page is one board per week: the Sunday games only, morning to
+# night. Five small tables, each a different way to cut the same day.
+# Spec: projects/nfl-forecast/design/sunday-slate-spec-2026-12-04.md.
+
+OVERALL_STATS = ("passing_yards", "rushing_yards", "receiving_yards", "receptions")
+BOARD_TABLES = (
+    ("passing", "Top 5 passing", "passing yards", ("passing_yards",)),
+    ("rushing", "Top 5 rushing", "rushing yards", ("rushing_yards",)),
+    ("receiving", "Top 5 receiving", "yards and catches", ("receiving_yards", "receptions")),
+)
+EXTRA_NOTE = "extra = not shortlisted, added to make five"
+KEY_TEXT = ("<b>Model</b> is our chance that the leg hits. <b>Book</b> is the chance the "
+            "FanDuel price implies, and the difference is below it. Below <b>Price</b> is "
+            "what $100 wins. Prices are from when the report was built.")
+TALLY_TIP = "Legs on this page that hit. Touchdowns are not counted."
 
 
-# Every table on the slate is cut to the same ruler. Three rankings stacked
-# down a sitting are read as one list, and a browser left to its own devices
-# sizes each table to its own longest name — so the HIT pills stepped left and
-# right from table to table. These widths are the same for all of them, which
-# is what makes the columns line up. Player takes whatever is left over.
-SLATE_COLS = ('<col class="c-rank"><col><col class="c-stat">'
-              '{res}<col class="c-price"><col class="c-pct"><col class="c-book">')
+def td_chances_file(season, week):
+    return os.path.join(BASE, "data", f"td_chances_{season}_w{week}.json")
 
 
-def slate_table(legs, title, note, graded):
-    """One ranking, cut to the shared column ruler.
+def td_chances(season, week):
+    """Saved model-only touchdown chances for one week, {AWAY-HOME: {...}}.
 
-    Whether the Actual column exists is decided for the whole week, not for
-    this table, so the three rankings under a sitting always have the same
-    columns in the same places. A week nobody has played yet carries no Actual
-    heading at all — five empty cells read as something broken rather than as
-    something that has not happened yet.
+    Written before kickoff by scripts/td/save_chances.py and only read here.
+    A week with no file (all of weeks 1 to 12) returns {}.
     """
-    head = ('<th></th><th>Player</th><th>Leg</th>'
-            + ('<th class="res">Actual</th>' if graded else "")
-            + '<th class="num">Price</th><th class="num">Model</th>'
-              '<th class="num">Book</th>')
-    cols = SLATE_COLS.format(res='<col class="c-res">' if graded else "")
-    return (f'<div class="tbl" data-inspect-id="slate-table">'
-            f'<h4 data-inspect-id="slate-table-title">{title}</h4>'
-            f'<p class="note" data-inspect-id="slate-table-note">{note}</p>'
-            f'<div class="scroll"><table>{cols}<thead><tr>{head}</tr></thead>'
-            f'<tbody>{leg_rows(legs, graded)}</tbody></table></div></div>')
+    try:
+        with open(td_chances_file(season, week), encoding="utf-8") as fh:
+            d = json.load(fh)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def sunday_games(season, week):
+    """Every scheduled Sunday game of the week: [{key, game, kick}] by kickoff.
+
+    Sunday is the schedule's gameday, so a London game at 9:30 AM ET is in
+    and Thursday, Friday, Saturday and Monday games are out.
+    """
+    out = []
+    for (s, w, away, home), k in kickoffs().items():
+        if (s, w) != (season, week):
+            continue
+        day, t = k.split(" ")
+        try:
+            if datetime.strptime(day, "%Y-%m-%d").weekday() != 6:
+                continue
+        except ValueError:
+            continue
+        out.append({"key": f"{away}-{home}", "game": f"{away} @ {home}", "kick": k})
+    return sorted(out, key=lambda g: (g["kick"], g["key"]))
+
+
+def report_games(season, week):
+    """{AWAY-HOME: file} for every game of the week that has a report."""
+    out = {}
+    try:
+        for f in os.listdir(ROOT):
+            m = NAME.search(f)
+            if m and int(m.group(1)) == season and int(m.group(2)) == week:
+                out[f"{m.group(3)}-{m.group(4)}"] = f
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def clock(kick):
+    return datetime.strptime(kick.split(" ")[1], "%H:%M").strftime("%-I:%M %p")
+
+
+def best_per_player(legs):
+    """One leg per player: the one with the highest model chance."""
+    best = {}
+    for r in legs:
+        k = (r["p"], r["tm"])
+        if r.get("mp") is None:
+            continue
+        if k not in best or (r["mp"], r["line"] or 0) > (best[k]["mp"], best[k]["line"] or 0):
+            best[k] = r
+    return sorted(best.values(), key=lambda r: (-r["mp"], r["p"]))
+
+
+def board_tables(legs):
+    """The four priced tables as {name: rows}, from Sunday legs only.
+
+    Overall holds shortlisted legs. Passing, rushing and receiving take
+    shortlisted players first, by model chance. If there are fewer than five,
+    the most likely priced players that were not shortlisted fill the table
+    after them, each marked extra. One row per player in each table.
+    """
+    picks = [r for r in legs if r.get("pick")]
+    out = {"overall": best_per_player([r for r in picks if r["s"] in OVERALL_STATS])[:10]}
+    for name, _title, _note, stats in BOARD_TABLES:
+        sl = best_per_player([r for r in picks if r["s"] in stats])
+        have = {(r["p"], r["tm"]) for r in sl}
+        rest = best_per_player([r for r in legs if r["s"] in stats
+                                and (r["p"], r["tm"]) not in have])
+        rows = [dict(r, extra=False) for r in sl[:5]]
+        rows += [dict(r, extra=True) for r in rest[:max(0, 5 - len(rows))]]
+        out[name] = rows
+    return out
+
+
+def td_rows(season, week, games):
+    """Top 5 touchdown rows for the Sunday games that have a report.
+
+    One row per player, by the saved model chance. No book price, no extra
+    rows. A player who did not play shows DNP and is not counted.
+    """
+    saved = td_chances(season, week)
+    reported = report_games(season, week)
+    gk = {g["key"]: g for g in games}
+    pool = {}
+    for key, v in saved.items():
+        if key not in gk or key not in reported:
+            continue
+        away, home = key.split("-")
+        for pl in v.get("players", []):
+            k = (pl["p"], pl["tm"])
+            row = {"p": pl["p"], "tm": pl["tm"], "role": pl.get("pos"), "mp": pl["mp"],
+                   "vs": home if pl["tm"] == away else away, "s": "anytime_td",
+                   "game": gk[key]["game"], "kick": gk[key]["kick"], "file": reported[key]}
+            if k not in pool or row["mp"] > pool[k]["mp"]:
+                pool[k] = row
+    return sorted(pool.values(), key=lambda r: (-r["mp"], r["p"]))[:5]
+
+
+def grade_td_rows(season, week, rows):
+    """Set hit/actual on each touchdown row: a rushing or receiving TD counts.
+
+    Same rule as td_legs. hit stays None until the game is final. A final game
+    with no stat line for the player is DNP (hit None, dnp True).
+    """
+    done = outcomes(season, week)[1]
+    scored = {}
+    if done and name_key is not None:
+        try:
+            db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+            for n, ru, re_ in db.execute(
+                    "SELECT player_display_name, rushing_tds, receiving_tds FROM player_games "
+                    "WHERE season=? AND week=? AND season_type='REG'", (season, week)):
+                k = name_key(n)
+                if k:
+                    scored[k] = (ru or 0) + (re_ or 0)
+            db.close()
+        except Exception as e:  # noqa: BLE001 -- ungraded beats a 500
+            sys.stderr.write(f"slate: td outcomes unavailable: {e}\n")
+            return rows
+    for r in rows:
+        r["hit"], r["dnp"] = None, False
+        if r["game"].replace(" @ ", "@") not in done:
+            continue
+        n = scored.get(name_key(r["p"])) if name_key else None
+        if n is None:
+            r["dnp"] = True
+        else:
+            r["hit"], r["actual"] = n > 0, n
+    return rows
+
+
+def result_cell(r, graded):
+    """The Actual cell: the number with a hit or miss dot, or a grey dash or DNP."""
+    if not graded:
+        return ""
+    if r.get("hit") is not None:
+        return (f'<td class="k-res"><span class="mark {"hit" if r["hit"] else "miss"}"'
+                f' data-inspect-id="slate-leg-result">{r["actual"]:g}</span></td>')
+    final = r["game"].replace(" @ ", "@") in r["_done"]
+    if final:
+        return ('<td class="k-res"><span class="mark none" title="Did not play. Not counted."'
+                ' data-inspect-id="slate-leg-result">DNP</span></td>')
+    return ('<td class="k-res"><span class="mark none" title="Not final yet"'
+            ' data-inspect-id="slate-leg-result">&ndash;</span></td>')
+
+
+def player_cell(r, season, week, marked):
+    """Star and name on line one. Team, role, rank chip, trend, extra on line two."""
+    bd = badges_for(r["p"], r.get("role"), r.get("vs"), week)
+    mk = markers_html(f'<span class="dp">{r.get("role") or ""}</span>',
+                      chip_for(r["p"], r.get("role")), bd, "slate-rank-chip", "slate-badge")
+    extra = ('<span class="extra" data-inspect-id="slate-leg-extra">extra</span>'
+             if r.get("extra") else "")
+    pg = f'<span class="pg">{r["game"]}<span class="pt"> &middot; {clock(r["kick"])}</span></span>'
+    name = html.escape(r["p"])
+    return (f'<td class="who k-player"><span class="nm">'
+            f'{M.star_html(M.mark_key(season, week, r["p"], r["s"]), "mark-star-slate", marked)}'
+            f'<a href="/{r["file"]}" title="{name}">{name}</a></span>'
+            f'<span class="meta">{r["tm"]}{mk}{trend_html(bd, "slate-badge")}{extra}{pg}</span></td>')
+
+
+def board_table(rows, title, note, graded, season, week, cls="", empty="", key=""):
+    """One table. Every table shares the column ruler in site.css (k-* classes)."""
+    marked = set(M.keys())
+    head = (f'<div class="tbl-h"><h4 data-inspect-id="slate-table-title">{title}</h4>'
+            f'<p class="note" data-inspect-id="slate-table-note">{note}</p></div>')
+    if not rows:
+        return (f'<div class="tbl {cls}" data-inspect-id="slate-table">{head}'
+                f'<p class="note" data-inspect-id="slate-table-empty">{empty}</p>{key}</div>')
+    td = cls == "t2"
+    th = ('<th class="k-rank"></th><th class="k-player">Player</th>'
+          + ('<th class="k-game">Game and leg</th>' if td else
+             '<th class="k-game">Game</th><th class="k-leg">Leg</th>')
+          + ('<th class="k-res">Actual</th>' if graded else "")
+          + ('<th class="num k-model">Model</th>' if td else
+             '<th class="num k-price">Price</th><th class="num k-model">Model</th>'
+             '<th class="num k-book">Book</th>'))
+    body = []
+    for i, r in enumerate(rows, 1):
+        game = (f'<td class="stat k-game" data-inspect-id="slate-leg-game">{r["game"]}'
+                f'<span class="meta">{clock(r["kick"])}</span></td>')
+        if td:
+            mid = game + result_cell(r, graded) + f'<td class="num k-model">{r["mp"] * 100:.1f}%</td>'
+        else:
+            stat = STAT_SHORT.get(r["s"], r["s"].replace("_", " "))
+            gap = (r["mp"] - r["bp"]) * 100 if r.get("bp") is not None else None
+            book = ("&ndash;" if gap is None else
+                    f'{r["bp"] * 100:.1f}%<span class="gap {"up" if gap > 0 else "down"}">{gap:+.1f}</span>')
+            mid = (game + f'<td class="stat k-leg">o{r["line"]:g}<span class="meta">{stat}</span></td>'
+                   + result_cell(r, graded)
+                   + f'<td class="num k-price">{r["price"]}<span class="meta">${payout(r["price"])}</span></td>'
+                   f'<td class="num k-model">{r["mp"] * 100:.1f}%</td>'
+                   f'<td class="num k-book">{book}</td>')
+        body.append(f'<tr data-inspect-id="slate-leg"><td class="rank k-rank">{i}</td>'
+                    f'{player_cell(r, season, week, marked)}{mid}</tr>')
+    return (f'<div class="tbl {cls}" data-inspect-id="slate-table">{head}'
+            f'<table><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table>{key}</div>')
+
+
+def week_title(season, week, multi):
+    return f"{season} W{week}" if multi else f"Week {week}"
+
+
+def sunday_panel(season, week):
+    """The Sunday board for one week, or its empty state.
+
+    Returns (html, n) where n is the number of Sunday games with a report.
+    """
+    games = sunday_games(season, week)
+    reported = report_games(season, week)
+    sun = [g for g in games if g["key"] in reported]
+    done = outcomes(season, week)[1]
+    any_final = any(g["game"].replace(" @ ", "@") in done for g in games)
+    today = datetime.now().strftime("%Y-%m-%d")
+    past = any_final or (games and games[-1]["kick"].split(" ")[0] < today)
+
+    if not games or (not sun and past):
+        return ('<p class="empty" data-inspect-id="slate-empty-sunday">'
+                'No Sunday reports were made for this week.</p>'), 0
+
+    day = datetime.strptime(games[0]["kick"].split(" ")[0], "%Y-%m-%d")
+    count = (f"{len(games)} game{'' if len(games) == 1 else 's'}" if len(sun) in (0, len(games))
+             else f"{len(sun)} of {len(games)} games reported")
+    span = f"{clock(games[0]['kick'])} to {clock(games[-1]['kick'])} ET"
+    label = f"Sunday, {day:%b} {day.day}"
+
+    def heading(tally=""):
+        return (f'  <section class="win" data-inspect-id="slate-window">'
+                f'<h3 class="win-h" data-inspect-id="slate-window-label">{label}'
+                f'<span class="win-times" data-inspect-id="slate-window-times">{count}, {span}</span>'
+                f'{tally}</h3>')
+
+    if not sun:
+        slots = {}
+        for g in games:
+            slots.setdefault(clock(g["kick"]), []).append(g["game"])
+        rows = "".join(f'<li><time>{t}</time><span>{", ".join(gs)}</span></li>'
+                       for t, gs in slots.items())
+        return (heading() +
+                '<p class="empty" data-inspect-id="slate-empty-sunday">The tables fill in as each '
+                "game's report is built, a few hours before kickoff.</p>"
+                f'<ul class="ko" data-inspect-id="slate-kickoffs">{rows}</ul></section>'), 0
+
+    sun_games = {g["game"] for g in sun}
+    legs = [r for r in lined(season, week) if r["game"] in sun_games]
+    grade_legs(season, week, legs)
+    graded_week = any_final
+    tables = board_tables(legs)
+    tds = grade_td_rows(season, week, td_rows(season, week, games))
+    for r in [x for t in tables.values() for x in t] + tds:
+        r["_done"] = done
+
+    # Each different leg on the four priced tables counts once. Touchdowns do not.
+    seen = {}
+    for t in tables.values():
+        for r in t:
+            seen[(r["p"], r["s"])] = r
+    graded = [r for r in seen.values() if r.get("hit") is not None]
+    tally = ""
+    if graded_week and graded:
+        hits = sum(1 for r in graded if r["hit"])
+        tone = "good" if hits * 4 >= len(graded) * 3 else "bad"  # 75% or better, as on Games
+        tally = (f'<span class="score {tone}" data-inspect-id="slate-window-hits"'
+                 f' title="{TALLY_TIP}">{hits}/{len(graded)} hit</span>')
+
+    def tbl(rows, title, note, cls="", empty="", key=""):
+        return board_table(rows, title, note, graded_week, season, week, cls, empty, key)
+
+    parts = [tbl(tables["overall"], "Top 10 overall", "passing, rushing and receiving", "ov",
+                 "No shortlisted legs yet.", f'<p class="key" data-inspect-id="slate-key">{KEY_TEXT}</p>')]
+    for name, title, note, _stats in BOARD_TABLES:
+        extra = any(r["extra"] for r in tables[name])
+        parts.append(tbl(tables[name], title, EXTRA_NOTE if extra else note,
+                         "", f"No {name} legs yet."))
+    parts.append(board_table(
+        tds, "Top 5 touchdowns", "to score by run or catch, no price", graded_week, season, week, "t2",
+        "No touchdown chances were saved for this week." if not td_chances(season, week)
+        else "No touchdown chances yet."))
+    return heading(tally) + f'<div class="board">{"".join(parts)}</div></section>', len(sun)
 
 
 SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
-  /* The slate is the listing's other half: same tokens, same three typefaces,
-     but rows of legs instead of a grid of games. The window heading reuses the
-     listing's .slot-h anatomy so the two pages divide the day the same way. */
-  /* The week strip is the listing's, rule for rule — same condensed caps,
-     same quiet monospace count, same 2px ink underline on the open week. The
-     two pages divide the season identically, so they look identical doing it.
-     Keep these in step with .tabs in PAGE above. */
+  /* The week strip is the listing's, rule for rule. Keep these in step with
+     .tabs in PAGE above. The tables themselves are styled in templates/site.css. */
   .tabs{{
     display:flex; flex-wrap:wrap; gap:2px; margin:26px 0 0;
     border-bottom:1px solid var(--line);
@@ -1052,129 +1283,56 @@ SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
     font-variant-numeric:tabular-nums;
   }}
   .panel[hidden]{{display:none}}
-  a.back{{
-    display:inline-block; margin:22px 0 0; text-decoration:none;
-    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11px;
-    letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3);
-  }}
-  a.back:hover{{color:var(--accent)}}
-  .win{{margin-top:34px}}
-  /* Five items of five different sizes on one line, two of them padded
-     pills. Centred, not baseline-aligned — a baseline is a property of text,
-     and a pill is a box. Lining a box up by the text inside it puts the box
-     wherever the font's metrics happen to land, which is what left the day
-     chip and the tally sitting low against the heading.
-     One row height, set here as a length so no invisible leading creeps in,
-     and every pill below carries a height of its own. */
   .win-h{{
-    display:flex; align-items:center; gap:9px; flex-wrap:wrap;
-    margin:0; padding-bottom:5px; border-bottom:2px solid var(--ink);
+    display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; margin:0; padding-bottom:6px;
+    border-bottom:1px solid var(--line);
     font-family:"Barlow Condensed",Impact,sans-serif; font-weight:600;
-    font-size:22px; line-height:22px; text-transform:uppercase;
-    letter-spacing:.04em; color:var(--ink);
-  }}
-  .day{{
-    display:inline-flex; align-items:center; height:18px; padding:0 6px;
-    border-radius:2px; flex:none; line-height:1;
-    font-family:"IBM Plex Mono",monospace; font-size:10px; font-weight:600;
-    letter-spacing:.09em; color:var(--accent); background:none;
-    border:1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    text-transform:uppercase; letter-spacing:.04em; color:var(--ink);
   }}
   .win-times{{
     font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
-    font-size:14px; font-weight:500; letter-spacing:-.01em; line-height:22px;
-    text-transform:none; color:var(--ink-2);
+    font-weight:500; letter-spacing:-.01em; text-transform:none; color:var(--ink-2);
   }}
-  .win-h .n{{
-    margin-left:auto; line-height:22px;
-    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:10px;
-    font-weight:400; letter-spacing:.1em; color:var(--ink-3);
-    font-variant-numeric:tabular-nums; text-transform:none;
-  }}
-  .tbl{{margin-top:24px}}
   .tbl h4{{
     margin:0; font-family:"Barlow Condensed",Impact,sans-serif; font-weight:600;
-    font-size:16px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2);
+    text-transform:uppercase; letter-spacing:.06em; color:var(--ink-2);
   }}
-  .note{{margin:2px 0 8px; font-size:12px; color:var(--ink-3); max-width:64ch}}
-  .scroll{{overflow-x:auto}}
-  /* Fixed layout means the widths below are obeyed instead of being treated
-     as a suggestion the longest cell can overrule. Below 600px the sitting
-     scrolls sideways as one piece rather than each table shrinking its own
-     way. */
-  table{{
-    border-collapse:collapse; width:100%; min-width:600px;
-    table-layout:fixed; font-size:14px;
-  }}
-  .c-rank{{width:30px}}
-  .c-stat{{width:132px}}
-  .c-res{{width:62px}}
-  .c-price{{width:80px}}
-  .c-pct{{width:64px}}
-  .c-book{{width:76px}}
+  table{{border-collapse:collapse; width:100%; table-layout:fixed}}
   th{{
-    text-align:left; padding:0 8px 5px 0; border-bottom:1px solid var(--line);
-    font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:10px;
-    font-weight:400; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);
-    white-space:nowrap;
+    text-align:left; border-bottom:1px solid var(--line);
+    font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:400;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); white-space:nowrap;
   }}
-  td{{padding:8px 8px 8px 0; border-bottom:1px solid var(--line-soft); vertical-align:top}}
+  td{{border-bottom:1px solid var(--line-soft); vertical-align:top}}
   tr:last-child td{{border-bottom:0}}
-  .rank{{
-    font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-3);
-    width:1.6em; font-variant-numeric:tabular-nums;
-  }}
+  .rank{{font-family:"IBM Plex Mono",monospace; color:var(--ink-3); font-variant-numeric:tabular-nums}}
   .who{{overflow:hidden}}
   .who a{{
     display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-    font-family:"Barlow Condensed",sans-serif; font-weight:600; font-size:18px;
-    line-height:1.1; color:inherit; text-decoration:none; letter-spacing:.01em;
+    font-family:"Barlow Condensed",sans-serif; font-weight:600; line-height:1.1;
+    color:inherit; text-decoration:none; letter-spacing:.01em;
   }}
   .who a:hover{{color:var(--accent)}}
   .meta{{
     display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-    font-family:"IBM Plex Mono",monospace; font-size:10px;
-    color:var(--ink-3); letter-spacing:.02em; margin-top:1px; font-weight:400;
+    font-family:"IBM Plex Mono",monospace; color:var(--ink-3); letter-spacing:.02em;
+    margin-top:1px; font-weight:400;
   }}
-  .who .meta{{display:flex; flex-wrap:wrap; align-items:center; column-gap:6px; row-gap:2px;
-    min-height:16px; white-space:normal; overflow:visible}}
+  .who .meta{{display:flex; flex-wrap:nowrap; align-items:center; column-gap:6px; min-height:16px}}
   .who .meta .mk{{margin-left:0}}
-  .who .meta .gm{{white-space:nowrap}}
-  .stat{{
-    font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-2);
-    white-space:nowrap;
-  }}
+  .stat{{font-family:"IBM Plex Mono",monospace; color:var(--ink-2); white-space:nowrap}}
   .num{{
     text-align:right; font-family:"IBM Plex Mono",monospace;
     font-variant-numeric:tabular-nums; white-space:nowrap;
   }}
-  td.num{{font-size:14px; font-weight:500}}
+  td.num{{font-weight:500}}
   td.num .meta{{text-align:right}}
-  .gap{{
-    display:block; font-family:"IBM Plex Mono",monospace; font-size:10px;
-    font-weight:400; margin-top:1px;
-  }}
+  .gap{{display:block; font-family:"IBM Plex Mono",monospace; font-weight:400; margin-top:1px}}
   .gap.up{{color:var(--accent)}}
   .gap.down{{color:var(--ink-3)}}
-  /* Whether a leg landed, under its rank number. A filled pill in the same
-     two grounds the listing uses, so one glance down the rank column reads as
-     a column of results. HIT and MISS are spelled out rather than shown as a
-     colour, so the meaning survives a print-out or a reader who cannot
-     separate green from grey. */
-  /* The result sits in its own column between the leg and its price: what
-     was picked, then whether it landed, then what it paid. Under the rank
-     number it was easy to miss — a column is a place the eye already goes. */
-  .res{{white-space:nowrap; padding-right:14px}}
-  .mark{{
-    display:inline-block; width:38px; padding:3px 0; border-radius:2px;
-    text-align:center; font-family:"IBM Plex Mono",monospace; font-size:11px;
-    font-weight:600; font-variant-numeric:tabular-nums; color:var(--surface);
-  }}
-  .mark.hit{{background:var(--good)}}
-  .mark.miss{{background:var(--bad)}}
-  /* The sitting's own tally, on its heading. The same pill as a game card on
-     the listing, one size up because the heading around it is bigger, and
-     with a height of its own so the row can centre it exactly. */
+  .mark{{font-family:"IBM Plex Mono",monospace; font-weight:600; font-variant-numeric:tabular-nums}}
+  .mark.hit{{color:var(--good)}}
+  .mark.miss{{color:var(--bad)}}
   .score{{
     display:inline-flex; align-items:center; height:20px; padding:0 8px;
     border-radius:2px; line-height:1; white-space:nowrap;
@@ -1185,109 +1343,26 @@ SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
   .score.good{{background:var(--good)}}
   .score.bad{{background:var(--bad)}}
   .empty{{color:var(--ink-3); font-style:italic; margin-top:20px}}
-  footer{{margin-top:44px; padding-top:16px; border-top:1px solid var(--line);
-    color:var(--ink-3); font-size:12px; max-width:68ch}}
-  @media (max-width:560px){{
-    .win-h{{font-size:19px}}
-  }}
 </style>
 <div class="wrap" data-inspect-id="slate-wrap">
   <header>
-    <p class="eyebrow" data-inspect-id="slate-eyebrow">Consolidated picks</p>
-    <h1 data-inspect-id="slate-title">The Slate</h1>
+    <p class="eyebrow" data-inspect-id="slate-eyebrow">Sunday board</p>
+    <h1 data-inspect-id="slate-title">{title}</h1>
   </header>
   <div class="pg-intro"><div class="pg-lede">
-  <p class="sub" data-inspect-id="slate-subtitle">Every shortlisted leg in the week,
-    pooled by sitting and ranked three ways. Model is this project's own chance the
-    leg lands, from the report card. Book is what FanDuel's price implies. The small figure under Book is
-    the difference, and it is the only column that says anything the book doesn't.</p>
+  <p class="sub" data-inspect-id="slate-subtitle">Sunday's most likely player props,
+    morning to night, ranked by the model's chance.</p>
   </div></div>
   {tabs}
 {windows}
-  <footer data-inspect-id="slate-footer">Prices are whatever
-    the report held when it was generated and move afterwards — check the live board.</footer>
 </div>"""
 
 
-def slate_windows(season, week):
-    """One section per sitting for one week, or None if that week has none."""
-    legs = grade_legs(season, week, [r for r in shortlist(season, week) if r["kick"]])
-
-    # Pool by sitting: one section per day and part of day, in the order they
-    # are played. Legs whose game has no schedule row have no sitting to join
-    # and are left out rather than grouped under a heading that would be a lie.
-    wins = {}
-    for r in legs:
-        r["_wk"] = week
-        r["_season"] = season
-        date_s, time_s = r["kick"].split(" ")
-        rank, part = daypart(time_s)
-        wins.setdefault((date_s, rank, part), []).append(r)
-
-    # One decision for the week, not one per table. Sunday afternoon being
-    # graded while Monday night has not kicked off yet still leaves both
-    # sittings with the same columns in the same places down the page.
-    graded_week = any(r["hit"] is not None for r in legs)
-
-    out = []
-    for (date_s, _rank, part), rs in sorted(wins.items()):
-        when = datetime.strptime(date_s, "%Y-%m-%d")
-        # "1:00, 4:25 PM ET" rather than "1:00 PM, 4:25 PM ET" — the meridiem
-        # is said once when every kickoff shares it. A London morning game in
-        # the same sitting as an afternoon one would not, so that case keeps
-        # AM and PM on each time instead of stamping the last one's onto all.
-        times = sorted({r["kick"].split(" ")[1] for r in rs})
-        clock = [datetime.strptime(t, "%H:%M") for t in times]
-        if len({f"{t:%p}" for t in clock}) == 1:
-            times_s = ", ".join(f"{t:%-I:%M}" for t in clock) + f" {clock[0]:%p} ET"
-        else:
-            times_s = ", ".join(f"{t:%-I:%M %p}" for t in clock) + " ET"
-        games = len({r["game"] for r in rs})
-
-        # How the sitting as a whole did, once its games have finished. A
-        # single figure on the heading answers "was that a good afternoon"
-        # without reading fifteen rows to work it out.
-        graded = [r for r in rs if r["hit"] is not None]
-        tally = ""
-        if graded:
-            hits = sum(1 for r in graded if r["hit"])
-            tone = "good" if hits * 4 >= len(graded) * 3 else "bad"  # 75% or better, as on Games
-            tally = (f'<span class="score {tone}" data-inspect-id="slate-window-hits">'
-                     f'{hits}/{len(graded)} hit</span>')
-
-        tables = (
-            slate_table(sorted(rs, key=lambda r: -r["mp"])[:5],
-                        "Most likely to happen",
-                        "Ranked by the card's own chance the leg lands.", graded_week)
-            + slate_table(sorted(rs, key=lambda r: r["price"])[:5],
-                          "Shortest odds",
-                          "The heaviest favourites, and so the smallest payouts.",
-                          graded_week)
-            + slate_table(sorted(rs, key=lambda r: -r["price"])[:5],
-                          "Longest odds",
-                          "The best payouts on the shortlist. Still favourites, all of them.",
-                          graded_week))
-        out.append(
-            f'  <section class="win" data-inspect-id="slate-window">'
-            f'<h3 class="win-h" data-inspect-id="slate-window-label">'
-            f'<span class="day" data-inspect-id="slate-day-badge">{when:%a}</span>'
-            f'{part}'
-            f'<span class="win-times" data-inspect-id="slate-window-times">{times_s}</span>'
-            f'{tally}'
-            f'<span class="n">{games} game{"" if games == 1 else "s"}, '
-            f'{len(rs)} legs</span></h3>{tables}</section>')
-    return out
-
-
 def slate_html():
-    """Every week's shortlisted legs, pooled by sitting and ranked three ways.
+    """The Sunday board, one tab per week, newest week open.
 
-    A report answers one game. Nobody watches one game. This answers the
-    question a report cannot: out of everything on the board at four o'clock,
-    which five are the likeliest, which five pay least, and which five pay most.
-
-    One tab per week, newest selected, exactly as the listing does it — the
-    two pages divide the season the same way and share the same tab script.
+    Read back out of the report files, the schedule and the saved touchdown
+    chances. Nothing here calls the Odds API.
     """
     weeks = set()
     try:
@@ -1298,40 +1373,36 @@ def slate_html():
     except FileNotFoundError:
         pass
     if not weeks:
-        return SLATE_PAGE.format(tabs="", windows='  <p class="empty" '
+        return SLATE_PAGE.format(title="The Slate", tabs="", windows='  <p class="empty" '
                                  'data-inspect-id="slate-empty">'
                                  'No reports generated yet.</p>')
 
-    # Oldest first, so the strip reads left to right in the order the weeks
-    # were played and the newest week is the last tab — the one that opens.
+    # Oldest first, so the newest week is the last tab, the one that opens.
     ordered = sorted(weeks)
     multi_season = len({s for s, _ in ordered}) > 1
 
     tabs, panels = [], []
     for n, (season, week) in enumerate(ordered):
-        wins = slate_windows(season, week)
-        if not wins:
-            wins = ['  <p class="empty" data-inspect-id="slate-empty-unscheduled">'
-                    'No shortlisted legs with a scheduled kickoff.</p>']
-        legs = len([x for x in shortlist(season, week) if x["kick"]])
-        label = f"{season} W{week}" if multi_season else f"Week {week}"
+        body, games = sunday_panel(season, week)
+        label = week_title(season, week, multi_season)
         slug = f"{season}-{week}"
         on = n == len(ordered) - 1
         tabs.append(
             f'    <button class="tab" role="tab" id="tab-{slug}" type="button"'
             f' aria-controls="panel-{slug}" aria-selected="{"true" if on else "false"}"'
             f' tabindex="{"0" if on else "-1"}" data-inspect-id="slate-week-tab">'
-            f'{label}<span class="n">{legs}</span></button>')
+            f'{label}<span class="n">{games}</span></button>')
         panels.append(
             f'  <section class="panel" role="tabpanel" id="panel-{slug}"'
             f' aria-labelledby="tab-{slug}"{"" if on else " hidden"}'
             f' data-inspect-id="slate-week-panel">'
-            f'{"".join(wins)}</section>')
+            f'{body}</section>')
 
     tabstrip = ('  <nav class="tabs" role="tablist" aria-label="Weeks"'
                 ' data-inspect-id="slate-tablist">\n'
                 + "\n".join(tabs) + "\n  </nav>")
-    return SLATE_PAGE.format(tabs=tabstrip, windows="\n".join(panels))
+    title = week_title(*ordered[-1], multi_season)
+    return SLATE_PAGE.format(title=title, tabs=tabstrip, windows="\n".join(panels))
 
 # ------------------------------------------------------------- explore page
 
@@ -2019,15 +2090,6 @@ LAYOUT_CSS = """<style>
     .wrap[data-page="games"] .slot .rows{margin-top:0;
       grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}
   }
-
-  /* Slate: the three rankings of a sitting side by side when 600px each fits. */
-  .wrap[data-page="slate"] .win{display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(min(100%,600px),1fr));
-    column-gap:32px; align-items:start}
-  .wrap[data-page="slate"] .win-h{grid-column:1/-1}
-  .wrap[data-page="slate"] .win{margin-top:48px}
-  .wrap[data-page="slate"] .panel > .win:first-child{margin-top:24px}
-  .wrap[data-page="slate"] .win-h{border-bottom:1px solid var(--line); padding-bottom:6px}
 
   /* Rankings: 4 positions in one row on wide screens, 2 + 2 in the middle. */
   .rk-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:32px 24px; align-items:start}

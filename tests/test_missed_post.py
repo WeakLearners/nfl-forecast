@@ -119,6 +119,7 @@ class AutoRunsTheCheck(unittest.TestCase):
     def _main(self, argv, **auto):
         with mock.patch.object(sys, "argv", ["run_reports.py"] + argv), \
              mock.patch.object(run_reports, "auto", **auto), \
+             mock.patch.object(run_reports, "save_td_chances"), \
              mock.patch.object(run_reports, "check_missed") as check:
             try:
                 run_reports.main()
