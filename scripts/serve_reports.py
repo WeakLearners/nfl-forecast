@@ -1150,7 +1150,7 @@ def board_table(rows, title, note, graded, season, week, cls="", empty="", key="
                 f'<p class="note" data-inspect-id="slate-table-empty">{empty}</p>{key}</div>')
     td = cls == "t2"
     th = ('<th class="k-rank"></th><th class="k-player">Player</th>'
-          + ('<th class="k-game">Game and leg</th>' if td else
+          + ('<th class="k-game">Game</th>' if td else
              '<th class="k-game">Game</th><th class="k-leg">Leg</th>')
           + ('<th class="k-res">Actual</th>' if graded else "")
           + ('<th class="num k-model">Model</th>' if td else
