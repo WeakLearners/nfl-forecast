@@ -959,10 +959,9 @@ BOARD_TABLES = (
     ("receiving", "Top 5 receiving", "yards and catches", ("receiving_yards", "receptions")),
 )
 EXTRA_NOTE = "extra = not shortlisted, added to make five"
-KEY_TEXT = ("<b>Model</b> is our chance that the leg hits. <b>Book</b> is the chance the "
-            "FanDuel price implies. <b>Average</b> is the middle of the two, and the tables are "
-            "ranked by it. Touchdowns have no book price, so they use the model alone. Below "
-            "<b>Price</b> is what $100 wins. Prices are from when the report was built.")
+KEY_TEXT = ("<b>Average</b> is the middle of our chance (<b>Model</b>) and the chance in the "
+            "FanDuel price (<b>Book</b>). Touchdowns use the model alone. Below <b>Price</b> is "
+            "what $100 wins. Prices are from when the report was built.")
 TALLY_TIP = "Legs on this page that hit. Touchdowns are not counted."
 
 
@@ -1141,7 +1140,7 @@ def result_cell(r, graded):
 
 
 def player_cell(r, season, week, marked):
-    """Star and name on line one. Team, role, rank chip, trend, extra on line two."""
+    """Name on line one. Team, role, rank chip, trend, extra on line two. The star sits under the rank."""
     bd = badges_for(r["p"], r.get("role"), r.get("vs"), week)
     mk = markers_html(f'<span class="dp">{r.get("role") or ""}</span>',
                       chip_for(r["p"], r.get("role")), bd, "slate-rank-chip", "slate-badge")
@@ -1150,9 +1149,12 @@ def player_cell(r, season, week, marked):
     pg = f'<span class="pg">{r["game"]}<span class="pt"> &middot; {clock(r["kick"])}</span></span>'
     name = html.escape(r["p"])
     return (f'<td class="who k-player"><span class="nm">'
-            f'{M.star_html(M.mark_key(season, week, r["p"], r["s"]), "mark-star-slate", marked)}'
             f'<a href="/{r["file"]}" title="{name}">{name}</a></span>'
             f'<span class="meta">{r["tm"]}{mk}{trend_html(bd, "slate-badge")}{extra}{pg}</span></td>')
+
+
+def rank_star(r, season, week, marked):
+    return M.star_html(M.mark_key(season, week, r["p"], r["s"]), "mark-star-slate", marked)
 
 
 def board_table(rows, title, note, graded, season, week, cls="", empty="", key=""):
@@ -1169,23 +1171,26 @@ def board_table(rows, title, note, graded, season, week, cls="", empty="", key="
              '<th class="k-game">Game</th><th class="k-leg">Leg</th>')
           + ('<th class="k-res">Actual</th>' if graded else "")
           + ('<th class="num k-model">Model</th>' if td else
-             '<th class="num k-price">Price</th><th class="num k-model">Model</th>'
+             '<th class="num k-price">Price</th>'
+             '<th class="num k-model">Model<span class="th2">Book</span></th>'
              '<th class="num k-avg">Average</th>'))
     body = []
     for i, r in enumerate(rows, 1):
         game = (f'<td class="stat k-game" data-inspect-id="slate-leg-game">{r["game"]}'
                 f'<span class="meta">{clock(r["kick"])}</span></td>')
         if td:
-            mid = game + result_cell(r, graded) + f'<td class="num k-model">{r["mp"] * 100:.1f}%</td>'
+            mid = (game + result_cell(r, graded)
+                   + f'<td class="num k-model"><span class="ch"><span class="bar"><i style="width:{r["mp"] * 100:.1f}%"></i></span>'
+                   f'<b>{r["mp"] * 100:.1f}%</b></span></td>')
         else:
             stat = STAT_SHORT.get(r["s"], r["s"].replace("_", " "))
-            book = "" if r.get("bp") is None else f'<span class="meta">{r["bp"] * 100:.1f} book</span>'
+            book = "" if r.get("bp") is None else f'<span class="meta">{r["bp"] * 100:.1f}%</span>'
             mid = (game + f'<td class="stat k-leg">o{r["line"]:g}<span class="meta">{stat}</span></td>'
                    + result_cell(r, graded)
                    + f'<td class="num k-price">{r["price"]}<span class="meta">${payout(r["price"])}</span></td>'
                    f'<td class="num k-model">{r["mp"] * 100:.1f}%{book}</td>'
                    f'<td class="num k-avg"><b>{r["avg"] * 100:.1f}%</b></td>')
-        body.append(f'<tr data-inspect-id="slate-leg"><td class="rank k-rank">{i}</td>'
+        body.append(f'<tr data-inspect-id="slate-leg"><td class="rank k-rank">{i}{rank_star(r, season, week, marked)}</td>'
                     f'{player_cell(r, season, week, marked)}{mid}</tr>')
     return (f'<div class="tbl {cls}" data-inspect-id="slate-table">{head}'
             f'<table><thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table>{key}</div>')
@@ -1198,7 +1203,7 @@ def week_title(season, week, multi):
 def sunday_panel(season, week):
     """The Sunday board for one week, or its empty state.
 
-    Returns (html, n) where n is the number of Sunday games with a report.
+    Returns (html, n) where n is the number of scheduled Sunday games.
     """
     games = sunday_games(season, week)
     reported = report_games(season, week)
@@ -1210,7 +1215,7 @@ def sunday_panel(season, week):
 
     if not games or (not sun and past):
         return ('<p class="empty" data-inspect-id="slate-empty-sunday">'
-                'No Sunday reports were made for this week.</p>'), 0
+                'No Sunday reports were made for this week.</p>'), len(games)
 
     day = datetime.strptime(games[0]["kick"].split(" ")[0], "%Y-%m-%d")
     count = (f"{len(games)} game{'' if len(games) == 1 else 's'}" if len(sun) in (0, len(games))
@@ -1225,15 +1230,12 @@ def sunday_panel(season, week):
                 f'{tally}</h3>')
 
     if not sun:
-        slots = {}
-        for g in games:
-            slots.setdefault(clock(g["kick"]), []).append(g["game"])
-        rows = "".join(f'<li><time>{t}</time><span>{", ".join(gs)}</span></li>'
-                       for t, gs in slots.items())
+        rows = "".join(f'<li><time>{clock(g["kick"])}</time><span class="gm">{g["game"]}</span></li>'
+                       for g in games)
         return (heading() +
                 '<p class="empty" data-inspect-id="slate-empty-sunday">The tables fill in as each '
                 "game's report is built, a few hours before kickoff.</p>"
-                f'<ul class="ko" data-inspect-id="slate-kickoffs">{rows}</ul></section>'), 0
+                f'<ul class="ko" data-inspect-id="slate-kickoffs">{rows}</ul></section>'), len(games)
 
     sun_games = {g["game"] for g in sun}
     legs = [r for r in lined(season, week) if r["game"] in sun_games]
@@ -1270,7 +1272,7 @@ def sunday_panel(season, week):
         tds, "Top 5 touchdowns", "to score by run or catch, no price", graded_week, season, week, "t2",
         "No touchdown chances were saved for this week." if not td_chances(season, week)
         else "No touchdown chances yet."))
-    return heading(tally) + f'<div class="board">{"".join(parts)}</div></section>', len(sun)
+    return heading(tally) + f'<div class="board">{"".join(parts)}</div></section>', len(games)
 
 
 SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
@@ -1360,8 +1362,7 @@ SLATE_PAGE = HEAD.replace("NFL Props — reports", "NFL Props — slate") + """
     <h1 data-inspect-id="slate-title">{title}</h1>
   </header>
   <div class="pg-intro"><div class="pg-lede">
-  <p class="sub" data-inspect-id="slate-subtitle">Sunday's most likely player props,
-    morning to night, ranked by the average of our chance and the book's chance.</p>
+  <p class="sub" data-inspect-id="slate-subtitle">Sunday's most likely player props, ranked by average chance.</p>
   </div></div>
   {tabs}
 {windows}

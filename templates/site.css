@@ -685,3 +685,50 @@ html body .wrap[data-page="slate"] .ko{list-style:none; margin:var(--s4) 0 0; pa
 html body .wrap[data-page="slate"] .ko li{display:grid; grid-template-columns:80px minmax(0,1fr); column-gap:var(--s3); font:400 var(--t-data)/var(--lh-data) var(--f-body); color:var(--ink-2)}
 html body .wrap[data-page="slate"] .ko time{font:500 var(--t-data)/var(--lh-data) var(--f-mono); font-variant-numeric:tabular-nums; color:var(--ink)}
 html body .wrap[data-page="slate"] .k-avg{font-weight:600}
+
+/* ===================================================================== Sunday board design pass (NFL-0002, 2026-12-04) */
+/* A cards */
+html body .wrap[data-page="slate"] .board{gap:var(--s3); margin-top:var(--s4)}
+html body .wrap[data-page="slate"] .board > .tbl{padding:var(--s3); background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
+html body .wrap[data-page="slate"] .board tbody tr:last-child td{border-bottom:0}
+html body .wrap[data-page="slate"] .board .ov tbody tr:last-child td{border-bottom:1px solid var(--line-soft)}
+html body .wrap[data-page="slate"] .tbl-h h4{color:var(--ink)}
+/* B ranked number leads */
+html body .wrap[data-page="slate"] .board td:is(.k-price,.k-model){font-weight:400; color:var(--ink-2)}
+html body .wrap[data-page="slate"] .board :is(td.k-avg,.t2 td.k-model) b{font:600 var(--t-h3)/var(--lh-h3) var(--f-mono); color:var(--ink)}
+html body .wrap[data-page="slate"] .board .tbl th{height:36px; vertical-align:top}
+html body .wrap[data-page="slate"] .board th .th2{display:block; font-weight:400}
+html body .wrap[data-page="slate"] .board .k-model{width:56px}
+/* C touchdown bar */
+html body .wrap[data-page="slate"] .board .t2 .k-model{width:168px}
+html body .wrap[data-page="slate"] .t2 .ch{display:flex; align-items:center; gap:var(--s3)}
+html body .wrap[data-page="slate"] .t2 .bar{flex:1; height:4px; border-radius:2px; background:var(--line)}
+html body .wrap[data-page="slate"] .t2 .bar i{display:block; height:100%; border-radius:2px; background:var(--ink-3)}
+/* D star */
+html body .wrap[data-page="slate"] .rank .mk-star{display:block; min-width:0; width:20px; height:20px; margin:0; text-align:left; font:400 var(--t-h3)/20px var(--f-body)}
+html body .wrap[data-page="slate"] .rank{line-height:var(--lh-data)}
+/* E result */
+html body .wrap[data-page="slate"] .board .mark{font-size:var(--t-data)}
+html body .wrap[data-page="slate"] .board .mark.hit{color:var(--ink)}
+html body .wrap[data-page="slate"] .board .mark.miss{color:var(--ink-2); font-weight:400}
+html body .wrap[data-page="slate"] .board .mark.hit::before{background:var(--good)}
+html body .wrap[data-page="slate"] .board .mark.miss::before{background:none; box-shadow:inset 0 0 0 1.5px var(--bad)}
+/* F small text */
+html body .wrap[data-page="slate"] .win :is(.meta,.extra,.note,.key,.rank,.empty,th,.th2){color:color-mix(in srgb,var(--ink-2) 65%,var(--ink-3))}
+html body .wrap[data-page="slate"] .win .win-h .score.score{color:var(--ink)}
+/* G focus */
+html body .wrap[data-page="slate"] .who a:focus-visible{outline-offset:-2px}
+/* H week without reports */
+html body .wrap[data-page="slate"] .ko{grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:var(--s3)}
+html body .wrap[data-page="slate"] .ko li{display:block; padding:var(--s4); background:var(--surface); border:1px solid var(--line); border-radius:var(--r)}
+html body .wrap[data-page="slate"] .ko time{display:block; margin-bottom:var(--s2); font:400 var(--t-data)/var(--lh-data) var(--f-mono); color:var(--ink-2)}
+html body .wrap[data-page="slate"] .ko .gm{display:block; font:600 var(--t-h2)/var(--lh-h2) var(--f-display); color:var(--ink)}
+/* I phone */
+@media (max-width:719px){
+  html body .wrap[data-page="slate"] .board .t2 .k-model{width:64px}
+  html body .wrap[data-page="slate"] .t2 .bar{display:none}
+  html body .wrap[data-page="slate"] .board .tbl th{height:24px}
+  html body .wrap[data-page="slate"] .board .who .meta{flex-wrap:wrap}
+  html body .wrap[data-page="slate"] .board .who .pg{flex:0 0 100%}
+  html body .wrap[data-page="slate"] .board td{padding-top:var(--s1); padding-bottom:var(--s1)}
+}
